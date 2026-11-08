@@ -1,4 +1,4 @@
-# SDS React Toolkit Project
+# React-SDS Toolkit Project
 
 [![License: MIT](https://img.shields.io/github/license/skygenesisenterprise/react-sds)](LICENSE)
 [![Node.js 22](https://img.shields.io/badge/Node.js-22-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org)
@@ -18,7 +18,7 @@
 
 ## Contents
 
-- [SDS React Toolkit Project](#sds-react-toolkit-project)
+- [React-SDS Toolkit Project](#react-sds-toolkit-project)
     - [Contents](#contents)
     - [Why SDS matters](#why-sds-matters)
     - [What you can do](#what-you-can-do)

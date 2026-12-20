@@ -1,0 +1,721 @@
+{
+    "meta": {
+        "siteName": "Sky Genesis Enterprise",
+        "defaultDescription": "Sovereign cloud infrastructure, software platforms and design systems for public and private organizations.",
+        "pages": {
+            "home": {
+                "title": "Sovereign cloud and digital platforms",
+                "description": "Sky Genesis Enterprise builds sovereign cloud infrastructure, software platforms and the React SDS design system for organizations that want to own their digital future."
+            },
+            "products": {
+                "title": "Products",
+                "description": "Explore the Sky Genesis Enterprise product range: Sky Cloud, React SDS, Sky Identity, Sky Observe, Sky Workspace and Sky Shield."
+            },
+            "solutions": {
+                "title": "Solutions",
+                "description": "Solutions for cloud infrastructure, software development, cybersecurity and digital sovereignty."
+            },
+            "developers": {
+                "title": "Developers",
+                "description": "Documentation, quick-start guides and resources to build with React SDS and Sky Genesis Enterprise platforms."
+            },
+            "news": {
+                "title": "News",
+                "description": "Announcements, analysis and perspectives from Sky Genesis Enterprise on sovereign cloud, software and digital transformation."
+            },
+            "about": {
+                "title": "About",
+                "description": "Mission, values, governance and commitments of Sky Genesis Enterprise."
+            },
+            "contact": {
+                "title": "Contact",
+                "description": "Talk to Sky Genesis Enterprise about your cloud, software and digital sovereignty projects."
+            },
+            "sitemap": {
+                "title": "Site map",
+                "description": "All public pages of Sky Genesis Enterprise."
+            }
+        }
+    },
+    "common": {
+        "skipLinks": {
+            "content": "Skip to content",
+            "footer": "Skip to footer"
+        },
+        "home": "Home",
+        "learnMore": "Learn more",
+        "readMore": "Read more",
+        "allProducts": "All products",
+        "allNews": "All news",
+        "contactUs": "Contact us",
+        "github": "GitHub",
+        "back": "Back",
+        "newWindow": "new window"
+    },
+    "header": {
+        "institution": "Sky Genesis Enterprise",
+        "serviceTitle": "Sky Genesis Enterprise",
+        "serviceTagline": "Cloud infrastructure and digital sovereignty",
+        "homeTitle": "Home - Sky Genesis Enterprise",
+        "quick": {
+            "contact": "Contact",
+            "github": "GitHub"
+        },
+        "nav": {
+            "products": {
+                "label": "Products",
+                "leader": {
+                    "title": "A complete platform for your digital sovereignty",
+                    "paragraph": "From cloud infrastructure to institutional interfaces, every product is built to last and stay under your control.",
+                    "cta": "Explore all products"
+                },
+                "categories": {
+                    "platforms": "Platforms",
+                    "operations": "Operations"
+                },
+                "links": {
+                    "cloud": "Sky Cloud",
+                    "sds": "React SDS",
+                    "identity": "Sky Identity",
+                    "observability": "Sky Observe",
+                    "workspace": "Sky Workspace",
+                    "security": "Sky Shield"
+                }
+            },
+            "solutions": {
+                "label": "Solutions",
+                "links": {
+                    "cloud": "Cloud and infrastructure",
+                    "software": "Software development",
+                    "cybersecurity": "Cybersecurity",
+                    "sovereignty": "Digital sovereignty"
+                }
+            },
+            "developers": {
+                "label": "Developers"
+            },
+            "news": {
+                "label": "News"
+            },
+            "about": {
+                "label": "About"
+            },
+            "contact": {
+                "label": "Contact"
+            }
+        }
+    },
+    "footer": {
+        "institution": "Sky Genesis Enterprise",
+        "homeTitle": "Home - Sky Genesis Enterprise",
+        "description": "Sky Genesis Enterprise builds sovereign cloud infrastructure, software platforms and design systems for organizations that put control of their digital future at the heart of their strategy.",
+        "linkListTitle": "Explore the site",
+        "columns": {
+            "products": "Products",
+            "solutions": "Solutions",
+            "company": "Company",
+            "resources": "Resources"
+        },
+        "links": {
+            "cloudPlatform": "Sky Cloud",
+            "reactSds": "React SDS",
+            "identity": "Sky Identity",
+            "observability": "Sky Observe",
+            "cloudSolutions": "Cloud and infrastructure",
+            "software": "Software development",
+            "cybersecurity": "Cybersecurity",
+            "sovereignty": "Digital sovereignty",
+            "about": "About",
+            "news": "News",
+            "contact": "Contact",
+            "developers": "Developers",
+            "documentation": "React SDS documentation",
+            "github": "GitHub repository",
+            "sitemap": "Site map",
+            "accessibility": "Accessibility"
+        },
+        "legal": {
+            "privacy": "Privacy",
+            "cookies": "Cookies",
+            "sitemap": "Site map"
+        },
+        "license": "© 2026 Sky Genesis Enterprise. All rights reserved. Demonstration site built with React SDS."
+    },
+    "home": {
+        "hero": {
+            "kicker": "Sovereign digital infrastructure",
+            "title": "Build your cloud, your software and your digital identity on foundations you control.",
+            "subtitle": "Sky Genesis Enterprise brings together sovereign cloud infrastructure, open software platforms and the React SDS design system for public and private organizations.",
+            "primary": "Explore our products",
+            "secondary": "Talk to our team"
+        },
+        "intro": {
+            "kicker": "Who we are",
+            "title": "A technology partner that puts sovereignty at the centre of every decision.",
+            "paragraphs": [
+                "Sky Genesis Enterprise helps institutions and companies take back control of their infrastructure, their applications and their digital interfaces.",
+                "We design open, documented platforms that can be operated locally, with a constant focus on clarity, accessibility and security."
+            ],
+            "link": "Discover our mission",
+            "stats": [
+                {"value": "12", "label": "critical platforms operated"},
+                {"value": "99.95%", "label": "contractual availability"},
+                {"value": "6", "label": "countries covered by our teams"},
+                {"value": "100%", "label": "of key product code is auditable"}
+            ]
+        },
+        "products": {
+            "kicker": "Products",
+            "title": "A coherent range, from the cloud foundation to public interfaces.",
+            "subtitle": "Products designed to work together and to be consumed by your own teams.",
+            "cta": "All products",
+            "items": {
+                "cloud": {
+                    "tag": "Cloud platform",
+                    "title": "Sky Cloud",
+                    "description": "A sovereign IaaS and PaaS foundation to run critical applications with full control over hosting and operations.",
+                    "link": "Discover Sky Cloud"
+                },
+                "sds": {
+                    "tag": "Design system",
+                    "title": "React SDS",
+                    "description": "Sky Genesis Enterprise's accessible design system, with React components, design tokens and its institutional website header and footer.",
+                    "link": "Explore React SDS"
+                },
+                "identity": {
+                    "tag": "Identity and access",
+                    "title": "Sky Identity",
+                    "description": "Identity and access management built for multi-site organizations, with strong authentication and open federation.",
+                    "link": "Discover Sky Identity"
+                }
+            }
+        },
+        "editorial": {
+            "kicker": "Perspectives",
+            "title": "Our views on a durable and independent digital future.",
+            "subtitle": "Analysis from our product, security and infrastructure teams.",
+            "items": {
+                "platform": {
+                    "tag": "In depth",
+                    "title": "Why sovereignty starts with infrastructure",
+                    "description": "Tenants, networks, backups and observability: the layers that really determine your ability to decide and act.",
+                    "link": "Read the analysis"
+                },
+                "security": {
+                    "tag": "Security",
+                    "title": "Designing resilient public systems from the first line of code",
+                    "description": "Our security-by-default approach applied to institutional digital services.",
+                    "link": "Read the analysis"
+                },
+                "sovereignty": {
+                    "tag": "Sovereignty",
+                    "title": "What data control changes for public services",
+                    "description": "A practical method to assess technology dependency and build a realistic roadmap.",
+                    "link": "Read the perspective"
+                }
+            }
+        },
+        "news": {
+            "kicker": "News",
+            "title": "The latest announcements from Sky Genesis Enterprise.",
+            "subtitle": "Products, partnerships and highlights from company life.",
+            "cta": "All news"
+        },
+        "cta": {
+            "kicker": "Next step",
+            "title": "Let's build digital infrastructure that reflects your organization.",
+            "subtitle": "Our teams will review the scope, constraints and roadmap of your project with you.",
+            "primary": "Contact us",
+            "secondary": "Read the documentation"
+        }
+    },
+    "products": {
+        "hero": {
+            "kicker": "Product catalogue",
+            "title": "Open platforms for your cloud, your applications and your services.",
+            "subtitle": "Six complementary products, available for sovereign deployment and documented for your teams."
+        },
+        "categories": {
+            "platforms": {
+                "title": "Platforms",
+                "description": "The technical foundations of your digital ecosystem."
+            },
+            "operations": {
+                "title": "Operations",
+                "description": "The tools that give your teams visibility and control every day."
+            }
+        },
+        "items": {
+            "cloud": {
+                "tag": "Infrastructure",
+                "badge": "Core",
+                "title": "Sky Cloud",
+                "description": "Compute, storage, networking and orchestration in a sovereign environment, with open APIs and transparent billing.",
+                "link": "Discover Sky Cloud"
+            },
+            "sds": {
+                "tag": "User experience",
+                "badge": "New",
+                "title": "React SDS",
+                "description": "Accessible React components, design tokens and Next.js integration for public interfaces consistent with government and institutions.",
+                "link": "Explore React SDS"
+            },
+            "identity": {
+                "tag": "Security",
+                "badge": "Core",
+                "title": "Sky Identity",
+                "description": "Strong authentication, federated directory, fine-grained permissions and sensitive access logging.",
+                "link": "Discover Sky Identity"
+            },
+            "observability": {
+                "tag": "Operations",
+                "badge": "Core",
+                "title": "Sky Observe",
+                "description": "Metrics, logs and traces in a single console to anticipate incidents and demonstrate service quality.",
+                "link": "Discover Sky Observe"
+            },
+            "workspace": {
+                "tag": "Collaboration",
+                "badge": "Beta",
+                "title": "Sky Workspace",
+                "description": "Documents, meetings and team spaces hosted in Europe, with standard connectors and simple administration.",
+                "link": "Discover Sky Workspace"
+            },
+            "security": {
+                "tag": "Cybersecurity",
+                "badge": "New",
+                "title": "Sky Shield",
+                "description": "Perimeter protection, workstation compliance and detection probes supervised by our operations centres.",
+                "link": "Discover Sky Shield"
+            }
+        },
+        "cta": {
+            "title": "Need advice on the right product combination?",
+            "text": "Our architects help you start from your use cases and regulatory constraints.",
+            "button": "Request a conversation"
+        }
+    },
+    "solutions": {
+        "hero": {
+            "kicker": "Solutions",
+            "title": "Practical answers to infrastructure, software, security and sovereignty challenges.",
+            "subtitle": "We combine products and expertise to design, operate and evolve your digital services."
+        },
+        "tocTitle": "On this page",
+        "sections": {
+            "cloud": {
+                "kicker": "01 — Cloud",
+                "title": "Cloud and infrastructure",
+                "lead": "A sovereign, elastic and observable foundation for your critical applications.",
+                "body": "We design multi-zone architectures that your teams can still understand. Data, network and backup control are built in from the start, without giving up automation.",
+                "points": [
+                    "Discovery workshops and technology dependency assessment",
+                    "Sky Cloud deployment in private or community mode",
+                    "Takeover or migration of existing workloads with a rollback plan",
+                    "Skills transfer to your operations teams"
+                ],
+                "statValue": "30 days",
+                "statLabel": "to a first supervised production environment",
+                "cta": "Discuss a cloud project"
+            },
+            "software": {
+                "kicker": "02 — Software",
+                "title": "Software development",
+                "lead": "Digital products and services built to last, accessible and easy to evolve.",
+                "body": "Our product teams work with yours in short cycles. We deliver readable, tested and documented code, with particular attention to accessibility and to the experience of staff and users alike.",
+                "points": [
+                    "Service design with React, Next.js and React SDS",
+                    "Progressive modernisation of existing applications",
+                    "Automated tests and delivery pipelines",
+                    "Design system and shared component library"
+                ],
+                "statValue": "2 weeks",
+                "statLabel": "between two usable releases",
+                "cta": "Talk about a software project"
+            },
+            "cybersecurity": {
+                "kicker": "03 — Security",
+                "title": "Cybersecurity",
+                "lead": "Reduce your attack surface and detect threats earlier, without slowing your teams down.",
+                "body": "We build security into design and operations practices. Our operations centres monitor events, qualify alerts and support you during crisis exercises.",
+                "points": [
+                    "Technical audit and architecture review",
+                    "Hardening of workstations, identities and access",
+                    "Detection monitoring with Sky Shield",
+                    "Incident response preparation and crisis teams"
+                ],
+                "statValue": "24/7",
+                "statLabel": "human monitoring of critical alerts",
+                "cta": "Request a security assessment"
+            },
+            "sovereignty": {
+                "kicker": "04 — Sovereignty",
+                "title": "Digital sovereignty",
+                "lead": "Take back control of your data, your software and your technology decisions.",
+                "body": "Sovereignty is not an on/off switch. We help you measure it, identify critical dependencies and build a progressive, documented path that your stakeholders can accept.",
+                "points": [
+                    "Mapping of dependencies and critical suppliers",
+                    "Hosting, encryption and reversibility policy",
+                    "Batch migration plan with success indicators",
+                    "Support for legal and technical teams"
+                ],
+                "statValue": "100%",
+                "statLabel": "of reversibility scenarios are documented",
+                "cta": "Assess your sovereignty"
+            }
+        },
+        "cta": {
+            "title": "Your situation does not fit a standard box?",
+            "text": "Tell us about it. We will offer a first reading and a scoping workshop.",
+            "button": "Start a conversation"
+        }
+    },
+    "developers": {
+        "hero": {
+            "kicker": "Documentation",
+            "title": "Build with React SDS and Sky Genesis platforms.",
+            "subtitle": "Quick-start guides, architecture notes and components ready for your Next.js applications."
+        },
+        "tocTitle": "Contents",
+        "quickstart": {
+            "title": "Quick start",
+            "lead": "Add React SDS to your Next.js application and make the design system available across the app.",
+            "step1Title": "1. Install the package",
+            "step1Text": "Use the published package or the workspace dependency for local development.",
+            "step2Title": "2. Load the official stylesheet",
+            "step2Text": "Import main.css once from the application root.",
+            "step3Title": "3. Enable the Next.js provider",
+            "step3Text": "The provider connects SDS components to your router and initialises menu behaviour.",
+            "codeLabel": "Installation example",
+            "codeInstall": "pnpm add @skygenesisenterprise/react-sds\n# or, inside this repository\n# \"@skygenesisenterprise/react-sds\": \"workspace:*\"",
+            "codeCssLabel": "Global import",
+            "codeCss": "import \"@skygenesisenterprise/react-sds/main.css\";",
+            "codeProviderLabel": "Next.js provider",
+            "codeProvider": "import { DsfrProviderBase, StartDsfrOnHydration } from \"@skygenesisenterprise/react-sds/next-app-router\";\n\nexport function AppProvider({ children }: { children: React.ReactNode }) {\n    return (\n        <DsfrProviderBase lang=\"fr\" Link={AppLink} defaultColorScheme=\"light\">\n            <StartDsfrOnHydration />\n            {children}\n        </DsfrProviderBase>\n    );\n}"
+        },
+        "architecture": {
+            "title": "Application architecture",
+            "paragraphs": [
+                "React SDS is a presentation layer: components do not own navigation data or your organization's business rules.",
+                "Site structure, translations and application providers stay in your application. This separation lets you evolve the visual identity without rewriting user journeys."
+            ],
+            "listTitle": "Guiding principles",
+            "listItems": [
+                "Server components by default, client components only for interaction",
+                "Configuration-driven navigation and translations",
+                "Native stylesheets and --sds-* tokens as the single source",
+                "No local replacements for Header and Footer components"
+            ]
+        },
+        "components": {
+            "title": "Key components",
+            "lead": "Every component used by this site is imported directly from the local package.",
+            "colComponent": "Component",
+            "colRole": "Role in this site",
+            "colImport": "Import",
+            "rows": [
+                {"name": "Header", "role": "Institutional signature, primary navigation, quick actions"},
+                {"name": "MainNavigation", "role": "Direct links, dropdown menus and mega menus"},
+                {"name": "Footer", "role": "Link columns, identity and legal information"},
+                {"name": "SDSHero", "role": "Accessible title banner with actions"},
+                {"name": "SDSCard", "role": "Content cards for products, values and news"},
+                {"name": "SDSBreadcrumb", "role": "Localised breadcrumb navigation"},
+                {"name": "Alert", "role": "Form feedback and important messages"},
+                {"name": "Input", "role": "Form fields with label, hint and error state"}
+            ]
+        },
+        "theming": {
+            "title": "Theming",
+            "lead": "The --sds-* tokens carry colour, spacing, typography and radius. Override them at application level only when your brand requires it.",
+            "body": "Dark mode is already described by the tokens. An application can enable it with the dark class or the data-fr-theme attribute. This demonstration intentionally keeps the light theme to show the native SDS rendering.",
+            "codeLabel": "Token override",
+            "code": ":root {\n    --sds-color-primary: #1f3a8a;\n}"
+        },
+        "navigation": {
+            "title": "Navigation and links",
+            "lead": "SDS provides the menu engine; the application provides links and translations.",
+            "body": "In this demo, site-structure.ts describes routes, footer columns and legal links. An adapter passes Next.js links to the SDS provider without changing the library's navigation semantics.",
+            "list": [
+                "Labels come from the FR and EN catalogues",
+                "Internal URLs are prefixed with the active language",
+                "Active state is computed from the current path",
+                "External links open in a new tab"
+            ]
+        },
+        "resources": {
+            "title": "Resources",
+            "github": "React SDS repository",
+            "githubDescription": "Source code, releases and issue tracking on GitHub",
+            "news": "Product news",
+            "newsDescription": "Release announcements and team highlights",
+            "contact": "Contact the team",
+            "contactDescription": "An integration question or a need for support"
+        }
+    },
+    "news": {
+        "hero": {
+            "kicker": "Newsroom",
+            "title": "Announcements, analysis and highlights from Sky Genesis Enterprise.",
+            "subtitle": "Follow our product launches, partnerships and views on sovereign digital technology."
+        },
+        "featuredLabel": "Featured",
+        "secondaryLabel": "Recent publications",
+        "articles": {
+            "sovereign-cloud-2026": {
+                "category": "Cloud",
+                "date": "18 November 2026",
+                "title": "Sky Cloud 2026: a sovereign infrastructure ready for critical workloads",
+                "excerpt": "The new generation of Sky Cloud brings extended availability zones, a redesigned operations console and stronger reversibility commitments.",
+                "body": [
+                    "Sky Genesis Enterprise unveils the 2026 release of Sky Cloud, its sovereign infrastructure platform. This general availability release introduces simpler orchestration, automatically verified backups and a new operations console that non-specialist teams can use.",
+                    "Organizations can now choose a private deployment on their own premises or a community deployment shared between several public bodies. In both cases, data stays in the selected zones and reversibility plans are documented in the contract.",
+                    "The platform is available immediately for new projects. Existing customers will receive a progressive migration path until the second quarter of 2027."
+                ]
+            },
+            "react-sds-1-1": {
+                "category": "Engineering",
+                "date": "2 October 2026",
+                "title": "React SDS 1.1: a redesigned header and footer for institutional websites",
+                "excerpt": "Version 1.1 of the design system introduces a more compact website chrome, an accessible mega menu and documented Next.js integration.",
+                "body": [
+                    "React SDS 1.1 is available. This release upgrades the Header, MainNavigation and Footer components with a calmer presentation inspired by contemporary product websites, while keeping the fr-* classes and DSFR behaviour expected by existing applications.",
+                    "The new mega menu supports categories, lead links and accessible close buttons. Mobile navigation reuses the same data model, so there is no need to maintain two menu structures.",
+                    "The package continues to expose all native styles in main.css. No third-party CSS framework is required to consume the components in a Next.js or React application."
+                ]
+            },
+            "sovereignty-report": {
+                "category": "Sovereignty",
+                "date": "24 September 2026",
+                "title": "2026 report: measuring technology dependency for real",
+                "excerpt": "Our new report proposes a six-dimension assessment grid to make the sovereignty of a digital service measurable.",
+                "body": [
+                    "Sky Genesis Enterprise publishes its annual report on digital sovereignty. The document draws on an analysis of twelve public and private services and proposes a common grid to assess technology dependency.",
+                    "The grid covers hosting, software, data, skills, governance and reversibility. Each dimension is scored with documentary evidence rather than statements of intent.",
+                    "The report recommends treating reversibility as a design requirement and testing it at least once a year, like business continuity exercises."
+                ]
+            },
+            "developer-academy": {
+                "category": "Developers",
+                "date": "5 September 2026",
+                "title": "Developer Academy: four tracks to master React SDS",
+                "excerpt": "Hands-on workshops to design navigation, integrate the Next.js provider and adapt design tokens to your organization.",
+                "body": [
+                    "The Sky Genesis Enterprise Developer Academy is opening registration for the 2026-2027 season. Four tracks are offered to product teams and front-end developers.",
+                    "Each track combines a short theory session with a hands-on workshop based on a real case: institutional website, business portal, service catalogue or technical documentation.",
+                    "Materials and exercises are published under an open licence, and sessions are recorded for teams that cannot attend live."
+                ]
+            }
+        },
+        "detail": {
+            "backToList": "Back to news",
+            "relatedTitle": "Read next",
+            "shareLabel": "Article published by Sky Genesis Enterprise"
+        }
+    },
+    "about": {
+        "hero": {
+            "kicker": "About",
+            "title": "An independent company serving organizations that build the public good.",
+            "subtitle": "Sky Genesis Enterprise has designed, operated and documented open digital building blocks since 2018."
+        },
+        "mission": {
+            "kicker": "Our mission",
+            "title": "Make technology understandable, controllable and transferable.",
+            "paragraphs": [
+                "We believe an organization cannot be sovereign if it does not understand the systems it uses. That is why we design platforms whose operation can be explained, audited and taken over by client teams.",
+                "Our mission rests on three inseparable commitments: provide reliable infrastructure, deliver accessible software and transfer the skills needed to operate them."
+            ],
+            "quote": "Sovereignty is not a sales promise. It is a concrete ability to decide, to prove and to change course."
+        },
+        "values": {
+            "kicker": "Our values",
+            "title": "Four principles guide our daily decisions.",
+            "subtitle": "They apply to our technical choices, client relationships and governance.",
+            "items": {
+                "sovereignty": {
+                    "tag": "Sovereignty",
+                    "title": "Sovereignty",
+                    "description": "Every building block must remain controllable by the organization that uses it, with open formats and documented exit scenarios."
+                },
+                "clarity": {
+                    "tag": "Clarity",
+                    "title": "Clarity",
+                    "description": "A readable interface, accurate documentation and understandable billing are worth more than a hidden feature."
+                },
+                "craft": {
+                    "tag": "Craft",
+                    "title": "Craft",
+                    "description": "We measure quality by accessibility, robustness and maintainability as much as by delivered features."
+                },
+                "responsibility": {
+                    "tag": "Responsibility",
+                    "title": "Responsibility",
+                    "description": "Our security, reversibility and environmental commitments are tracked and published."
+                }
+            }
+        },
+        "governance": {
+            "kicker": "Governance",
+            "title": "Readable governance and explicit responsibilities.",
+            "lead": "Sky Genesis Enterprise combines a board of directors, an ethics committee and autonomous product teams. Structural decisions are documented and shared with stakeholders.",
+            "colArea": "Area",
+            "colOwner": "Responsible body",
+            "colCadence": "Review cadence",
+            "rows": [
+                {"area": "Strategy and sovereignty", "owner": "Board of directors", "cadence": "Quarterly"},
+                {"area": "Security and continuity", "owner": "Risk committee", "cadence": "Monthly"},
+                {"area": "Ethics and responsible use", "owner": "Independent ethics committee", "cadence": "Twice a year"},
+                {"area": "Product quality", "owner": "Product and design system teams", "cadence": "Continuous"},
+                {"area": "Client commitments", "owner": "Operations department", "cadence": "Annual review"}
+            ]
+        },
+        "commitments": {
+            "kicker": "Commitments",
+            "title": "What we commit to do, and to prove.",
+            "items": [
+                {"title": "Digital accessibility", "description": "We design our interfaces to aim for WCAG AA and publish the results of our assessments."},
+                {"title": "Open software", "description": "The key components of our design system are published under the MIT licence, with a public release history."},
+                {"title": "Reversibility", "description": "Every cloud contract describes how data and configurations can be recovered."},
+                {"title": "Environmental footprint", "description": "We measure the consumption of our infrastructure and favour extending the life of hardware."}
+            ]
+        },
+        "cta": {
+            "title": "Do you share our convictions?",
+            "text": "Let's meet to discuss your mission and how we can contribute to it.",
+            "primary": "Write to us"
+        }
+    },
+    "contact": {
+        "hero": {
+            "kicker": "Contact",
+            "title": "Let's talk about your next digital project.",
+            "subtitle": "Describe your need in a few lines. This demonstration form runs only in your browser."
+        },
+        "form": {
+            "title": "Send a message",
+            "intro": "Fields marked as required must be completed before sending.",
+            "requiredNote": "* Required field",
+            "name": {
+                "label": "Full name *",
+                "placeholder": "Your first and last name",
+                "error": "Enter your full name."
+            },
+            "organization": {
+                "label": "Organization",
+                "placeholder": "Name of your organization"
+            },
+            "email": {
+                "label": "Email address *",
+                "hint": "Used only to reply to you in this demonstration.",
+                "placeholder": "you@organization.test",
+                "error": "Enter a valid email address."
+            },
+            "topic": {
+                "label": "What is your request about? *",
+                "placeholder": "Select a topic",
+                "error": "Choose a topic.",
+                "options": {
+                    "cloud": "Cloud and infrastructure",
+                    "software": "Software development",
+                    "security": "Cybersecurity",
+                    "partnership": "Partnership",
+                    "other": "Other request"
+                }
+            },
+            "preferred": {
+                "legend": "How would you prefer to communicate?",
+                "options": {
+                    "email": "In writing",
+                    "meeting": "In an online meeting"
+                }
+            },
+            "message": {
+                "label": "Your message *",
+                "hint": "Describe the context, constraints and expected timeline.",
+                "placeholder": "Your message…",
+                "error": "Write at least 20 characters."
+            },
+            "consent": {
+                "label": "I agree that this information may be used to handle my request in this local demonstration. *",
+                "error": "You must accept this condition to send the message."
+            },
+            "submit": "Send message",
+            "reset": "Clear form",
+            "successTitle": "Message ready to process",
+            "successDescription": "Your message was validated locally. No data was sent to a server in this demonstration.",
+            "errorTitle": "The form contains errors",
+            "errorDescription": "Correct the highlighted fields and try again."
+        },
+        "aside": {
+            "title": "Other ways to connect",
+            "githubTitle": "React SDS team",
+            "githubText": "Browse source code, releases and open issues on the public repository.",
+            "githubCta": "Open the GitHub repository",
+            "responseTitle": "Response time",
+            "responseText": "In a real setting, our team replies to qualified requests within two business days.",
+            "officeTitle": "Distributed team",
+            "officeText": "Our teams work from several European countries and regularly meet clients on site."
+        }
+    },
+    "legal": {
+        "pages": {
+            "terms": {
+                "title": "Legal notice",
+                "description": "Information about the publisher, hosting and use of this demonstration site.",
+                "updated": "Last updated: 20 December 2026",
+                "sections": [
+                    {"title": "Site publisher", "paragraphs": ["This site is a Sky Genesis Enterprise demonstration built with React SDS. It is not a production service.", "The content, brands and scenarios shown are fictional or serve only to illustrate use of the design system."]},
+                    {"title": "Hosting and availability", "paragraphs": ["The demonstration runs locally or on infrastructure of your choice. No availability commitment is attached to this site."]},
+                    {"title": "Intellectual property", "paragraphs": ["React SDS is distributed under the MIT licence. Other demonstration content remains the property of Sky Genesis Enterprise."]}
+                ]
+            },
+            "privacy": {
+                "title": "Privacy",
+                "description": "How this demonstration handles information entered in the contact form.",
+                "updated": "Last updated: 20 December 2026",
+                "sections": [
+                    {"title": "No transmission", "paragraphs": ["The contact form runs only in the browser. Entered values are not sent to any server and disappear when you leave the page."]},
+                    {"title": "Trackers", "paragraphs": ["This demonstration uses no advertising cookies and no analytics tools."]},
+                    {"title": "Your rights", "paragraphs": ["Because no data is retained, no access or deletion request is needed for this demonstration."]}
+                ]
+            },
+            "accessibility": {
+                "title": "Digital accessibility", "description": "Our accessibility approach and the points to check in this demonstration.", "updated": "Last updated: 20 December 2026", "sections": [
+                    {"title": "Approach", "paragraphs": ["Sky Genesis Enterprise aims to make its interfaces conform to WCAG AA. React SDS provides semantic components, visible focus and explicit labels."]},
+                    {"title": "Points to verify", "paragraphs": ["This demonstration has not yet undergone a full accessibility audit. Keyboard journeys, contrast and error messages must be checked before production use."]},
+                    {"title": "Report a problem", "paragraphs": ["Use the contact form in this demonstration to describe a difficulty you encountered while navigating."]}
+                ]
+            },
+            "cookies": {
+                "title": "Cookies", "description": "Information about cookies and local storage used by the site.", "updated": "Last updated: 20 December 2026", "sections": [
+                    {"title": "Necessary cookies", "paragraphs": ["The site uses only technical cookies strictly necessary for display and navigation. No consent is required for these items."]},
+                    {"title": "Analytics", "paragraphs": ["No analytics tool is installed in this demonstration."]},
+                    {"title": "Display preferences", "paragraphs": ["The light theme is used by default. Theme changes offered by the design system stay local to your browser."]}
+                ]
+            }
+        }
+    },
+    "sitemap": {
+        "hero": {
+            "kicker": "Site map",
+            "title": "All public pages of Sky Genesis Enterprise.",
+            "subtitle": "Find the main sections, institutional pages and developer resources."
+        },
+        "groups": {
+            "primary": "Primary navigation",
+            "company": "Institutional information",
+            "legalTitle": "Legal information"
+        },
+        "links": {
+            "terms": "Legal notice",
+            "privacy": "Privacy",
+            "accessibility": "Digital accessibility",
+            "cookies": "Cookies"
+        }
+    },
+    "notFound": {
+        "title": "Page not found",
+        "text": "The page you are looking for does not exist or has moved.",
+        "home": "Back to home"
+    }
+}

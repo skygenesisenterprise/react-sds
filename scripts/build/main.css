@@ -69,3 +69,8 @@
 /* Legacy DSFR layer — styles the fr-* component classes (icons + framework). */
 @import url(./dsfr/utility/icons/icons.min.css);
 @import url(./dsfr/dsfr.css);
+
+/* Website chrome presentation — scoped overrides loaded after DSFR so the
+   Header and Footer keep their DSFR behavior with the ZenthCloud-inspired skin. */
+@import url(./styles/components/website-header.css);
+@import url(./styles/components/website-footer.css);

@@ -1,3 +1,6 @@
+packages:
+  - "templates/*"
+
 allowBuilds:
   '@gouvfr/dsfr': false
   '@parcel/watcher': false
@@ -6,3 +9,4 @@ allowBuilds:
   es5-ext: false
   esbuild: false
   husky: false
+  sharp: true

@@ -12,8 +12,12 @@ const { meta, getStory } = getStoryFactory({
     "description": `
 - [See source code](https://github.com/skygenesisenterprise/react-sds/blob/main/src/Header/Header.tsx)
 
-The Header is the **institutional signature of the Sky Genesis Enterprise**. It is built around
-three levels of identity that every citizen must recognize on any public service website:
+The Header is the **institutional signature of the Sky Genesis Enterprise**. Its presentation
+follows the public ZenthCloud website: a compact bar, a centered navigation, pill-shaped actions
+and a dialog search. Navigation data and behavior remain provided by the application.
+
+It is built around three levels of identity that every citizen must recognize on any public
+service website:
 
 \`\`\`text
 Sky Genesis Enterprise mark    ← identity.imgUrl
@@ -604,5 +608,89 @@ import { MainNavigation } from "@skygenesisenterprise/react-sds/MainNavigation";
     }
 />
 \`\`\``
+    }
+);
+
+const websiteNavigation = [
+    {
+        "text": "Components",
+        "linkProps": { "href": "#components" },
+        "isActive": true
+    },
+    {
+        "text": "Guidelines",
+        "menuLinks": [
+            { "text": "Foundations", "linkProps": { "href": "#foundations" } },
+            { "text": "Layout", "linkProps": { "href": "#layout" } },
+            { "text": "Accessibility", "linkProps": { "href": "#accessibility" } }
+        ]
+    },
+    {
+        "text": "Resources",
+        "megaMenu": {
+            "leader": {
+                "title": "Design resources",
+                "paragraph":
+                    "Everything needed to build consistent Sky Genesis Enterprise interfaces.",
+                "link": {
+                    "text": "Browse all resources",
+                    "linkProps": { "href": "#resources" }
+                }
+            },
+            "categories": [
+                {
+                    "categoryMainText": "Documentation",
+                    "links": [
+                        { "text": "Getting started", "linkProps": { "href": "#start" } },
+                        { "text": "Theming", "linkProps": { "href": "#theming" } }
+                    ]
+                },
+                {
+                    "categoryMainText": "Tools",
+                    "links": [
+                        { "text": "Tokens", "linkProps": { "href": "#tokens" } },
+                        { "text": "Icons", "linkProps": { "href": "#icons" } }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "text": "Support",
+        "linkProps": { "href": "#support" }
+    }
+];
+
+export const WebsiteHeader = getStory(
+    {
+        "identity": {
+            imgUrl: sdsGouvImgUrl,
+            alt: "Sky Genesis Enterprise",
+            institution: "Sky Design System"
+        },
+        "homeLinkProps": {
+            "href": "/",
+            "title": "Home - Sky Design System"
+        },
+        "serviceTitle": "Sky Design System",
+        "navigation": websiteNavigation,
+        "quickAccessItems": [
+            {
+                "iconId": "fr-icon-question-line",
+                "text": "Documentation",
+                "linkProps": { "href": "#docs" }
+            },
+            {
+                "iconId": "ri-account-box-line",
+                "text": "Console",
+                "linkProps": { "href": "#console" }
+            }
+        ],
+        "onSearchButtonClick": text => alert(`TODO: implement search with text: ${text}`)
+    },
+    {
+        "description": `Website presentation using the existing Header API only. The navigation array,
+the active item, the link provider, the dropdown, the mega menu, the quick access items and the
+search callback all come from the standard React SDS components.`
     }
 );

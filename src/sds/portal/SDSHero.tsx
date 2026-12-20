@@ -8,6 +8,8 @@ import "../../styles/components/sds-portal.css";
 export type SDSHeroProps = {
     className?: string;
     style?: React.CSSProperties;
+    /** Visual layout. `showcase` renders the inset brand panel used on home pages. */
+    variant?: "default" | "showcase";
     /** Optional kicker (small uppercase label above the title). */
     kicker?: React.ReactNode;
     title?: React.ReactNode;
@@ -22,19 +24,44 @@ export type SDSHeroProps = {
  * a subtitle and optional action buttons.
  */
 export const SDSHero = (props: SDSHeroProps) => {
-    const { className, style, kicker, title, subtitle, actions, tone = "primary" } = props;
+    const {
+        className,
+        style,
+        variant = "default",
+        kicker,
+        title,
+        subtitle,
+        actions,
+        tone = "primary"
+    } = props;
+
+    const content = (
+        <>
+            {kicker !== undefined && <p className="sds-hero__kicker">{kicker}</p>}
+            {title !== undefined && <h1 className="sds-hero__title">{title}</h1>}
+            {subtitle !== undefined && <p className="sds-hero__subtitle">{subtitle}</p>}
+            {actions !== undefined && <div className="sds-hero__actions">{actions}</div>}
+        </>
+    );
 
     return (
         <section
-            className={cx("sds-hero", tone === "subtle" && "sds-hero--subtle", className)}
+            className={cx(
+                "sds-hero",
+                tone === "subtle" && "sds-hero--subtle",
+                variant === "showcase" && "sds-hero--showcase",
+                className
+            )}
             data-tone={tone}
+            data-variant={variant}
             style={style}
         >
             <div className="sds-container">
-                {kicker !== undefined && <p className="sds-hero__kicker">{kicker}</p>}
-                {title !== undefined && <h1 className="sds-hero__title">{title}</h1>}
-                {subtitle !== undefined && <p className="sds-hero__subtitle">{subtitle}</p>}
-                {actions !== undefined && <div className="sds-hero__actions">{actions}</div>}
+                {variant === "showcase" ? (
+                    <div className="sds-hero__panel">{content}</div>
+                ) : (
+                    content
+                )}
             </div>
         </section>
     );

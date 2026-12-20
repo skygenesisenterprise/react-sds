@@ -20,6 +20,8 @@ export { SDSGovernmentFooter } from "./SDSGovernmentFooter";
 export type { SDSGovernmentFooterProps, SDSFooterColumn } from "./SDSGovernmentFooter";
 export { SDSHero } from "./SDSHero";
 export type { SDSHeroProps } from "./SDSHero";
+export { SDSPageHeader } from "./SDSPageHeader";
+export type { SDSPageHeaderProps } from "./SDSPageHeader";
 export { SDSServiceBanner } from "./SDSServiceBanner";
 export type { SDSServiceBannerProps, SDSServiceBannerTone } from "./SDSServiceBanner";
 export { SDSOfficialNotice } from "./SDSOfficialNotice";

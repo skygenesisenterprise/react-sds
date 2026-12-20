@@ -1,6 +1,6 @@
 {
     "name": "@skygenesisenterprise/react-sds",
-    "version": "1.1.0",
+    "version": "1.1.8",
     "packageManager": "pnpm@12.30.1",
     "description": "Official React implementation of the Sky Design System (SDS) by Sky Genesis Enterprise.",
     "repository": {
@@ -13,6 +13,10 @@
     "scripts": {
         "prepare": "patch-package",
         "build": "ts-node -T scripts/build",
+        "dev:website": "node scripts/dev-website.mjs",
+        "build:website": "pnpm --filter @skygenesisenterprise/website-template build",
+        "typecheck:website": "pnpm --filter @skygenesisenterprise/website-template typecheck",
+        "start:website": "pnpm --filter @skygenesisenterprise/website-template start",
         "rebuild-picto": "ts-node -T scripts/picto-builder.ts src/picto/pictogrammes-svg src/picto",
         "_link": "ts-node -T scripts/link-in-integration-apps.ts",
         "link-external": "ts-node -T scripts/link-in-external-project.ts",
@@ -1384,6 +1388,10 @@
             "types": "./dist/sds/portal/SDSOfficialNotice.d.ts",
             "default": "./dist/sds/portal/SDSOfficialNotice.js"
         },
+        "./sds/portal/SDSPageHeader": {
+            "types": "./dist/sds/portal/SDSPageHeader.d.ts",
+            "default": "./dist/sds/portal/SDSPageHeader.js"
+        },
         "./sds/portal/SDSPagination": {
             "types": "./dist/sds/portal/SDSPagination.d.ts",
             "default": "./dist/sds/portal/SDSPagination.js"
@@ -1452,6 +1460,8 @@
         "./styles/components/sds-search.css": "./dist/styles/components/sds-search.css",
         "./styles/components/sds-typography.css": "./dist/styles/components/sds-typography.css",
         "./styles/components/table.css": "./dist/styles/components/table.css",
+        "./styles/components/website-footer.css": "./dist/styles/components/website-footer.css",
+        "./styles/components/website-header.css": "./dist/styles/components/website-header.css",
         "./styles/layout.css": "./dist/styles/layout.css",
         "./styles/reset.css": "./dist/styles/reset.css",
         "./styles/themes.css": "./dist/styles/themes.css",

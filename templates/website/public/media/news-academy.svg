@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Abstract developer academy illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b1a12"/>
+      <stop offset="1" stop-color="#8a4a22"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="690" cy="90" r="190" fill="#ffd08f" opacity=".15"/>
+  <circle cx="110" cy="400" r="200" fill="#ffd08f" opacity=".1"/>
+  <g transform="translate(150 70)">
+    <rect width="500" height="310" rx="22" fill="#1a1010" fill-opacity=".55" stroke="#ffd08f" stroke-opacity=".28"/>
+    <circle cx="38" cy="34" r="7" fill="#ffb86b"/>
+    <circle cx="62" cy="34" r="7" fill="#ffd08f" opacity=".7"/>
+    <circle cx="86" cy="34" r="7" fill="#ffffff" opacity=".35"/>
+    <g font-family="monospace" font-size="20" fill="#ffe3bd">
+      <text x="38" y="104">&lt;Header identity=&#123;site&#125;</text>
+      <text x="38" y="144" fill="#ffd08f">  navigation=&#123;navigation&#125;</text>
+      <text x="38" y="184" fill="#ffffff" fill-opacity=".7">  quickAccessItems=&#123;items&#125;</text>
+      <text x="38" y="224">&gt;Sky Genesis Enterprise&lt;/Header&gt;</text>
+    </g>
+    <g fill="#ffb86b" fill-opacity=".8">
+      <rect x="38" y="258" width="88" height="22" rx="11"/>
+      <rect x="140" y="258" width="130" height="22" rx="11" fill-opacity=".45"/>
+    </g>
+  </g>
+</svg>

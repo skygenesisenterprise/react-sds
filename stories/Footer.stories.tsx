@@ -25,7 +25,11 @@ const { meta, getStory } = getStoryFactory({
     sectionName,
     "wrappedComponent": { Footer },
     "description": `
-- [See source code](https://github.com/skygenesisenterprise/react-sds/blob/main/src/Footer.tsx)`,
+- [See source code](https://github.com/skygenesisenterprise/react-sds/blob/main/src/Footer.tsx)
+
+The presentation follows the public ZenthCloud website: a brand rail beside responsive link
+columns, compact link typography and a legal row separated by a rule. All content remains
+application-owned through the existing Footer props.`,
     "argTypes": {
         "accessibility": {
             "options": (() => {
@@ -267,3 +271,65 @@ export const WithLinkListAndLangOnCategoryName = getStory({
     }) as FooterProps.LinkList.List,
     linkListTitle: <h2>Liens utiles</h2>
 });
+
+export const WebsiteFooter = getStory(
+    {
+        "accessibility": "fully compliant",
+        "identity": {
+            imgUrl: sdsGouvImgUrl,
+            alt: "Sky Genesis Enterprise",
+            institution: "Sky Design System"
+        },
+        "homeLinkProps": {
+            "href": "/",
+            "title": "Home - Sky Design System"
+        },
+        "contentDescription":
+            "Documentation, components and design resources for Sky Genesis Enterprise products.",
+        "linkListTitle": <h2>Explore the design system</h2>,
+        "linkList": [
+            {
+                "categoryName": "Foundations",
+                "links": [
+                    { "text": "Colors", "linkProps": { "href": "#colors" } },
+                    { "text": "Typography", "linkProps": { "href": "#typography" } },
+                    { "text": "Spacing", "linkProps": { "href": "#spacing" } }
+                ]
+            },
+            {
+                "categoryName": "Components",
+                "links": [
+                    { "text": "Header", "linkProps": { "href": "#header" } },
+                    { "text": "Footer", "linkProps": { "href": "#footer" } },
+                    { "text": "Navigation", "linkProps": { "href": "#navigation" } }
+                ]
+            },
+            {
+                "categoryName": "Resources",
+                "links": [
+                    { "text": "Getting started", "linkProps": { "href": "#start" } },
+                    { "text": "Migration guide", "linkProps": { "href": "#migration" } }
+                ]
+            },
+            {
+                "categoryName": "Community",
+                "links": [
+                    { "text": "Contributing", "linkProps": { "href": "#contributing" } },
+                    { "text": "Releases", "linkProps": { "href": "#releases" } }
+                ]
+            }
+        ] as FooterProps.LinkList.List,
+        "websiteMapLinkProps": { "href": "#sitemap" },
+        "accessibilityLinkProps": { "href": "#accessibility" },
+        "termsLinkProps": { "href": "#terms" },
+        "bottomItems": [
+            { "text": "Privacy", "linkProps": { "href": "#privacy" } },
+            { "text": "Cookies", "linkProps": { "href": "#cookies" } }
+        ],
+        "license": <>© 2026 Sky Genesis Enterprise. All rights reserved.</>
+    },
+    {
+        "description": `Website presentation using the existing Footer API only: configurable
+columns, identity, legal links and license node. No ZenthCloud content or URLs are embedded.`
+    }
+);

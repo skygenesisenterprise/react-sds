@@ -21,8 +21,7 @@ import type { MainNavigationProps } from "../MainNavigation";
 import { MainNavigation } from "../MainNavigation";
 import { Display } from "../Display/Display";
 import { setIdentityAndHomeLinkProps } from "../zz_internal/identityAndHomeLinkProps";
-import "../assets/sds-identity.css";
-import "../styles/components/website-header.css";
+import "../assets/astoria-identity.css";
 import { typeGuard } from "tsafe/typeGuard";
 import { SearchButton } from "../SearchBar/SearchButton";
 import { useTranslation as useSearchBarTranslation } from "../SearchBar/SearchBar";
@@ -31,11 +30,11 @@ export type HeaderProps = {
     className?: string;
     id?: string;
     /**
-     * The institutional signature of the site: the Sky Genesis Enterprise identity
-     * lockup and the administrative authority the site belongs to.
+     * The institutional signature of the site: the national mark of the Republic of Astoria
+     * (official flag/emblem lockup) and the administrative authority the site belongs to.
      *
      * ```txt
-     *  Sky Genesis Enterprise mark     ← identity.imgUrl
+     *  🇦🇴  République d'Astoria        ← identity.imgUrl (the lockup includes the name of the Republic)
      *      Gouvernement                ← identity.institution
      * ```
      */
@@ -94,13 +93,13 @@ export type HeaderProps = {
 export namespace HeaderProps {
     export type Identity = {
         /**
-         * URL of the Sky Genesis Enterprise mark (SVG preferred). The official asset is
-         * supplied by the host application until verified branding is available.
+         * URL of the official Astoria mark. It must feature the national flag/emblem and the
+         * "République d'Astoria" wordmark (SVG preferred, no emoji flag).
          */
         imgUrl: string;
         /**
-         * Accessible alternative of the image; it should name the organization
-         * (e.g. "Sky Genesis Enterprise").
+         * Accessible alternative of the image. As the image contains the name of the Republic,
+         * the alt text should name it (e.g. "République d'Astoria").
          */
         alt: string;
         /**
@@ -133,7 +132,7 @@ export namespace HeaderProps {
 
 export const headerMenuModalIdPrefix = "header-menu-modal";
 
-/** @see <https://github.com/skygenesisenterprise/react-sds/?path=/docs/components-header> */
+/** @see <https://codegouvaor.github.io/react-ads/?path=/docs/components-header> */
 export const Header = memo(
     forwardRef<HTMLDivElement, HeaderProps>((props, ref) => {
         const {
@@ -176,7 +175,7 @@ export const Header = memo(
         const { Link } = getLink();
 
         const getQuickAccessNode = (usecase: "mobile" | "desktop") => (
-            <ul className={cx(fr.cx("fr-btns-group"), "sds-website-header__actions-list")}>
+            <ul className={fr.cx("fr-btns-group")}>
                 {quickAccessItems.map((quickAccessItem, i) => (
                     <li key={i}>
                         {(() => {
@@ -216,71 +215,40 @@ export const Header = memo(
                 <header
                     role="banner"
                     id={id}
-                    className={cx(
-                        fr.cx("fr-header"),
-                        "sds-website-header",
-                        classes.root,
-                        className
-                    )}
+                    className={cx(fr.cx("fr-header"), classes.root, className)}
                     ref={ref}
                     style={style}
                     {...rest}
                 >
-                    <div
-                        className={cx(
-                            fr.cx("fr-header__body" as any),
-                            "sds-website-header__body",
-                            classes.body
-                        )}
-                    >
-                        <div
-                            className={cx(
-                                fr.cx("fr-container"),
-                                "sds-website-header__container",
-                                classes.container
-                            )}
-                        >
-                            <div
-                                className={cx(
-                                    fr.cx("fr-header__body-row"),
-                                    "sds-website-header__row",
-                                    classes.bodyRow
-                                )}
-                            >
+                    <div className={cx(fr.cx("fr-header__body" as any), classes.body)}>
+                        <div className={cx(fr.cx("fr-container"), classes.container)}>
+                            <div className={cx(fr.cx("fr-header__body-row"), classes.bodyRow)}>
                                 <div
                                     className={cx(
                                         fr.cx(
                                             "fr-header__brand",
                                             serviceTitle === undefined && "fr-enlarge-link"
                                         ),
-                                        "sds-website-header__brand",
                                         classes.brand
                                     )}
                                 >
                                     <div
                                         className={cx(
                                             fr.cx("fr-header__brand-top"),
-                                            "sds-website-header__brand-top",
                                             classes.brandTop
                                         )}
                                     >
-                                        <div
-                                            className={cx(
-                                                fr.cx("fr-header__logo"),
-                                                "sds-website-header__logo",
-                                                classes.logo
-                                            )}
-                                        >
+                                        <div className={cx(fr.cx("fr-header__logo"), classes.logo)}>
                                             <Link
                                                 {...homeLinkProps}
                                                 className={cx(
-                                                    "sds-identity__link",
+                                                    "ads-identity__link",
                                                     classes.identity
                                                 )}
                                             >
                                                 <img
                                                     className={cx(
-                                                        "sds-identity__img",
+                                                        "ads-identity__img",
                                                         classes.identityImg
                                                     )}
                                                     src={identity.imgUrl}
@@ -288,15 +256,7 @@ export const Header = memo(
                                                 />
                                                 <span
                                                     className={cx(
-                                                        "sds-website-header__wordmark",
-                                                        classes.institution
-                                                    )}
-                                                >
-                                                    {identity.alt}
-                                                </span>
-                                                <span
-                                                    className={cx(
-                                                        "sds-identity__institution",
+                                                        "ads-identity__institution",
                                                         classes.institution
                                                     )}
                                                 >
@@ -311,16 +271,15 @@ export const Header = memo(
                                             <div
                                                 className={cx(
                                                     fr.cx("fr-header__navbar"),
-                                                    "sds-website-header__navbar",
                                                     classes.navbar
                                                 )}
                                             >
                                                 {isSearchBarEnabled && (
                                                     <button
                                                         id={`${id}-search-button`}
-                                                        className={cx(
-                                                            fr.cx("fr-btn--search", "fr-btn"),
-                                                            "sds-website-header__search-trigger"
+                                                        className={fr.cx(
+                                                            "fr-btn--search",
+                                                            "fr-btn"
                                                         )}
                                                         data-fr-opened={false}
                                                         aria-controls={searchModalId}
@@ -330,10 +289,7 @@ export const Header = memo(
                                                     </button>
                                                 )}
                                                 <button
-                                                    className={cx(
-                                                        fr.cx("fr-btn--menu", "fr-btn"),
-                                                        "sds-website-header__menu-trigger"
-                                                    )}
+                                                    className={fr.cx("fr-btn--menu", "fr-btn")}
                                                     data-fr-opened="false"
                                                     aria-controls={menuModalId}
                                                     id={menuButtonId}
@@ -344,14 +300,12 @@ export const Header = memo(
                                             </div>
                                         )}
                                     </div>
-                                    {serviceTitle !== undefined && (
-                                        <div
-                                            className={cx(
-                                                fr.cx("fr-header__service"),
-                                                "sds-website-header__service",
-                                                classes.service
-                                            )}
-                                        >
+                                    {serviceTitle !== undefined && (                                            <div
+                                                className={cx(
+                                                    fr.cx("fr-header__service"),
+                                                    classes.service
+                                                )}
+                                            >
                                             <Link {...homeLinkProps}>
                                                 <p
                                                     className={cx(
@@ -377,17 +331,11 @@ export const Header = memo(
                                 </div>
 
                                 {(quickAccessItems.length > 0 || isSearchBarEnabled) && (
-                                    <div
-                                        className={cx(
-                                            fr.cx("fr-header__tools"),
-                                            "sds-website-header__tools"
-                                        )}
-                                    >
+                                    <div className={fr.cx("fr-header__tools")}>
                                         {quickAccessItems.length > 0 && (
                                             <div
                                                 className={cx(
                                                     fr.cx("fr-header__tools-links"),
-                                                    "sds-website-header__actions",
                                                     classes.toolsLinks
                                                 )}
                                             >
@@ -396,26 +344,8 @@ export const Header = memo(
                                         )}
 
                                         {isSearchBarEnabled && (
-                                            <button
-                                                id={`${id}-search-button-desktop`}
-                                                className={cx(
-                                                    fr.cx("fr-btn--search", "fr-btn"),
-                                                    "sds-website-header__search-trigger"
-                                                )}
-                                                data-fr-opened={false}
-                                                aria-controls={searchModalId}
-                                                title={tSearchBar("label")}
-                                            >
-                                                {tSearchBar("label")}
-                                            </button>
-                                        )}
-
-                                        {isSearchBarEnabled && (
                                             <div
-                                                className={cx(
-                                                    fr.cx("fr-header__search", "fr-modal"),
-                                                    "sds-website-header__search"
-                                                )}
+                                                className={fr.cx("fr-header__search", "fr-modal")}
                                                 id={searchModalId}
                                                 aria-labelledby={`${id}-search-bar-button`}
                                             >
@@ -485,11 +415,7 @@ export const Header = memo(
                     </div>
                     {(navigation !== undefined || quickAccessItems.length !== 0) && (
                         <div
-                            className={cx(
-                                fr.cx("fr-header__menu", "fr-modal"),
-                                "sds-website-header__menu",
-                                classes.menu
-                            )}
+                            className={cx(fr.cx("fr-header__menu", "fr-modal"), classes.menu)}
                             id={menuModalId}
                             aria-labelledby={menuButtonId}
                         >
@@ -505,7 +431,6 @@ export const Header = memo(
                                 <div
                                     className={cx(
                                         fr.cx("fr-header__menu-links"),
-                                        "sds-website-header__menu-links",
                                         classes.menuLinks
                                     )}
                                 >

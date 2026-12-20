@@ -1,11 +1,11 @@
 /**
- * SDS Native `DocumentCard` — a generic document/file entry.
+ * ADS Native `DocumentCard` — a generic document/file entry.
  */
 
 import * as React from "react";
 import { View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import { useSDSTheme } from "../theme";
+import { useADSTheme } from "../theme";
 import { Text, Icon } from "../primitives";
 import { Card } from "./Card";
 import { StatusBadge, type StatusKey } from "./StatusBadge";
@@ -38,7 +38,7 @@ export function DocumentCard(props: DocumentCardProps) {
         testID
     } = props;
 
-    const { colors, tokens } = useSDSTheme();
+    const { colors, tokens } = useADSTheme();
 
     return (
         <Card
@@ -65,10 +65,7 @@ export function DocumentCard(props: DocumentCardProps) {
                 <View style={{ flex: 1, gap: tokens.spacing.xs }}>
                     <Text
                         numberOfLines={2}
-                        style={{
-                            fontWeight: tokens.typography["fontWeight-medium"],
-                            color: colors.text
-                        }}
+                        style={{ fontWeight: tokens.typography["fontWeight-medium"], color: colors.text }}
                     >
                         {title}
                     </Text>

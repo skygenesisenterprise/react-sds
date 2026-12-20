@@ -58,7 +58,7 @@ export namespace FieldsetProps {
     };
 }
 
-/** @see <https://github.com/skygenesisenterprise/react-sds/?path=/docs/components-radiobutton> */
+/** @see <https://codegouvaor.github.io/react-ads/?path=/docs/components-radiobutton> */
 export const Fieldset = memo(
     forwardRef<HTMLFieldSetElement, FieldsetProps>((props, ref) => {
         const {

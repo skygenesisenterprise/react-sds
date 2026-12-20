@@ -72,7 +72,7 @@ const getPaginationParts = ({ count, defaultPage }: { count: number; defaultPage
     ];
 };
 
-/** @see <https://github.com/skygenesisenterprise/react-sds/?path=/docs/components-pagination> */
+/** @see <https://codegouvaor.github.io/react-ads/?path=/docs/components-pagination> */
 export const Pagination = memo(
     forwardRef<HTMLDivElement, PaginationProps>((props, ref) => {
         const {

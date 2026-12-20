@@ -1,10 +1,10 @@
 /**
- * SDS typography — the base scale of the system.
+ * ADS typography — the base scale of the system.
  *
- * Part of the official Sky Design System CSS foundation, loaded by
- * `@skygenesisenterprise/react-sds/main.css`. Centralizes the typography shared by every
+ * Part of the official Astoria Design System CSS foundation, loaded by
+ * `@codegouvaor/react-ads/main.css`. Centralizes the typography shared by every
  * government application: headings, paragraphs, inline semantics, blockquote, code,
- * pre and lists — all sized from `--sds-*` tokens.
+ * pre and lists — all sized from `--ads-*` tokens.
  *
  * For editorial content (`.gov-prose`) see `components/prose.css`.
  */
@@ -12,45 +12,45 @@
 /* ---- Headings ------------------------------------------------------------ */
 
 h1 {
-    margin: 0 0 var(--sds-space-5);
-    font-size: var(--sds-font-size-3xl);
-    font-weight: var(--sds-font-weight-bold);
-    line-height: var(--sds-line-height-heading);
+    margin: 0 0 var(--ads-space-5);
+    font-size: var(--ads-font-size-3xl);
+    font-weight: var(--ads-font-weight-bold);
+    line-height: var(--ads-line-height-heading);
 }
 
 h2 {
-    margin: var(--sds-space-8) 0 var(--sds-space-4);
-    font-size: var(--sds-font-size-2xl);
-    font-weight: var(--sds-font-weight-bold);
-    line-height: var(--sds-line-height-heading);
+    margin: var(--ads-space-8) 0 var(--ads-space-4);
+    font-size: var(--ads-font-size-2xl);
+    font-weight: var(--ads-font-weight-bold);
+    line-height: var(--ads-line-height-heading);
 }
 
 h3 {
-    margin: var(--sds-space-6) 0 var(--sds-space-3);
-    font-size: var(--sds-font-size-xl);
-    font-weight: var(--sds-font-weight-semibold);
-    line-height: var(--sds-line-height-tight);
+    margin: var(--ads-space-6) 0 var(--ads-space-3);
+    font-size: var(--ads-font-size-xl);
+    font-weight: var(--ads-font-weight-semibold);
+    line-height: var(--ads-line-height-tight);
 }
 
 h4 {
-    margin: var(--sds-space-5) 0 var(--sds-space-3);
-    font-size: var(--sds-font-size-lg);
-    font-weight: var(--sds-font-weight-semibold);
-    line-height: var(--sds-line-height-tight);
+    margin: var(--ads-space-5) 0 var(--ads-space-3);
+    font-size: var(--ads-font-size-lg);
+    font-weight: var(--ads-font-weight-semibold);
+    line-height: var(--ads-line-height-tight);
 }
 
 h5 {
-    margin: var(--sds-space-4) 0 var(--sds-space-2);
-    font-size: var(--sds-font-size-md);
-    font-weight: var(--sds-font-weight-bold);
-    line-height: var(--sds-line-height-tight);
+    margin: var(--ads-space-4) 0 var(--ads-space-2);
+    font-size: var(--ads-font-size-md);
+    font-weight: var(--ads-font-weight-bold);
+    line-height: var(--ads-line-height-tight);
 }
 
 h6 {
-    margin: var(--sds-space-4) 0 var(--sds-space-2);
-    font-size: var(--sds-font-size-sm);
-    font-weight: var(--sds-font-weight-bold);
-    line-height: var(--sds-line-height-tight);
+    margin: var(--ads-space-4) 0 var(--ads-space-2);
+    font-size: var(--ads-font-size-sm);
+    font-weight: var(--ads-font-weight-bold);
+    line-height: var(--ads-line-height-tight);
     text-transform: uppercase;
     letter-spacing: 0.04em;
 }
@@ -58,16 +58,16 @@ h6 {
 /* ---- Paragraphs & inline ------------------------------------------------ */
 
 p {
-    margin: 0 0 var(--sds-space-4);
-    line-height: var(--sds-line-height-body);
+    margin: 0 0 var(--ads-space-4);
+    line-height: var(--ads-line-height-body);
 }
 
 small {
-    font-size: var(--sds-font-size-sm);
+    font-size: var(--ads-font-size-sm);
 }
 
 strong {
-    font-weight: var(--sds-font-weight-bold);
+    font-weight: var(--ads-font-weight-bold);
 }
 
 em {
@@ -75,19 +75,19 @@ em {
 }
 
 mark {
-    background-color: color-mix(in srgb, var(--sds-color-warning) 30%, transparent);
+    background-color: color-mix(in srgb, var(--ads-color-warning) 30%, transparent);
     color: inherit;
     padding-inline: 0.15em;
-    border-radius: var(--sds-radius-small);
+    border-radius: var(--ads-radius-small);
 }
 
 /* ---- Blockquote ---------------------------------------------------------- */
 
 blockquote {
-    margin: var(--sds-space-5) 0;
-    padding: var(--sds-space-1) var(--sds-space-5);
-    border-left: 3px solid var(--sds-color-border);
-    color: var(--sds-color-text-muted);
+    margin: var(--ads-space-5) 0;
+    padding: var(--ads-space-1) var(--ads-space-5);
+    border-left: 3px solid var(--ads-color-border);
+    color: var(--ads-color-text-muted);
     font-style: italic;
 }
 
@@ -100,21 +100,21 @@ blockquote p:last-child {
 code,
 kbd,
 samp {
-    font-family: var(--sds-font-family-mono);
+    font-family: var(--ads-font-family-mono);
     font-size: 0.9em;
-    background-color: var(--sds-color-surface-muted);
+    background-color: var(--ads-color-surface-muted);
     padding: 0.125em 0.375em;
-    border-radius: var(--sds-radius-small);
+    border-radius: var(--ads-radius-small);
 }
 
 pre {
-    margin: var(--sds-space-4) 0;
-    padding: var(--sds-space-4);
-    font-family: var(--sds-font-family-mono);
-    font-size: var(--sds-font-size-sm);
-    line-height: var(--sds-line-height-relaxed);
-    background-color: var(--sds-color-surface-muted);
-    border-radius: var(--sds-radius-medium);
+    margin: var(--ads-space-4) 0;
+    padding: var(--ads-space-4);
+    font-family: var(--ads-font-family-mono);
+    font-size: var(--ads-font-size-sm);
+    line-height: var(--ads-line-height-relaxed);
+    background-color: var(--ads-color-surface-muted);
+    border-radius: var(--ads-radius-medium);
     overflow-x: auto;
 }
 
@@ -125,23 +125,23 @@ pre code {
 }
 
 kbd {
-    background-color: var(--sds-color-surface);
-    border: 1px solid var(--sds-color-border);
+    background-color: var(--ads-color-surface);
+    border: 1px solid var(--ads-color-border);
     border-bottom-width: 2px;
-    box-shadow: var(--sds-elevation-small);
+    box-shadow: var(--ads-elevation-small);
 }
 
 /* ---- Lists --------------------------------------------------------------- */
 
 ul,
 ol {
-    margin: 0 0 var(--sds-space-4);
-    padding-left: var(--sds-space-5);
-    line-height: var(--sds-line-height-body);
+    margin: 0 0 var(--ads-space-4);
+    padding-left: var(--ads-space-5);
+    line-height: var(--ads-line-height-body);
 }
 
 li {
-    margin-block: var(--sds-space-1);
+    margin-block: var(--ads-space-1);
 }
 
 li > ul,

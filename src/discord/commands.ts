@@ -1,11 +1,11 @@
 /**
  * Commandes — petite aide pour enregistrer des commandes slash cohérentes avec
- * l'identité Sky Genesis Enterprise. Reste un surcouche fine : le consommateur garde l'accès aux
+ * l'identité Astoria. Reste un surcouche fine : le consommateur garde l'accès aux
  * objets discord.js bruts.
  */
 import { loadDiscordJS } from "./loader";
 
-export type SDSSlashCommandDefinition = {
+export type ADSSlashCommandDefinition = {
     name: string;
     description: string;
     options?: {
@@ -23,7 +23,7 @@ export type SDSSlashCommandDefinition = {
 export async function registerSlashCommands(
     applicationId: string,
     token: string,
-    commands: SDSSlashCommandDefinition[]
+    commands: ADSSlashCommandDefinition[]
 ): Promise<void> {
     const { REST, Routes } = await loadDiscordJS();
 

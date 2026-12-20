@@ -1,5 +1,5 @@
 /**
- * SDS Native `TextArea` — a multiline text input.
+ * ADS Native `TextArea` — a multiline text input.
  */
 
 import * as React from "react";

@@ -28,15 +28,15 @@ export function startReactDsfr(params: {
      *
      * For example:
      * ```txt
-     * With a policy name of "react-sds":
+     * With a policy name of "react-ads":
      * Content-Security-Policy:
      *  require-trusted-types-for 'script';
-     *  trusted-types react-sds react-sds-asap nextjs nextjs#bundler;
+     *  trusted-types react-ads react-ads-asap nextjs nextjs#bundler;
      * ```
      *
      * @see https://developer.mozilla.org/fr/docs/Web/HTTP/Headers/Content-Security-Policy/trusted-types
      * @see {@link DEFAULT_TRUSTED_TYPES_POLICY_NAME}
-     * @default "react-sds"
+     * @default "react-ads"
      */
     trustedTypesPolicyName?: string;
 }) {
@@ -46,7 +46,7 @@ export function startReactDsfr(params: {
         Link,
         useLang,
         nonce,
-        trustedTypesPolicyName = "react-sds"
+        trustedTypesPolicyName = "react-ads"
     } = params;
 
     if (Link !== undefined) {

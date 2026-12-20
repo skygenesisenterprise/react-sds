@@ -17,7 +17,7 @@ export type DownloadProps = {
     classes?: Partial<Record<"root" | "wrapper" | "link" | "details", string>>;
 };
 
-/** @see <https://github.com/skygenesisenterprise/react-sds/?path=/docs/components-download> */
+/** @see <https://codegouvaor.github.io/react-ads/?path=/docs/components-download> */
 export const Download = memo(
     forwardRef<HTMLDivElement, DownloadProps>((props, ref) => {
         const {

@@ -84,7 +84,7 @@ export namespace SelectProps {
 }
 
 /**
- * @see <https://github.com/skygenesisenterprise/react-sds/?path=/docs/components-select>
+ * @see <https://codegouvaor.github.io/react-ads/?path=/docs/components-select>
  * */
 function NonMemoizedNonForwardedSelect<T extends SelectProps.Option[]>(
     props: SelectProps<T>,
@@ -163,7 +163,7 @@ function NonMemoizedNonForwardedSelect<T extends SelectProps.Option[]>(
 
                     return {
                         "defaultValue": isEmptyValueSelected
-                            ? (nativeSelectProps?.defaultValue ?? "")
+                            ? nativeSelectProps?.defaultValue ?? ""
                             : (() => {
                                   const selectedOption = options.find(option => option.selected);
                                   assert(selectedOption !== undefined);
@@ -177,8 +177,8 @@ function NonMemoizedNonForwardedSelect<T extends SelectProps.Option[]>(
                     state !== "default" && nativeSelectProps["aria-describedby"] !== undefined
                         ? `${stateDescriptionId} ${nativeSelectProps["aria-describedby"]}`
                         : state !== "default"
-                          ? stateDescriptionId
-                          : undefined
+                        ? stateDescriptionId
+                        : undefined
                 }
                 disabled={disabled}
             >

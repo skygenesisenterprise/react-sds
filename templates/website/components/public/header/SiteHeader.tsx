@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Header, type HeaderProps } from "@skygenesisenterprise/react-sds/Header";
 import type { MainNavigationProps } from "@skygenesisenterprise/react-sds/MainNavigation";
@@ -19,6 +19,7 @@ function hrefPath(href: string): string {
 
 export function SiteHeader({ locale }: { locale: string }) {
     const t = useTranslations();
+    const router = useRouter();
     const pathname = usePathname() ?? `/${locale}`;
     const currentPath = stripLocale(pathname, locale);
 
@@ -146,6 +147,13 @@ export function SiteHeader({ locale }: { locale: string }) {
             }}
             navigation={navigation}
             quickAccessItems={quickAccessItems}
+            onSearchButtonClick={text => {
+                const query = text.trim();
+                const searchPath = localizeHref(locale, "/search");
+                router.push(
+                    query === "" ? searchPath : `${searchPath}?q=${encodeURIComponent(query)}`
+                );
+            }}
         />
     );
 }

@@ -719,6 +719,13 @@
             "cookies": "Cookies"
         }
     },
+    "search": {
+        "kicker": "Recherche",
+        "title": "Rechercher sur le site",
+        "subtitle": "Saisissez un mot-clé pour trouver une page, un produit ou une ressource.",
+        "resultsFor": "Résultats pour « {query} »",
+        "empty": "Aucune page ne correspond à votre recherche."
+    },
     "notFound": {
         "title": "Page introuvable",
         "text": "La page que vous cherchez n'existe pas ou a été déplacée.",

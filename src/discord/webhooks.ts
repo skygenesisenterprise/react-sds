@@ -4,17 +4,17 @@
  */
 import { loadDiscordJS } from "./loader";
 import { buildNotificationEmbed } from "./embeds";
-import type { SDSDiscordNotifyParams } from "./types";
+import type { ADSDiscordNotifyParams } from "./types";
 
-export type SDSWebhookHandle = {
-    sendNotification(params: SDSDiscordNotifyParams): Promise<unknown>;
+export type ADSWebhookHandle = {
+    sendNotification(params: ADSDiscordNotifyParams): Promise<unknown>;
     sendMessage(content: string): Promise<unknown>;
 };
 
 /**
  * Crée un gestionnaire de webhook à partir d'une URL.
  */
-export async function createWebhook(webhookUrl: string): Promise<SDSWebhookHandle> {
+export async function createWebhook(webhookUrl: string): Promise<ADSWebhookHandle> {
     const { WebhookClient } = await loadDiscordJS();
     const webhook = new WebhookClient({ url: webhookUrl });
 

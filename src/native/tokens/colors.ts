@@ -1,14 +1,14 @@
 /**
- * SDS Native color tokens.
+ * ADS Native color tokens.
  *
- * Same semantic contract as the web SDS tokens (`src/sds/tokens.ts`) but with
+ * Same semantic contract as the web ADS tokens (`src/ads/tokens.ts`) but with
  * concrete hex values consumable by React Native style objects. The semantic
- * meaning of each token is the contract; values follow the current Sky Genesis Enterprise
+ * meaning of each token is the contract; values follow the current Astoria
  * palette (provisional) and may be replaced by the official identity without
  * changing the structure.
  */
 
-export type SDSColorToken =
+export type ADSColorToken =
     | "background"
     | "foreground"
     | "surface"
@@ -33,9 +33,9 @@ export type SDSColorToken =
     | "text"
     | "textMuted";
 
-export type SDSColorTokens = Record<SDSColorToken, string>;
+export type ADSColorTokens = Record<ADSColorToken, string>;
 
-export const sdsColors: SDSColorTokens = {
+export const adsColors: ADSColorTokens = {
     background: "#ffffff",
     foreground: "#1c232b",
     surface: "#ffffff",
@@ -62,7 +62,7 @@ export const sdsColors: SDSColorTokens = {
 };
 
 /** Dark scheme (preliminary) — same semantic tokens, darker surfaces. */
-export const sdsDarkColors: SDSColorTokens = {
+export const adsDarkColors: ADSColorTokens = {
     background: "#12161c",
     foreground: "#e8eaed",
     surface: "#1c222b",

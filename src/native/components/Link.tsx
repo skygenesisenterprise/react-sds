@@ -1,15 +1,15 @@
 /**
- * SDS Native `Link`.
+ * ADS Native `Link`.
  *
  * A tappable text styled as a link. The actual navigation is delegated to the
- * host application via `onPress` (SDS provides the graphical primitive, not a
+ * host application via `onPress` (ADS provides the graphical primitive, not a
  * router). Use `Linking.openURL` or your router in `onPress`.
  */
 
 import * as React from "react";
 import { Pressable } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import { useSDSTheme } from "../theme";
+import { useADSTheme } from "../theme";
 import { Text } from "../primitives";
 
 export type LinkProps = {
@@ -23,12 +23,19 @@ export type LinkProps = {
 };
 
 export function Link(props: LinkProps) {
-    const { children, onPress, disabled, accessibilityLabel, accessibilityHint, style, testID } =
-        props;
+    const {
+        children,
+        onPress,
+        disabled,
+        accessibilityLabel,
+        accessibilityHint,
+        style,
+        testID
+    } = props;
 
-    const { colors, tokens } = useSDSTheme();
+    const { colors, tokens } = useADSTheme();
 
-    const label: string = typeof children === "string" ? children : (accessibilityLabel ?? "");
+    const label: string = typeof children === "string" ? children : accessibilityLabel ?? "";
 
     return (
         <Pressable

@@ -1,8 +1,8 @@
 /**
- * SDS Native radius tokens (points).
+ * ADS Native radius tokens (points).
  */
 
-export type SDSRadiusTokens = {
+export type ADSRadiusTokens = {
     none: number;
     sm: number;
     md: number;
@@ -11,7 +11,7 @@ export type SDSRadiusTokens = {
     full: number;
 };
 
-export const sdsRadius: SDSRadiusTokens = {
+export const adsRadius: ADSRadiusTokens = {
     none: 0,
     sm: 6,
     md: 8,

@@ -47,7 +47,7 @@ export namespace TabsProps {
     };
 }
 
-/** @see <https://github.com/skygenesisenterprise/react-sds/?path=/docs/components-tabs> */
+/** @see <https://codegouvaor.github.io/react-ads/?path=/docs/components-tabs> */
 export const Tabs = memo(
     forwardRef<HTMLDivElement, TabsProps>((props, ref) => {
         const {
@@ -72,7 +72,7 @@ export const Tabs = memo(
 
         const selectedTabIndex = useMemo(() => {
             const index = tabs.findIndex(tab =>
-                "content" in tab ? (tab.isDefault ?? false) : tab.tabId === selectedTabId
+                "content" in tab ? tab.isDefault ?? false : tab.tabId === selectedTabId
             );
             return index === -1 ? 0 : index;
         }, [tabs, selectedTabId]);

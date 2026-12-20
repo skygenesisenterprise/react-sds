@@ -713,6 +713,13 @@
             "cookies": "Cookies"
         }
     },
+    "search": {
+        "kicker": "Search",
+        "title": "Search the site",
+        "subtitle": "Enter a keyword to find a page, a product or a resource.",
+        "resultsFor": "Results for “{query}”",
+        "empty": "No page matches your search."
+    },
     "notFound": {
         "title": "Page not found",
         "text": "The page you are looking for does not exist or has moved.",

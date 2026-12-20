@@ -57,7 +57,7 @@ export namespace MainNavigationProps {
             linkProps?: never;
             menuLinks: MenuProps.Link[];
             megaMenu?: never;
-            /** @see <https://github.com/skygenesisenterprise/react-sds/issues/38> */
+            /** @see <https://github.com/codegouvaor/react-ads/issues/38> */
             buttonProps?: React.ButtonHTMLAttributes<HTMLButtonElement>;
         };
 
@@ -68,7 +68,7 @@ export namespace MainNavigationProps {
                 leader?: MegaMenuProps.Leader;
                 categories: MegaMenuProps.Category[];
             };
-            /** @see <https://github.com/skygenesisenterprise/react-sds/issues/38> */
+            /** @see <https://github.com/codegouvaor/react-ads/issues/38> */
             buttonProps?: React.ButtonHTMLAttributes<HTMLButtonElement>;
         };
     }
@@ -94,14 +94,14 @@ export const MainNavigation = memo(
         return (
             <nav
                 id={id}
-                className={cx(fr.cx("fr-nav"), "sds-website-nav", classes.root, className)}
+                className={cx(fr.cx("fr-nav"), classes.root, className)}
                 style={style}
                 role="navigation"
                 aria-label={t("main menu")}
                 ref={ref}
                 {...rest}
             >
-                <ul className={cx(fr.cx("fr-nav__list"), "sds-website-nav__list", classes.list)}>
+                <ul className={cx(fr.cx("fr-nav__list"), classes.list)}>
                     {items.map(
                         (
                             {
@@ -117,12 +117,7 @@ export const MainNavigation = memo(
                         ) => (
                             <li
                                 key={i}
-                                className={cx(
-                                    fr.cx("fr-nav__item"),
-                                    "sds-website-nav__item",
-                                    classes.item,
-                                    className
-                                )}
+                                className={cx(fr.cx("fr-nav__item"), classes.item, className)}
                             >
                                 {linkProps !== undefined ? (
                                     <Link
@@ -130,7 +125,6 @@ export const MainNavigation = memo(
                                         id={linkProps.id ?? `${id}-link-${i}`}
                                         className={cx(
                                             fr.cx("fr-nav__link"),
-                                            "sds-website-nav__link",
                                             classes.link,
                                             linkProps.className
                                         )}
@@ -145,8 +139,6 @@ export const MainNavigation = memo(
                                             id={buttonProps.id ?? `${id}-button-${i}`}
                                             className={cx(
                                                 fr.cx("fr-nav__btn"),
-                                                "sds-website-nav__link",
-                                                "sds-website-nav__trigger",
                                                 buttonProps.className,
                                                 classes.btn
                                             )}
@@ -159,15 +151,8 @@ export const MainNavigation = memo(
                                         {menuLinks.length !== 0 && (
                                             <Menu
                                                 classes={{
-                                                    "root": cx(
-                                                        fr.cx("fr-collapse"),
-                                                        "sds-website-nav__dropdown",
-                                                        classes.root
-                                                    ),
-                                                    "list": cx(
-                                                        "sds-website-nav__panel-list",
-                                                        classes.menuList
-                                                    )
+                                                    "root": cx(fr.cx("fr-collapse"), classes.root),
+                                                    "list": classes.menuList
                                                 }}
                                                 links={menuLinks}
                                                 id={getMenuId(i)}
@@ -178,23 +163,11 @@ export const MainNavigation = memo(
                                                 classes={{
                                                     "root": cx(
                                                         fr.cx("fr-collapse"),
-                                                        "sds-website-nav__mega-menu",
                                                         classes.megaMenu
                                                     ),
-                                                    "leader": cx(
-                                                        "sds-website-nav__mega-leader",
-                                                        classes.megaMenuLeader
-                                                    ),
-                                                    "category": cx(
-                                                        "sds-website-nav__mega-category",
-                                                        classes.megaMenuCategory
-                                                    ),
-                                                    "list": cx(
-                                                        "sds-website-nav__panel-list",
-                                                        "sds-website-nav__mega-list",
-                                                        classes.menuList,
-                                                        classes.megaMenuList
-                                                    )
+                                                    "leader": classes.megaMenuLeader,
+                                                    "category": classes.megaMenuCategory,
+                                                    "list": classes.menuList
                                                 }}
                                                 id={getMenuId(i)}
                                                 leader={megaMenu.leader}

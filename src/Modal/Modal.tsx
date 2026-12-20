@@ -62,8 +62,8 @@ const Modal = memo(
             buttons_props === undefined
                 ? undefined
                 : buttons_props instanceof Array
-                  ? buttons_props
-                  : [buttons_props];
+                ? buttons_props
+                : [buttons_props];
 
         const { t } = useTranslation();
         const titleId = `fr-modal-title-${id}`;
@@ -150,18 +150,18 @@ const Modal = memo(
                                                                 {...(!doClosesModal
                                                                     ? {}
                                                                     : "linkProps" in buttonProps
-                                                                      ? {
-                                                                            "linkProps": {
-                                                                                ...buttonProps.linkProps,
-                                                                                "aria-controls": id
-                                                                            } as any
-                                                                        }
-                                                                      : {
-                                                                            "nativeButtonProps": {
-                                                                                ...buttonProps.nativeButtonProps,
-                                                                                "aria-controls": id
-                                                                            } as any
-                                                                        })}
+                                                                    ? {
+                                                                          "linkProps": {
+                                                                              ...buttonProps.linkProps,
+                                                                              "aria-controls": id
+                                                                          } as any
+                                                                      }
+                                                                    : {
+                                                                          "nativeButtonProps": {
+                                                                              ...buttonProps.nativeButtonProps,
+                                                                              "aria-controls": id
+                                                                          } as any
+                                                                      })}
                                                             />
                                                         </li>
                                                     )
@@ -205,7 +205,7 @@ addModalTranslations({
 
 export { addModalTranslations };
 
-/** @see <https://github.com/skygenesisenterprise/react-sds/?path=/docs/components-modal> */
+/** @see <https://codegouvaor.github.io/react-ads/?path=/docs/components-modal> */
 export function createModal(params: { isOpenedByDefault: boolean; id: string }): {
     buttonProps: {
         /** Only for analytics, feel free to overwrite */

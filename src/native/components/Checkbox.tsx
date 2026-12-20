@@ -1,11 +1,11 @@
 /**
- * SDS Native `Checkbox`.
+ * ADS Native `Checkbox`.
  */
 
 import * as React from "react";
 import { Pressable, View, Text } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import { useSDSTheme } from "../theme";
+import { useADSTheme } from "../theme";
 
 export type CheckboxProps = {
     checked: boolean;
@@ -30,7 +30,7 @@ export function Checkbox(props: CheckboxProps) {
         testID
     } = props;
 
-    const { colors, tokens } = useSDSTheme();
+    const { colors, tokens } = useADSTheme();
 
     const isDisabled = disabled === true;
 
@@ -39,7 +39,8 @@ export function Checkbox(props: CheckboxProps) {
     const boxBg = checked ? colors.primary : colors.surface;
     const boxBorder = checked ? colors.primary : isDisabled ? colors.disabled : colors.input;
 
-    const textLabel: string = typeof label === "string" ? label : (accessibilityLabel ?? "");
+    const textLabel: string =
+        typeof label === "string" ? label : accessibilityLabel ?? "";
 
     return (
         <Pressable
@@ -74,14 +75,7 @@ export function Checkbox(props: CheckboxProps) {
                 }}
             >
                 {checked && (
-                    <Text
-                        style={{
-                            color: colors.onPrimary,
-                            fontSize: 16,
-                            lineHeight: 18,
-                            fontWeight: "700"
-                        }}
-                    >
+                    <Text style={{ color: colors.onPrimary, fontSize: 16, lineHeight: 18, fontWeight: "700" }}>
                         ✓
                     </Text>
                 )}

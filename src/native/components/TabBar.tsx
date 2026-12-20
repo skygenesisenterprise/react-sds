@@ -1,5 +1,5 @@
 /**
- * SDS Native `TabBar` — a horizontal bar of `NavItem`s (tab navigation).
+ * ADS Native `TabBar` — a horizontal bar of `NavItem`s (tab navigation).
  *
  * Graphical primitive only; routing is delegated to the host app.
  */
@@ -7,7 +7,7 @@
 import * as React from "react";
 import { View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import { useSDSTheme } from "../theme";
+import { useADSTheme } from "../theme";
 import { NavItem } from "./NavItem";
 
 export type Tab = {
@@ -28,9 +28,16 @@ export type TabBarProps = {
 };
 
 export function TabBar(props: TabBarProps) {
-    const { tabs, value, onSelect, accessibilityLabel, style, testID } = props;
+    const {
+        tabs,
+        value,
+        onSelect,
+        accessibilityLabel,
+        style,
+        testID
+    } = props;
 
-    const { colors, tokens } = useSDSTheme();
+    const { colors, tokens } = useADSTheme();
 
     return (
         <View

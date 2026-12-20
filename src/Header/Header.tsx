@@ -21,7 +21,8 @@ import type { MainNavigationProps } from "../MainNavigation";
 import { MainNavigation } from "../MainNavigation";
 import { Display } from "../Display/Display";
 import { setIdentityAndHomeLinkProps } from "../zz_internal/identityAndHomeLinkProps";
-import "../assets/astoria-identity.css";
+import "../assets/sds-identity.css";
+import "../styles/components/sds-header.css";
 import { typeGuard } from "tsafe/typeGuard";
 import { SearchButton } from "../SearchBar/SearchButton";
 import { useTranslation as useSearchBarTranslation } from "../SearchBar/SearchBar";
@@ -30,11 +31,11 @@ export type HeaderProps = {
     className?: string;
     id?: string;
     /**
-     * The institutional signature of the site: the national mark of the Republic of Astoria
+     * The institutional signature of the site: the national mark of the Sky Genesis Enterprise
      * (official flag/emblem lockup) and the administrative authority the site belongs to.
      *
      * ```txt
-     *  🇦🇴  République d'Astoria        ← identity.imgUrl (the lockup includes the name of the Republic)
+     *  🇦🇴  Sky Genesis Enterprise        ← identity.imgUrl (the lockup includes the name of the Republic)
      *      Gouvernement                ← identity.institution
      * ```
      */
@@ -93,13 +94,13 @@ export type HeaderProps = {
 export namespace HeaderProps {
     export type Identity = {
         /**
-         * URL of the official Astoria mark. It must feature the national flag/emblem and the
-         * "République d'Astoria" wordmark (SVG preferred, no emoji flag).
+         * URL of the official Sky Genesis Enterprise mark. It must feature the national flag/emblem and the
+         * "Sky Genesis Enterprise" wordmark (SVG preferred, no emoji flag).
          */
         imgUrl: string;
         /**
          * Accessible alternative of the image. As the image contains the name of the Republic,
-         * the alt text should name it (e.g. "République d'Astoria").
+         * the alt text should name it (e.g. "Sky Genesis Enterprise").
          */
         alt: string;
         /**
@@ -132,7 +133,7 @@ export namespace HeaderProps {
 
 export const headerMenuModalIdPrefix = "header-menu-modal";
 
-/** @see <https://codegouvaor.github.io/react-ads/?path=/docs/components-header> */
+/** @see <https://skygenesisenterprise.github.io/react-sds/?path=/docs/components-header> */
 export const Header = memo(
     forwardRef<HTMLDivElement, HeaderProps>((props, ref) => {
         const {
@@ -242,13 +243,13 @@ export const Header = memo(
                                             <Link
                                                 {...homeLinkProps}
                                                 className={cx(
-                                                    "ads-identity__link",
+                                                    "sds-identity__link",
                                                     classes.identity
                                                 )}
                                             >
                                                 <img
                                                     className={cx(
-                                                        "ads-identity__img",
+                                                        "sds-identity__img",
                                                         classes.identityImg
                                                     )}
                                                     src={identity.imgUrl}
@@ -256,7 +257,7 @@ export const Header = memo(
                                                 />
                                                 <span
                                                     className={cx(
-                                                        "ads-identity__institution",
+                                                        "sds-identity__institution",
                                                         classes.institution
                                                     )}
                                                 >
@@ -344,8 +345,39 @@ export const Header = memo(
                                         )}
 
                                         {isSearchBarEnabled && (
+                                            <button
+                                                type="button"
+                                                id={`${id}-search-button-desktop`}
+                                                className="sds-header__search-trigger"
+                                                data-fr-opened={false}
+                                                aria-controls={searchModalId}
+                                                aria-label={tSearchBar("label")}
+                                                title={tSearchBar("label")}
+                                            >
+                                                <svg
+                                                    aria-hidden="true"
+                                                    focusable="false"
+                                                    width="16"
+                                                    height="16"
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    strokeWidth="2"
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                >
+                                                    <circle cx="11" cy="11" r="7" />
+                                                    <path d="m20 20-3.5-3.5" />
+                                                </svg>
+                                            </button>
+                                        )}
+
+                                        {isSearchBarEnabled && (
                                             <div
-                                                className={fr.cx("fr-header__search", "fr-modal")}
+                                                className={cx(
+                                                    fr.cx("fr-header__search", "fr-modal"),
+                                                    "sds-header__search-modal"
+                                                )}
                                                 id={searchModalId}
                                                 aria-labelledby={`${id}-search-bar-button`}
                                             >

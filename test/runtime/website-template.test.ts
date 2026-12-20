@@ -72,7 +72,7 @@ describe("website template", () => {
         );
         for (const file of files) {
             const content = readFileSync(file, "utf8");
-            expect(content).not.toMatch(/Astoria|codegouvaor|gouvernement\.fr/i);
+            expect(content).not.toMatch(/ZenthCloud|zenthcloud|gouvernement\.fr/i);
         }
     });
 });

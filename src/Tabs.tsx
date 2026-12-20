@@ -47,7 +47,7 @@ export namespace TabsProps {
     };
 }
 
-/** @see <https://codegouvaor.github.io/react-ads/?path=/docs/components-tabs> */
+/** @see <https://skygenesisenterprise.github.io/react-sds/?path=/docs/components-tabs> */
 export const Tabs = memo(
     forwardRef<HTMLDivElement, TabsProps>((props, ref) => {
         const {
@@ -144,7 +144,9 @@ export const Tabs = memo(
                     {tabs.map(({ label, iconId, disabled }, tabIndex) => (
                         <li key={tabIndex} role="presentation">
                             <button
-                                ref={button => (buttonRefs.current[tabIndex] = button)}
+                                ref={button => {
+                                    buttonRefs.current[tabIndex] = button;
+                                }}
                                 id={getTabId(tabIndex)}
                                 type="button"
                                 className={cx(

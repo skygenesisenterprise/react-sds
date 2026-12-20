@@ -152,13 +152,13 @@ yarn.lock
 
 /dist
 /.yarn_home
-/dsfr
+/sds
 /src/fr/generatedFromCss
 /storybook-static
 
 
-/react-dsfr-vite-demo/
-/react-dsfr-next-appdir-demo/
-/react-dsfr-next-demo/
-/react-dsfr-cra-demo/
-/keycloak-theme-dsfr/
+/react-sds-vite-demo/
+/react-sds-next-appdir-demo/
+/react-sds-next-demo/
+/react-sds-cra-demo/
+/keycloak-theme-sds/

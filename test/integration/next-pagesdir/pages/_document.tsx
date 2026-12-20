@@ -1,8 +1,8 @@
 import { Html, Head, Main, NextScript } from "next/document";
 import type { DocumentProps } from "next/document";
-import { dsfrDocumentApi, augmentDocumentWithEmotionCache } from "./_app";
+import { sdsDocumentApi, augmentDocumentWithEmotionCache } from "./_app";
 
-const { augmentDocumentForDsfr, getColorSchemeHtmlAttributes } = dsfrDocumentApi;
+const { augmentDocumentForSDS, getColorSchemeHtmlAttributes } = sdsDocumentApi;
 
 export default function Document(props: DocumentProps) {
     return (
@@ -16,6 +16,6 @@ export default function Document(props: DocumentProps) {
     );
 }
 
-augmentDocumentForDsfr(Document);
+augmentDocumentForSDS(Document);
 
 augmentDocumentWithEmotionCache(Document);

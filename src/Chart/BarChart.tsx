@@ -13,10 +13,10 @@ import {
     IntrinsicGraphLineType
 } from "./chartWrapper";
 
-declare global {
+declare module "react" {
     namespace JSX {
         interface IntrinsicElements {
-            // https://github.com/GouvernementFR/dsfr-chart/blob/v1.0.0/src/components/BarChart.vue#L79
+            // https://github.com/GouvernementFR/sds-chart/blob/v1.0.0/src/components/BarChart.vue#L79
             "bar-chart": {
                 horizontal?: string;
                 stacked?: string;
@@ -34,7 +34,7 @@ export type BarChartBaseProps = {
 
 export type BarChartProps = BarChartBaseProps & BaseChartProps;
 
-/** @see <https://codegouvaor.github.io/react-ads/?path=/docs/charts-barchart> */
+/** @see <https://skygenesisenterprise.github.io/react-sds/?path=/docs/charts-barchart> */
 export const BarChart = chartWrapper((props: BarChartBaseProps) => {
     return <bar-chart {...stringifyObjectValue(props)} />;
 }, "bar-chart");

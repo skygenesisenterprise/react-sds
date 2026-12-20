@@ -5,10 +5,10 @@ import "@gouvfr/dsfr-chart/GaugeChart/gauge-chart.common";
 import "@gouvfr/dsfr-chart/GaugeChart/gauge-chart.css";
 import { chartWrapper, BaseChartProps, stringifyObjectValue, ChartColor } from "./chartWrapper";
 
-declare global {
+declare module "react" {
     namespace JSX {
         interface IntrinsicElements {
-            // https://github.com/GouvernementFR/dsfr-chart/blob/v1.0.0/src/components/GaugeChart.vue#L55
+            // https://github.com/GouvernementFR/sds-chart/blob/v1.0.0/src/components/GaugeChart.vue#L55
             "gauge-chart": {
                 value: string;
                 init: string;
@@ -28,7 +28,7 @@ export type GaugeChartBaseProps = {
 
 export type GaugeChartProps = GaugeChartBaseProps & BaseChartProps;
 
-/** @see <https://codegouvaor.github.io/react-ads/?path=/docs/charts-gaugechart> */
+/** @see <https://skygenesisenterprise.github.io/react-sds/?path=/docs/charts-gaugechart> */
 export const GaugeChart = chartWrapper(
     (props: GaugeChartBaseProps) => <gauge-chart {...stringifyObjectValue(props)} />,
     "gauge-chart"

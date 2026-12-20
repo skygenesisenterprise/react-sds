@@ -1,30 +1,30 @@
 /**
- * This processing stage is run by `npx react-ads optimize-css`, after the icon CSS
+ * This processing stage is run by `npx react-sds optimize-css`, after the icon CSS
  * has been optimized.
- * It scans your codebase to find which react-ads components are used and rebuilds
- * the node_modules/@codegouvaor/react-ads/dsfr/dsfr.css and dsfr.min.css files
+ * It scans your codebase to find which react-sds components are used and rebuilds
+ * the node_modules/@skygenesisenterprise/react-sds/sds/sds.css and sds.min.css files
  * with only the CSS of those components (plus the core, which is always included).
- * The public/dsfr/dsfr.min.css file is patched as well if applicable (not in Next.js for example).
+ * The public/sds/sds.min.css file is patched as well if applicable (not in Next.js for example).
  *
- * The trimmed stylesheets are rebuilt from the granular CSS files shipped by the DSFR
- * (dsfr/core/*, dsfr/component/*, dsfr/scheme/*) so no CSS rule is ever rewritten,
+ * The trimmed stylesheets are rebuilt from the granular CSS files shipped by the SDS
+ * (sds/core/*, sds/component/*, sds/scheme/*) so no CSS rule is ever rewritten,
  * only whole components are included or excluded. This makes the output robust to
- * classes and attributes dynamically added by the DSFR JavaScript (data-fr-js-*).
+ * classes and attributes dynamically added by the SDS JavaScript (data-fr-js-*).
  *
  * Usage of a component is detected by:
- * - Imports of `@codegouvaor/react-ads/<Component>` in your sources.
+ * - Imports of `@skygenesisenterprise/react-sds/<Component>` in your sources.
  * - Usage of the component's CSS class names (e.g. "fr-table") in your sources,
- *   for when you use raw DSFR classes without the React component.
+ *   for when you use raw SDS classes without the React component.
  *
  * Stylesheets (.css, .scss...) are not scanned: class name detection is substring based,
  * so a single compiled bundle would mark every component as used.
  *
  * You can force the inclusion of components that the detection would miss by adding
  * to your package.json:
- * "react-ads": {
+ * "react-sds": {
  *     "additionalComponents": ["table", "Range"]
  * }
- * (values are DSFR CSS component names or react-ads component names)
+ * (values are SDS CSS component names or react-sds component names)
  *
  * There are three optional arguments that you can use:
  * - `--projectDir <path>` to specify the project directory. Default to the current working directory.
@@ -51,18 +51,18 @@ import { fnv1aHashToHex } from "./tools/fnv1aHashToHex";
 import { modifyHtmlHrefs } from "./tools/modifyHtmlHrefs";
 
 /**
- * The DSFR CSS components (dsfr/component/<name> directories), listed in the
- * order in which they are concatenated in the upstream dsfr.css bundle.
+ * The SDS CSS components (sds/component/<name> directories), listed in the
+ * order in which they are concatenated in the upstream sds.css bundle.
  * Preserving this order preserves the CSS cascade of the original stylesheet.
  *
  * The order is the order of first occurrence of each `component/<name>/main.scss`
  * in the `sources` of `@gouvfr/dsfr/dist/dsfr.main.css.map`. It is asserted against
- * the installed DSFR in test/runtime/scripts/onlyIncludeUsedComponents/dsfrComponentsCascadeOrder.test.ts
- * so that it can't silently drift on a DSFR bump.
+ * the installed SDS in test/runtime/scripts/onlyIncludeUsedComponents/sdsComponentsCascadeOrder.test.ts
+ * so that it can't silently drift on a SDS bump.
  * `radio` is the only component that has no `main.scss` upstream, its position is
  * taken from the first occurrence of any of its stylesheets (between notice and card).
  */
-export const DSFR_COMPONENTS_CASCADE_ORDER = [
+export const SDS_COMPONENTS_CASCADE_ORDER = [
     "upload",
     "range",
     "accordion",
@@ -104,24 +104,25 @@ export const DSFR_COMPONENTS_CASCADE_ORDER = [
     "consent",
     "follow",
     "password",
+    "display",
     "translate",
     "table",
     "transcription",
     "header"
 ] as const;
 
-export type DsfrComponentName = (typeof DSFR_COMPONENTS_CASCADE_ORDER)[number];
+export type SDSComponentName = (typeof SDS_COMPONENTS_CASCADE_ORDER)[number];
 
 /**
- * Map from react-ads module (the `@codegouvaor/react-ads/<moduleId>` import subpath)
- * to the DSFR CSS components its markup depends on, transitive dependencies included
+ * Map from react-sds module (the `@skygenesisenterprise/react-sds/<moduleId>` import subpath)
+ * to the SDS CSS components its markup depends on, transitive dependencies included
  * (e.g. the Header renders a navigation, a search bar and a modal on mobile).
  * When in doubt a dependency is included: too much CSS is only a size cost,
  * not enough CSS is a rendering bug.
  * Modules that do not appear here and are not known non-component modules trigger
  * a fail-safe: every component is included.
  */
-export const REACT_DSFR_MODULE_TO_DSFR_COMPONENTS: Record<string, DsfrComponentName[]> = {
+export const REACT_SDS_MODULE_TO_SDS_COMPONENTS: Record<string, SDSComponentName[]> = {
     "Accordion": ["accordion"],
     "Alert": ["alert", "link", "button"],
     "Badge": ["badge"],
@@ -185,11 +186,11 @@ export const REACT_DSFR_MODULE_TO_DSFR_COMPONENTS: Record<string, DsfrComponentN
 };
 
 /**
- * The stylesheet a DSFR component ships under `component/<name>/<name>.<ext>`, by order of
+ * The stylesheet a SDS component ships under `component/<name>/<name>.<ext>`, by order of
  * preference. Not every component has every variant: `download` for instance only ships
  * `download.css` and `download.min.css`, no `.main.` ones.
  */
-export const DSFR_COMPONENT_CSS_FILE_EXTENSIONS = [
+export const SDS_COMPONENT_CSS_FILE_EXTENSIONS = [
     "main.min.css",
     "min.css",
     "main.css",
@@ -197,7 +198,7 @@ export const DSFR_COMPONENT_CSS_FILE_EXTENSIONS = [
 ] as const;
 
 /**
- * CSS class name prefixes that reveal a direct usage of a DSFR component in the
+ * CSS class name prefixes that reveal a direct usage of a SDS component in the
  * sources (when raw fr-* classes are used without importing the React component).
  * Substring matching is intentional and fail-safe: matching too much only means
  * including a component's CSS that may not be needed.
@@ -205,10 +206,10 @@ export const DSFR_COMPONENT_CSS_FILE_EXTENSIONS = [
  * A prefix only belongs here if it opens a selector in that component's own stylesheet.
  * A class that the component merely *styles as a descendant* is not a usage signal: its
  * base rules live elsewhere (usually in the always included core), so detecting on it
- * pulls the whole component in for nothing. dsfrComponentDetectionClassPrefixes.test.ts
+ * pulls the whole component in for nothing. sdsComponentDetectionClassPrefixes.test.ts
  * re-derives this rule against the installed @gouvfr/dsfr.
  */
-export const DSFR_COMPONENT_DETECTION_CLASS_PREFIXES: Record<DsfrComponentName, string[]> = {
+export const SDS_COMPONENT_DETECTION_CLASS_PREFIXES: Partial<Record<SDSComponentName, string[]>> = {
     "accordion": ["fr-accordion"],
     "alert": ["fr-alert"],
     "badge": ["fr-badge"],
@@ -260,18 +261,18 @@ export const DSFR_COMPONENT_DETECTION_CLASS_PREFIXES: Record<DsfrComponentName, 
 };
 
 /**
- * react-ads modules that are known not to render any DSFR component markup
+ * react-sds modules that are known not to render any SDS component markup
  * (hooks, utilities, integration helpers, assets...).
  */
 const NON_COMPONENT_MODULE_IDS = new Set<string>([
-    // ADS foundations (design tokens, BackToTop bubble): no DSFR component markup
+    // SDS foundations (design tokens, BackToTop bubble): no SDS component markup
     // (BackToTop only uses an icon glyph from the always-included icon font).
-    "ads",
+    "sds",
     "BackToTop",
-    // ADS CSS foundation stylesheets (styles/*): the ADS layer replaces DSFR,
-    // it never renders DSFR component markup.
+    // SDS CSS foundation stylesheets (styles/*): the SDS layer replaces SDS,
+    // it never renders SDS component markup.
     "styles",
-    // ADS Native (native/*): React Native implementation — no DSFR markup, and
+    // SDS Native (native/*): React Native implementation — no SDS markup, and
     // must never be pulled into the web CSS optimizer.
     "native",
     "fr",
@@ -285,7 +286,7 @@ const NON_COMPONENT_MODULE_IDS = new Set<string>([
     "assets",
     "favicon",
     "main.css",
-    "dsfr.css",
+    "sds.css",
     "next-appdir",
     "next-app-router",
     "next-pagesdir",
@@ -295,15 +296,15 @@ const NON_COMPONENT_MODULE_IDS = new Set<string>([
     "useIsDark",
     "getHtmlAttributes",
     "zz_internal",
-    // ADS Discord integration (discord/*): server-only, never rendered as web
+    // SDS Discord integration (discord/*): server-only, never rendered as web
     // markup — must never be pulled into the web CSS optimizer.
     "discord"
 ]);
 
 /**
  * Regexes matching the specifier of an actual import statement.
- * Matching any textual occurrence of "@codegouvaor/react-ads/..." instead would
- * pick up urls and comments (a link to https://www.npmjs.com/package/@codegouvaor/react-ads/v/1.32.5
+ * Matching any textual occurrence of "@skygenesisenterprise/react-sds/..." instead would
+ * pick up urls and comments (a link to https://www.npmjs.com/package/@skygenesisenterprise/react-sds/v/1.32.5
  * would resolve to the unknown module "v" and trigger the include-everything fail-safe).
  */
 const IMPORT_SPECIFIER_REGEXES = [
@@ -317,21 +318,21 @@ const IMPORT_SPECIFIER_REGEXES = [
     /@import\s+(?:url\(\s*)?["'`]([^"'`\n]+)["'`]/g
 ];
 
-const REACT_DSFR_PACKAGE_NAME = "@codegouvaor/react-ads";
+const REACT_SDS_PACKAGE_NAME = "@skygenesisenterprise/react-sds";
 
 /**
- * Module id produced when a file imports the package root (`@codegouvaor/react-ads`,
+ * Module id produced when a file imports the package root (`@skygenesisenterprise/react-sds`,
  * no subpath). The root entry re-exports every generic component, so a root import does
  * not tell which components are used: the caller falls back to including every component.
  */
-export const ROOT_IMPORT_MODULE_ID = REACT_DSFR_PACKAGE_NAME;
+export const ROOT_IMPORT_MODULE_ID = REACT_SDS_PACKAGE_NAME;
 
-export function getReactDsfrImportedModuleIds(params: { rawFileContent: string }): string[] {
+export function getReactSDSImportedModuleIds(params: { rawFileContent: string }): string[] {
     const { rawFileContent } = params;
 
     const moduleIds = new Set<string>();
 
-    if (!rawFileContent.includes(REACT_DSFR_PACKAGE_NAME)) {
+    if (!rawFileContent.includes(REACT_SDS_PACKAGE_NAME)) {
         return [];
     }
 
@@ -342,7 +343,7 @@ export function getReactDsfrImportedModuleIds(params: { rawFileContent: string }
     );
 
     for (const importSpecifier of importSpecifiers) {
-        if (importSpecifier === REACT_DSFR_PACKAGE_NAME) {
+        if (importSpecifier === REACT_SDS_PACKAGE_NAME) {
             // Importing the package root can pull any of the components re-exported from
             // src/index.ts: the import itself does not tell which ones are used.
             moduleIds.add(ROOT_IMPORT_MODULE_ID);
@@ -350,11 +351,11 @@ export function getReactDsfrImportedModuleIds(params: { rawFileContent: string }
             continue;
         }
 
-        if (!importSpecifier.startsWith(`${REACT_DSFR_PACKAGE_NAME}/`)) {
+        if (!importSpecifier.startsWith(`${REACT_SDS_PACKAGE_NAME}/`)) {
             continue;
         }
 
-        const subpath = importSpecifier.slice(`${REACT_DSFR_PACKAGE_NAME}/`.length);
+        const subpath = importSpecifier.slice(`${REACT_SDS_PACKAGE_NAME}/`.length);
 
         const segments = subpath
             .replace(/\.(?:js|mjs|cjs|ts|tsx|jsx)$/, "")
@@ -370,7 +371,7 @@ export function getReactDsfrImportedModuleIds(params: { rawFileContent: string }
                 switch (segments[0]) {
                     case "blocks":
                         return segments.slice(0, 2).join("/");
-                    case "dsfr":
+                    case "sds":
                         return segments.slice(0, 3).join("/");
                     default:
                         return segments[0];
@@ -382,42 +383,42 @@ export function getReactDsfrImportedModuleIds(params: { rawFileContent: string }
     return Array.from(moduleIds);
 }
 
-export function resolveModuleIdToDsfrComponents(params: {
+export function resolveModuleIdToSDSComponents(params: {
     moduleId: string;
-}): DsfrComponentName[] | undefined {
+}): SDSComponentName[] | undefined {
     const { moduleId } = params;
 
-    direct_import_of_a_dsfr_component_stylesheet: {
-        const match = moduleId.match(/^dsfr\/component\/([^/]+)/);
+    direct_import_of_a_sds_component_stylesheet: {
+        const match = moduleId.match(/^sds\/component\/([^/]+)/);
 
         if (match === null) {
-            break direct_import_of_a_dsfr_component_stylesheet;
+            break direct_import_of_a_sds_component_stylesheet;
         }
 
-        const dsfrComponent = DSFR_COMPONENTS_CASCADE_ORDER.find(
+        const sdsComponent = SDS_COMPONENTS_CASCADE_ORDER.find(
             componentName => componentName === match[1]
         );
 
-        return dsfrComponent === undefined ? undefined : [dsfrComponent];
+        return sdsComponent === undefined ? undefined : [sdsComponent];
     }
 
-    if (moduleId.startsWith("dsfr/")) {
+    if (moduleId.startsWith("sds/")) {
         return [];
     }
 
     {
-        const dsfrComponents = REACT_DSFR_MODULE_TO_DSFR_COMPONENTS[moduleId.split("/")[0]];
+        const sdsComponents = REACT_SDS_MODULE_TO_SDS_COMPONENTS[moduleId.split("/")[0]];
 
-        if (dsfrComponents !== undefined) {
-            return dsfrComponents;
+        if (sdsComponents !== undefined) {
+            return sdsComponents;
         }
     }
 
     {
-        const dsfrComponents = REACT_DSFR_MODULE_TO_DSFR_COMPONENTS[moduleId];
+        const sdsComponents = REACT_SDS_MODULE_TO_SDS_COMPONENTS[moduleId];
 
-        if (dsfrComponents !== undefined) {
-            return dsfrComponents;
+        if (sdsComponents !== undefined) {
+            return sdsComponents;
         }
     }
 
@@ -427,30 +428,30 @@ export function resolveModuleIdToDsfrComponents(params: {
         return [];
     }
 
-    // A component this script does not know about (newer react-ads version?),
+    // A component this script does not know about (newer react-sds version?),
     // or a new non-component module missing from NON_COMPONENT_MODULE_IDS.
     return undefined;
 }
 
-export function detectDsfrComponentsFromClassNames(params: {
+export function detectSDSComponentsFromClassNames(params: {
     rawFileContent: string;
-}): DsfrComponentName[] {
+}): SDSComponentName[] {
     const { rawFileContent } = params;
 
     if (!rawFileContent.includes("fr-")) {
         return [];
     }
 
-    return Object.entries(DSFR_COMPONENT_DETECTION_CLASS_PREFIXES)
+    return Object.entries(SDS_COMPONENT_DETECTION_CLASS_PREFIXES)
         .filter(([, classPrefixes]) =>
-            classPrefixes.some(classPrefix => rawFileContent.includes(classPrefix))
+            (classPrefixes ?? []).some(classPrefix => rawFileContent.includes(classPrefix))
         )
-        .map(([componentName]) => componentName as DsfrComponentName);
+        .map(([componentName]) => componentName as SDSComponentName);
 }
 
 export function rewriteCssRelativeUrls(params: {
     rawCssCode: string;
-    /** Posix style, relative to the dsfr directory, e.g. "component/header" */
+    /** Posix style, relative to the sds directory, e.g. "component/header" */
     cssFileRelativeDirPath: string;
 }): string {
     const { rawCssCode, cssFileRelativeDirPath } = params;
@@ -481,7 +482,7 @@ export function rewriteCssRelativeUrls(params: {
 
 /**
  * The assets (fonts, icons, artwork...) referenced by a stylesheet whose url()
- * have already been rewritten relative to the dsfr directory root by
+ * have already been rewritten relative to the sds directory root by
  * rewriteCssRelativeUrls(). Absolute and data: urls are skipped.
  */
 export function getReferencedAssetRelativePaths(params: { rawCssCode: string }): string[] {
@@ -525,24 +526,24 @@ export function patchCoreCssCodeForCompatWithMui(params: { rawCssCode: string })
         );
 }
 
-export function generateDsfrCssCode(params: {
-    dsfrComponents: string[];
+export function generateSDSCssCode(params: {
+    sdsComponents: string[];
     isMinified: boolean;
-    /** Returns the raw code of a file within the dsfr directory, undefined if it does not exist */
-    readDsfrFile: (fileRelativePath: string) => string | undefined;
+    /** Returns the raw code of a file within the sds directory, undefined if it does not exist */
+    readSDSFile: (fileRelativePath: string) => string | undefined;
 }): string {
-    const { dsfrComponents, isMinified, readDsfrFile } = params;
+    const { sdsComponents, isMinified, readSDSFile } = params;
 
-    const sortedDsfrComponents = [
-        ...DSFR_COMPONENTS_CASCADE_ORDER.filter(componentName =>
-            dsfrComponents.includes(componentName)
+    const sortedSDSComponents = [
+        ...SDS_COMPONENTS_CASCADE_ORDER.filter(componentName =>
+            sdsComponents.includes(componentName)
         ),
         // Fail-safe for component directories unknown to this script
-        // (newer DSFR version): appended in alphabetical order.
-        ...dsfrComponents
+        // (newer SDS version): appended in alphabetical order.
+        ...sdsComponents
             .filter(
                 componentName =>
-                    !DSFR_COMPONENTS_CASCADE_ORDER.includes(componentName as DsfrComponentName)
+                    !SDS_COMPONENTS_CASCADE_ORDER.includes(componentName as SDSComponentName)
             )
             .sort()
     ];
@@ -555,7 +556,7 @@ export function generateDsfrCssCode(params: {
         return [
             ["core", "core"],
             ["scheme", "scheme"],
-            ...sortedDsfrComponents.map(componentName => [
+            ...sortedSDSComponents.map(componentName => [
                 `component/${componentName}`,
                 componentName
             ])
@@ -565,7 +566,7 @@ export function generateDsfrCssCode(params: {
                     dirRelativePath,
                     basename
                 )) {
-                    const rawCssCode = readDsfrFile(fileRelativePath);
+                    const rawCssCode = readSDSFile(fileRelativePath);
 
                     if (rawCssCode === undefined) {
                         continue;
@@ -600,11 +601,11 @@ export function generateDsfrCssCode(params: {
 
     assert(
         cssChunks.length !== 0,
-        "Can't find the granular DSFR stylesheets to rebuild dsfr.css from"
+        "Can't find the granular SDS stylesheets to rebuild sds.css from"
     );
 
     return [
-        `/*! DSFR stylesheet rebuilt by react-ads optimize-css, components: ${sortedDsfrComponents.join(
+        `/*! SDS stylesheet rebuilt by react-sds optimize-css, components: ${sortedSDSComponents.join(
             ", "
         )} */`,
         ...cssChunks.map(({ dirRelativePath, rawCssCode }) => {
@@ -630,14 +631,14 @@ export function generateDsfrCssCode(params: {
 type CommandContext = {
     projectDirPath: string;
     srcFilePaths: string[];
-    dsfrDirPath: string;
+    sdsDirPath: string;
     spaParams:
         | {
-              dsfrDirPath_static: string;
-              // Undefined whenever public/dsfr exists but no index.html was found to add
+              sdsDirPath_static: string;
+              // Undefined whenever public/sds exists but no index.html was found to add
               // a cache busting query parameter to: a monorepo invoked with --projectDir
               // where the html is not where either branch looks, a project that used to be
-              // a Vite/CRA app and lost its index.html, or a public/dsfr that was committed
+              // a Vite/CRA app and lost its index.html, or a public/sds that was committed
               // or restored by other means. Not reachable through copy-static-assets: it
               // asserts "Can't locate your index.html file." before creating anything.
               htmlFilePath: string | undefined;
@@ -647,7 +648,7 @@ type CommandContext = {
     isStrict: boolean;
 };
 
-const CODEGOUV_REACT_DSFR: string = JSON.parse(
+const CODEGOUV_REACT_SDS: string = JSON.parse(
     fs.readFileSync(pathJoin(getProjectRoot(), "package.json")).toString("utf8")
 )["name"];
 
@@ -677,7 +678,7 @@ async function getCommandContext(args: string[]): Promise<CommandContext | undef
 
         const packageJson = JSON.parse((await readFile(packageJsonFilePath)).toString("utf8"));
 
-        if (packageJson["name"] !== CODEGOUV_REACT_DSFR) {
+        if (packageJson["name"] !== CODEGOUV_REACT_SDS) {
             break special_case_for_our_storybook;
         }
 
@@ -695,7 +696,7 @@ async function getCommandContext(args: string[]): Promise<CommandContext | undef
         );
 
         const doesExist = await existsAsync(
-            pathJoin(...[nodeModulesDirPath, ...CODEGOUV_REACT_DSFR.split("/")])
+            pathJoin(...[nodeModulesDirPath, ...CODEGOUV_REACT_SDS.split("/")])
         );
 
         if (!doesExist) {
@@ -705,22 +706,22 @@ async function getCommandContext(args: string[]): Promise<CommandContext | undef
         return nodeModulesDirPath;
     })(0);
 
-    const dsfrDirPath = pathJoin(
-        ...[nodeModulesDirPath, ...CODEGOUV_REACT_DSFR.split("/"), "dsfr"]
+    const sdsDirPath = pathJoin(
+        ...[nodeModulesDirPath, ...CODEGOUV_REACT_SDS.split("/"), "sds"]
     );
 
-    const dsfrDirPath_static = await (async () => {
-        const dsfrDirPath_static = pathJoin(await readPublicDirPath({ projectDirPath }), "dsfr");
+    const sdsDirPath_static = await (async () => {
+        const sdsDirPath_static = pathJoin(await readPublicDirPath({ projectDirPath }), "sds");
 
-        if (!(await existsAsync(dsfrDirPath_static))) {
+        if (!(await existsAsync(sdsDirPath_static))) {
             return undefined;
         }
 
-        return dsfrDirPath_static;
+        return sdsDirPath_static;
     })();
 
     const htmlFilePath = await (async () => {
-        if (dsfrDirPath_static === undefined) {
+        if (sdsDirPath_static === undefined) {
             return undefined;
         }
 
@@ -735,7 +736,7 @@ async function getCommandContext(args: string[]): Promise<CommandContext | undef
         }
 
         cra: {
-            const filePath = pathJoin(pathDirname(dsfrDirPath_static), "index.html");
+            const filePath = pathJoin(pathDirname(sdsDirPath_static), "index.html");
 
             if (!fs.existsSync(filePath)) {
                 break cra;
@@ -770,9 +771,9 @@ async function getCommandContext(args: string[]): Promise<CommandContext | undef
                     }
 
                     if (
-                        await existsAsync(pathJoin(projectDirPath, relativeDirPath, "dsfr.min.css"))
+                        await existsAsync(pathJoin(projectDirPath, relativeDirPath, "sds.min.css"))
                     ) {
-                        // We don't want to search in public/dsfr
+                        // We don't want to search in public/sds
                         return false;
                     }
 
@@ -810,8 +811,8 @@ async function getCommandContext(args: string[]): Promise<CommandContext | undef
                             return false;
                         }
 
-                        if (parsedPackageJson["name"] === CODEGOUV_REACT_DSFR) {
-                            // Scanning react-ads's own sources would mark every component as used.
+                        if (parsedPackageJson["name"] === CODEGOUV_REACT_SDS) {
+                            // Scanning react-sds's own sources would mark every component as used.
                             return false;
                         }
 
@@ -828,9 +829,9 @@ async function getCommandContext(args: string[]): Promise<CommandContext | undef
                         }
 
                         for (const packageName of [
-                            CODEGOUV_REACT_DSFR,
+                            CODEGOUV_REACT_SDS,
                             "@gouvfr/dsfr",
-                            "@dataesr/react-ads"
+                            "@skygenesisenterprise/react-sds"
                         ]) {
                             if (
                                 Object.keys({
@@ -866,10 +867,10 @@ async function getCommandContext(args: string[]): Promise<CommandContext | undef
         .flat()
         .filter(
             filePath =>
-                // NOTE: Stylesheets are deliberately not scanned: detectDsfrComponentsFromClassNames()
+                // NOTE: Stylesheets are deliberately not scanned: detectSDSComponentsFromClassNames()
                 // does substring matching, so a single compiled bundle (a leftover out/, a
-                // dependency shipping the DSFR) would mark every component as used.
-                // Use "react-ads"."additionalComponents" in your package.json for the
+                // dependency shipping the SDS) would mark every component as used.
+                // Use "react-sds"."additionalComponents" in your package.json for the
                 // components you only reference from a stylesheet.
                 ["tsx", "jsx", "js", "ts", "mdx", "html", "htm", "svelte", "vue"].find(ext =>
                     filePath.endsWith(`.${ext}`)
@@ -879,14 +880,14 @@ async function getCommandContext(args: string[]): Promise<CommandContext | undef
     return {
         projectDirPath,
         srcFilePaths,
-        dsfrDirPath,
+        sdsDirPath,
         "spaParams": (() => {
-            if (dsfrDirPath_static === undefined) {
+            if (sdsDirPath_static === undefined) {
                 return undefined;
             }
 
             return {
-                dsfrDirPath_static,
+                sdsDirPath_static,
                 htmlFilePath
             };
         })(),
@@ -904,27 +905,27 @@ export async function main(args: string[]) {
 
     const log = commandContext.isSilent ? undefined : console.log;
 
-    const componentsDirPath = pathJoin(commandContext.dsfrDirPath, "component");
+    const componentsDirPath = pathJoin(commandContext.sdsDirPath, "component");
 
     if (!fs.existsSync(componentsDirPath)) {
         assert(
             false,
             [
-                `Can't find the granular DSFR stylesheets in ${componentsDirPath},`,
-                `is your installation of ${CODEGOUV_REACT_DSFR} complete?`
+                `Can't find the granular SDS stylesheets in ${componentsDirPath},`,
+                `is your installation of ${CODEGOUV_REACT_SDS} complete?`
             ].join(" ")
         );
     }
 
-    const availableDsfrComponents = fs
+    const availableSDSComponents = fs
         .readdirSync(componentsDirPath, { "withFileTypes": true })
         .filter(dirent => dirent.isDirectory())
         .map(dirent => dirent.name)
         .filter(componentName =>
-            DSFR_COMPONENT_CSS_FILE_EXTENSIONS.some(ext =>
+            SDS_COMPONENT_CSS_FILE_EXTENSIONS.some(ext =>
                 fs.existsSync(
                     pathJoin(
-                        commandContext.dsfrDirPath,
+                        commandContext.sdsDirPath,
                         "component",
                         componentName,
                         `${componentName}.${ext}`
@@ -933,7 +934,7 @@ export async function main(args: string[]) {
             )
         );
 
-    const usedDsfrComponents = new Set<string>();
+    const usedSDSComponents = new Set<string>();
 
     let doIncludeAllComponents = false;
 
@@ -941,15 +942,15 @@ export async function main(args: string[]) {
         commandContext.srcFilePaths.map(async srcFilePath => {
             const rawFileContent = (await readFile(srcFilePath)).toString("utf8");
 
-            for (const moduleId of getReactDsfrImportedModuleIds({ rawFileContent })) {
+            for (const moduleId of getReactSDSImportedModuleIds({ rawFileContent })) {
                 if (moduleId === ROOT_IMPORT_MODULE_ID) {
                     console.warn(
                         [
-                            `[react-ads] "${moduleId}" (no subpath) is imported in`,
+                            `[react-sds] "${moduleId}" (no subpath) is imported in`,
                             `${pathRelative(process.cwd(), srcFilePath)}:`,
                             `a root import does not tell which components are used, so no CSS`,
                             `is trimmed at all for this run. Prefer importing components from`,
-                            `their subpath (e.g. "${REACT_DSFR_PACKAGE_NAME}/Button") to keep`,
+                            `their subpath (e.g. "${REACT_SDS_PACKAGE_NAME}/Button") to keep`,
                             `the CSS optimization effective.`
                         ].join(" ")
                     );
@@ -959,17 +960,17 @@ export async function main(args: string[]) {
                     continue;
                 }
 
-                const dsfrComponents = resolveModuleIdToDsfrComponents({ moduleId });
+                const sdsComponents = resolveModuleIdToSDSComponents({ moduleId });
 
-                if (dsfrComponents === undefined) {
+                if (sdsComponents === undefined) {
                     // NOTE: Deliberately not routed through log?.(), --silent must not hide
                     // the fact that the optimization has been disabled for this run.
                     console.warn(
                         [
-                            `[react-ads] Unknown react-ads module "${moduleId}" imported in`,
+                            `[react-sds] Unknown react-sds module "${moduleId}" imported in`,
                             `${pathRelative(process.cwd(), srcFilePath)}:`,
                             `no CSS is trimmed at all for this run, every component is included.`,
-                            `Please report it: https://github.com/codegouvaor/react-ads/issues`
+                            `Please report it: https://github.com/skygenesisenterprise/react-sds/issues`
                         ].join(" ")
                     );
 
@@ -978,17 +979,17 @@ export async function main(args: string[]) {
                     continue;
                 }
 
-                if (dsfrComponents.length === 0) {
+                if (sdsComponents.length === 0) {
                     continue;
                 }
 
                 log?.(`Found import of ${moduleId} in ${pathRelative(process.cwd(), srcFilePath)}`);
 
-                dsfrComponents.forEach(componentName => usedDsfrComponents.add(componentName));
+                sdsComponents.forEach(componentName => usedSDSComponents.add(componentName));
             }
 
-            for (const componentName of detectDsfrComponentsFromClassNames({ rawFileContent })) {
-                if (usedDsfrComponents.has(componentName)) {
+            for (const componentName of detectSDSComponentsFromClassNames({ rawFileContent })) {
+                if (usedSDSComponents.has(componentName)) {
                     continue;
                 }
 
@@ -999,7 +1000,7 @@ export async function main(args: string[]) {
                     )}`
                 );
 
-                usedDsfrComponents.add(componentName);
+                usedSDSComponents.add(componentName);
             }
         })
     );
@@ -1011,23 +1012,23 @@ export async function main(args: string[]) {
             break additional_components_from_package_json;
         }
 
-        const reactDsfrConfig: unknown = JSON.parse(
+        const reactSDSConfig: unknown = JSON.parse(
             (await readFile(packageJsonFilePath)).toString("utf8")
-        )["react-ads"];
+        )["react-sds"];
 
         const additionalComponents: unknown =
-            reactDsfrConfig === null || typeof reactDsfrConfig !== "object"
+            reactSDSConfig === null || typeof reactSDSConfig !== "object"
                 ? undefined
-                : (reactDsfrConfig as Record<string, unknown>)["additionalComponents"];
+                : (reactSDSConfig as Record<string, unknown>)["additionalComponents"];
 
         if (additionalComponents === undefined) {
-            if (reactDsfrConfig !== null && typeof reactDsfrConfig === "object") {
+            if (reactSDSConfig !== null && typeof reactSDSConfig === "object") {
                 // A typo in the key would otherwise silently disable the escape hatch.
                 console.warn(
                     [
-                        `[react-ads] The "react-ads" entry of your package.json has no`,
+                        `[react-sds] The "react-sds" entry of your package.json has no`,
                         `"additionalComponents" key, is it a typo? Found:`,
-                        `${Object.keys(reactDsfrConfig as Record<string, unknown>).join(", ")}`
+                        `${Object.keys(reactSDSConfig as Record<string, unknown>).join(", ")}`
                     ].join(" ")
                 );
             }
@@ -1038,21 +1039,21 @@ export async function main(args: string[]) {
         assert(
             Array.isArray(additionalComponents) &&
                 additionalComponents.every((value): value is string => typeof value === "string"),
-            'Malformed "react-ads"."additionalComponents" in package.json, expected an array of strings'
+            'Malformed "react-sds"."additionalComponents" in package.json, expected an array of strings'
         );
 
         for (const additionalComponent of additionalComponents) {
-            const dsfrComponents =
-                REACT_DSFR_MODULE_TO_DSFR_COMPONENTS[additionalComponent] ??
-                (availableDsfrComponents.includes(additionalComponent)
+            const sdsComponents =
+                REACT_SDS_MODULE_TO_SDS_COMPONENTS[additionalComponent] ??
+                (availableSDSComponents.includes(additionalComponent)
                     ? [additionalComponent]
                     : undefined);
 
-            if (dsfrComponents === undefined) {
+            if (sdsComponents === undefined) {
                 console.warn(
                     [
-                        `[react-ads] Unknown component "${additionalComponent}" in`,
-                        `"react-ads"."additionalComponents" of your package.json:`,
+                        `[react-sds] Unknown component "${additionalComponent}" in`,
+                        `"react-sds"."additionalComponents" of your package.json:`,
                         `no CSS is trimmed at all for this run, every component is included.`
                     ].join(" ")
                 );
@@ -1062,13 +1063,13 @@ export async function main(args: string[]) {
                 continue;
             }
 
-            if (dsfrComponents.length === 0) {
+            if (sdsComponents.length === 0) {
                 // Reporting "Including <X>" here would be the exact opposite of what happens,
                 // and this escape hatch is precisely what one reaches for when something is unstyled.
                 console.warn(
                     [
-                        `[react-ads] "${additionalComponent}" of`,
-                        `"react-ads"."additionalComponents" maps to no DSFR stylesheet,`,
+                        `[react-sds] "${additionalComponent}" of`,
+                        `"react-sds"."additionalComponents" maps to no SDS stylesheet,`,
                         `nothing was added.`,
                         ...(additionalComponent === "Chart"
                             ? [`The Chart CSS comes from the @gouvfr/dsfr-chart package.`]
@@ -1081,17 +1082,17 @@ export async function main(args: string[]) {
 
             log?.(`Including ${additionalComponent} (from package.json additionalComponents)`);
 
-            dsfrComponents.forEach(componentName => usedDsfrComponents.add(componentName));
+            sdsComponents.forEach(componentName => usedSDSComponents.add(componentName));
         }
     }
 
     if (doIncludeAllComponents && commandContext.isStrict) {
         console.error(
             [
-                `[react-ads] Aborting because of --strict:`,
+                `[react-sds] Aborting because of --strict:`,
                 `something could not be resolved (see the warning(s) above),`,
-                `so this run would have shipped the untrimmed dsfr.min.css.`,
-                `Fix the cause or add the component to "react-ads"."additionalComponents"`,
+                `so this run would have shipped the untrimmed sds.min.css.`,
+                `Fix the cause or add the component to "react-sds"."additionalComponents"`,
                 `in your package.json.`
             ].join(" ")
         );
@@ -1099,16 +1100,16 @@ export async function main(args: string[]) {
         process.exit(1);
     }
 
-    const dsfrComponents = doIncludeAllComponents
-        ? availableDsfrComponents
-        : availableDsfrComponents.filter(componentName => usedDsfrComponents.has(componentName));
+    const sdsComponents = doIncludeAllComponents
+        ? availableSDSComponents
+        : availableSDSComponents.filter(componentName => usedSDSComponents.has(componentName));
 
     log?.(
-        `Including the CSS of ${dsfrComponents.length} DSFR components (out of ${availableDsfrComponents.length}).`
+        `Including the CSS of ${sdsComponents.length} SDS components (out of ${availableSDSComponents.length}).`
     );
 
-    const readDsfrFile = (fileRelativePath: string) => {
-        const filePath = pathJoin(commandContext.dsfrDirPath, ...fileRelativePath.split("/"));
+    const readSDSFile = (fileRelativePath: string) => {
+        const filePath = pathJoin(commandContext.sdsDirPath, ...fileRelativePath.split("/"));
 
         if (!fs.existsSync(filePath)) {
             return undefined;
@@ -1117,20 +1118,20 @@ export async function main(args: string[]) {
         return fs.readFileSync(filePath).toString("utf8");
     };
 
-    const rawDsfrCssCodeBuffer = Buffer.from(
-        generateDsfrCssCode({
-            dsfrComponents,
+    const rawSDSCssCodeBuffer = Buffer.from(
+        generateSDSCssCode({
+            sdsComponents,
             "isMinified": false,
-            readDsfrFile
+            readSDSFile
         }),
         "utf8"
     );
 
-    const rawDsfrMinCssCodeBuffer = Buffer.from(
-        generateDsfrCssCode({
-            dsfrComponents,
+    const rawSDSMinCssCodeBuffer = Buffer.from(
+        generateSDSCssCode({
+            sdsComponents,
             "isMinified": true,
-            readDsfrFile
+            readSDSFile
         }),
         "utf8"
     );
@@ -1140,31 +1141,31 @@ export async function main(args: string[]) {
     await Promise.all(
         [
             {
-                "dsfrDirPath": commandContext.dsfrDirPath,
-                "cssFileBasenames": ["dsfr.css", "dsfr.min.css"] as const
+                "sdsDirPath": commandContext.sdsDirPath,
+                "cssFileBasenames": ["sds.css", "sds.min.css"] as const
             },
             ...(commandContext.spaParams === undefined
                 ? []
                 : [
                       {
-                          "dsfrDirPath": commandContext.spaParams.dsfrDirPath_static,
-                          // copy-dsfr-to-public only keeps the minified variant.
-                          "cssFileBasenames": ["dsfr.min.css"] as const
+                          "sdsDirPath": commandContext.spaParams.sdsDirPath_static,
+                          // copy-sds-to-public only keeps the minified variant.
+                          "cssFileBasenames": ["sds.min.css"] as const
                       }
                   ])
-        ].map(async ({ dsfrDirPath, cssFileBasenames }) =>
+        ].map(async ({ sdsDirPath, cssFileBasenames }) =>
             Promise.all(
                 cssFileBasenames.map(async cssFileBasename => {
-                    const cssFilePath = pathJoin(dsfrDirPath, cssFileBasename);
+                    const cssFilePath = pathJoin(sdsDirPath, cssFileBasename);
 
                     if (!(await existsAsync(cssFilePath))) {
                         return;
                     }
 
                     const buffer =
-                        cssFileBasename === "dsfr.min.css"
-                            ? rawDsfrMinCssCodeBuffer
-                            : rawDsfrCssCodeBuffer;
+                        cssFileBasename === "sds.min.css"
+                            ? rawSDSMinCssCodeBuffer
+                            : rawSDSCssCodeBuffer;
 
                     if (Buffer.compare(await readFile(cssFilePath), buffer) === 0) {
                         return;
@@ -1179,40 +1180,40 @@ export async function main(args: string[]) {
     );
 
     // NOTE: Deliberately outside of the `hasChanged` guard below.
-    // copy-dsfr-to-public builds its keep list from the url() of the dsfr.min.css it
+    // copy-sds-to-public builds its keep list from the url() of the sds.min.css it
     // finds in node_modules, then early returns on every later run as long as
-    // public/dsfr/version.txt matches the @gouvfr/dsfr version. So once it has run
-    // against an already trimmed stylesheet, public/dsfr is frozen on that asset subset
+    // public/sds/version.txt matches the @gouvfr/dsfr version. So once it has run
+    // against an already trimmed stylesheet, public/sds is frozen on that asset subset
     // and growing the component set later can never bring the missing files back.
-    // Copying them ourselves also makes a purged public/dsfr repairable when the CSS
+    // Copying them ourselves also makes a purged public/sds repairable when the CSS
     // itself did not change.
-    await (async function copyUsedDsfrAssetsToStatic() {
+    await (async function copyUsedSDSAssetsToStatic() {
         if (commandContext.spaParams === undefined) {
             return;
         }
 
-        const { dsfrDirPath_static } = commandContext.spaParams;
+        const { sdsDirPath_static } = commandContext.spaParams;
 
         await Promise.all(
             getReferencedAssetRelativePaths({
-                "rawCssCode": rawDsfrMinCssCodeBuffer.toString("utf8")
+                "rawCssCode": rawSDSMinCssCodeBuffer.toString("utf8")
             }).map(async assetRelativePath => {
                 const pathSegments = assetRelativePath.split("/");
 
-                const srcFilePath = pathJoin(commandContext.dsfrDirPath, ...pathSegments);
+                const srcFilePath = pathJoin(commandContext.sdsDirPath, ...pathSegments);
 
                 if (!(await existsAsync(srcFilePath))) {
                     return;
                 }
 
-                await cp(srcFilePath, pathJoin(dsfrDirPath_static, ...pathSegments));
+                await cp(srcFilePath, pathJoin(sdsDirPath_static, ...pathSegments));
             })
         );
     })();
 
     // NOTE: Deliberately outside of the `hasChanged` guard below. The rewrite is
     // idempotent, and inside the guard a stale or hand reverted hash could never be
-    // repaired as long as dsfr.min.css itself did not change.
+    // repaired as long as sds.min.css itself did not change.
     await (async function addHashQueryParameterInIndexHtml() {
         const htmlFilePath = commandContext.spaParams?.htmlFilePath;
 
@@ -1225,14 +1226,14 @@ export async function main(args: string[]) {
         const { modifiedHtml } = modifyHtmlHrefs({
             "html": html,
             "getModifiedHref": href => {
-                if (!href.includes("dsfr.min.css")) {
+                if (!href.includes("sds.min.css")) {
                     return href;
                 }
 
                 const [urlWithoutQuery] = href.split("?");
 
                 return `${urlWithoutQuery}?hash=${fnv1aHashToHex(
-                    rawDsfrMinCssCodeBuffer.toString("utf8")
+                    rawSDSMinCssCodeBuffer.toString("utf8")
                 )}`;
             }
         });

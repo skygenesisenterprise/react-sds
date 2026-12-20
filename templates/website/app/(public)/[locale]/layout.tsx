@@ -1,48 +1,52 @@
-import type { ReactNode } from "react";
-import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
-import { SDSMain } from "@skygenesisenterprise/react-sds/sds/layout/SDSMain";
-import { SDSPage } from "@skygenesisenterprise/react-sds/sds/layout/SDSPage";
-import { SiteHeader } from "@/components/public/header/SiteHeader";
-import { SiteFooter } from "@/components/public/footer/SiteFooter";
-import { SdsProvider } from "@/components/common/SdsProvider";
-import { SkipLinks } from "@/components/common/SdsClient";
-import { isSiteLocale } from "@/lib/site-config";
+import { routing, type Locale } from "@/i18n/routing";
+import { pageAnchors } from "@/lib/site-structure";
+import { SdsProvider } from "@/components/public/sds/sds-provider";
+import { SiteHeader } from "@/components/public/header/site-header";
+import { SiteFooter } from "@/components/public/footer/site-footer";
+import { BackToTopButton } from "@/components/common/back-to-top-button";
 
-export default async function PublicLocaleLayout({
-    children,
-    params
-}: {
-    children: ReactNode;
-    params: Promise<{ locale: string }>;
-}) {
-    const { locale } = await params;
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://skygenesisenterprise.com";
 
-    if (!isSiteLocale(locale)) {
-        notFound();
-    }
-
-    setRequestLocale(locale);
-    const messages = await getMessages();
-    const t = await getTranslations({ locale });
-
-    return (
-        <NextIntlClientProvider locale={locale} messages={messages}>
-            <SdsProvider locale={locale}>
-                <SDSPage>
-                    <SkipLinks
-                        links={[
-                            { label: t("common.skipLinks.content"), anchor: "#contenu" },
-                            { label: t("common.skipLinks.footer"), anchor: "#fr-footer" }
-                        ]}
-                    />
-                    <SiteHeader locale={locale} />
-                    <SDSMain id="contenu">{children}</SDSMain>
-                    <SiteFooter locale={locale} />
-                </SDSPage>
-            </SdsProvider>
-        </NextIntlClientProvider>
-    );
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
 }
 
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: localeParam } = await params;
+  const locale = routing.locales.includes(localeParam as Locale) ? (localeParam as Locale) : routing.defaultLocale;
+  const tMeta = await getTranslations({ locale, namespace: "meta" });
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: tMeta("defaultTitle"), template: `%s | ${tMeta("suffix")}` },
+    description: tMeta("description"),
+    icons: {
+      icon: [{ url: "/brand/sky-genesis-enterprise.svg", type: "image/svg+xml" }, { url: "/icon-light-32x32.png" }],
+      apple: "/apple-icon.png",
+    },
+  };
+}
+
+export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
+  const { locale: localeParam } = await params;
+  if (!routing.locales.includes(localeParam as Locale)) return null;
+  const locale = localeParam as Locale;
+  setRequestLocale(locale);
+  const messages = await getMessages();
+
+  return (
+    <NextIntlClientProvider locale={locale} messages={messages}>
+      <SdsProvider lang={locale}>
+        <div className="gov-page">
+          <SiteHeader />
+          <main id={pageAnchors.content} className="gov-main">{children}</main>
+          <SiteFooter />
+          <BackToTopButton />
+        </div>
+      </SdsProvider>
+    </NextIntlClientProvider>
+  );
+}

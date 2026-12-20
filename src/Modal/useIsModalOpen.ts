@@ -33,12 +33,12 @@ export function useIsModalOpen(
                 getCurrentCallbacks()?.onDisclose?.();
             };
 
-            element.addEventListener("dsfr.conceal", onConceal);
-            element.addEventListener("dsfr.disclose", onDisclose);
+            element.addEventListener("sds.conceal", onConceal);
+            element.addEventListener("sds.disclose", onDisclose);
 
             const removeEventListeners = () => {
-                element.removeEventListener("dsfr.conceal", onConceal);
-                element.removeEventListener("dsfr.disclose", onDisclose);
+                element.removeEventListener("sds.conceal", onConceal);
+                element.removeEventListener("sds.disclose", onDisclose);
             };
 
             cleanups.push(removeEventListeners);

@@ -150,8 +150,9 @@ describe("SDS CSS foundation", () => {
             "./styles/components/sds-portal.css",
             "./styles/components/sds-search.css",
             "./styles/utilities.css",
-            "./dsfr/utility/icons/icons.min.css",
-            "./dsfr/dsfr.css"
+            "./sds/utility/icons/icons.min.css",
+            "./sds/sds.css",
+            "./styles/components/sds-header.css"
         ]);
     });
 

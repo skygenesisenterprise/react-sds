@@ -5,7 +5,7 @@ import * as fs from "fs";
 import { getPatchedRawCssCodeForCompatWithRemixIcon, collectIcons } from "./icons";
 import { cssToTs } from "./cssToTs";
 import {
-    PATH_OF_PATCHED_RAW_CSS_CODE_FOR_COMPAT_WITH_REMIXICON_RELATIVE_TO_DSFR,
+    PATH_OF_PATCHED_RAW_CSS_CODE_FOR_COMPAT_WITH_REMIXICON_RELATIVE_TO_SDS,
     PATH_OF_ICONS_JSON
 } from "../../src/bin/only-include-used-icons";
 import { updatePackageJsonExports } from "./list-exports";
@@ -24,25 +24,25 @@ function removeCharset(rawCssCode: string): string {
 
     const projectRootDirPath = getProjectRoot();
 
-    const dsfrDirPath = pathJoin(projectRootDirPath, "dsfr");
+    const sdsDirPath = pathJoin(projectRootDirPath, "sds");
 
-    if (fs.existsSync(dsfrDirPath)) {
-        fs.rmSync(dsfrDirPath, { "recursive": true, "force": true });
+    if (fs.existsSync(sdsDirPath)) {
+        fs.rmSync(sdsDirPath, { "recursive": true, "force": true });
     }
 
     const nodeModuleDirPath = pathJoin(projectRootDirPath, "node_modules");
 
-    fs.cpSync(pathJoin(nodeModuleDirPath, "@gouvfr", "dsfr", "dist"), dsfrDirPath, {
+    fs.cpSync(pathJoin(nodeModuleDirPath, "@gouvfr", "dsfr", "dist"), sdsDirPath, {
         "recursive": true
     });
 
     fs.cpSync(
         pathJoin(__dirname, "marianne-index.css"),
-        pathJoin(dsfrDirPath, "fonts", "index.css")
+        pathJoin(sdsDirPath, "fonts", "index.css")
     );
 
     {
-        const iconsDirPath = pathJoin(dsfrDirPath, "utility", "icons");
+        const iconsDirPath = pathJoin(sdsDirPath, "utility", "icons");
 
         (
             [
@@ -57,49 +57,74 @@ function removeCharset(rawCssCode: string): string {
         );
     }
 
-    const rawDsfrCssCode = ["dsfr.main.css", "dsfr.print.css"]
+    const rawSDSCssCode = ["dsfr.main.css", "dsfr.print.css"]
         .map(fileBasename =>
-            removeCharset(fs.readFileSync(pathJoin(dsfrDirPath, fileBasename)).toString("utf8"))
+            removeCharset(fs.readFileSync(pathJoin(sdsDirPath, fileBasename)).toString("utf8"))
         )
         .join("\n");
 
     fs.writeFileSync(
         pathJoin(
-            dsfrDirPath,
-            PATH_OF_PATCHED_RAW_CSS_CODE_FOR_COMPAT_WITH_REMIXICON_RELATIVE_TO_DSFR
+            sdsDirPath,
+            PATH_OF_PATCHED_RAW_CSS_CODE_FOR_COMPAT_WITH_REMIXICON_RELATIVE_TO_SDS
         ),
         Buffer.from(
             getPatchedRawCssCodeForCompatWithRemixIcon({
-                "rawCssCode": rawDsfrCssCode
+                "rawCssCode": rawSDSCssCode
             }),
             "utf8"
         )
     );
 
     {
-        const { rawDsfrCssCodePatchedForMui, rawDsfrCssCodePatchedForMuiMinified } = patchCssForMui(
-            { rawDsfrCssCode }
+        const { rawSDSCssCodePatchedForMui, rawSDSCssCodePatchedForMuiMinified } = patchCssForMui(
+            { rawSDSCssCode }
         );
 
         (
             [
-                [rawDsfrCssCodePatchedForMui, ".css"],
-                [rawDsfrCssCodePatchedForMuiMinified, ".min.css"]
+                [rawSDSCssCodePatchedForMui, ".css"],
+                [rawSDSCssCodePatchedForMuiMinified, ".min.css"]
             ] as const
         ).forEach(([rawCssCode, ext]) =>
-            fs.writeFileSync(pathJoin(dsfrDirPath, `dsfr${ext}`), Buffer.from(rawCssCode, "utf8"))
+            fs.writeFileSync(pathJoin(sdsDirPath, `sds${ext}`), Buffer.from(rawCssCode, "utf8"))
         );
+    }
+
+    // Rebrand the upstream asset filenames shipped in the legacy asset tree so
+    // the public package does not expose the old design-system name.
+    for (const fileName of fs.readdirSync(sdsDirPath)) {
+        if (!fileName.startsWith("dsfr.")) continue;
+        if (fileName === "dsfr.css" || fileName === "dsfr.min.css") continue;
+        fs.renameSync(
+            pathJoin(sdsDirPath, fileName),
+            pathJoin(sdsDirPath, `sds.${fileName.slice("dsfr.".length)}`)
+        );
+    }
+
+    // The runtime reads its configuration from `window[config.namespace]` and
+    // exposes its API on the same global. Align it with the SDS global name
+    // used by the React wrappers (`window.sds`).
+    for (const fileName of fs.readdirSync(sdsDirPath)) {
+        if (!fileName.endsWith(".js")) continue;
+        const filePath = pathJoin(sdsDirPath, fileName);
+        const code = fs.readFileSync(filePath, "utf8");
+        const patchedCode = code.replace(
+            /namespace:\s*(['"])dsfr\1/g,
+            (_, quote: string) => `namespace: ${quote}sds${quote}`
+        );
+        if (patchedCode !== code) fs.writeFileSync(filePath, patchedCode);
     }
 
     const icons = await collectIcons({
         "remixiconDirPath": pathJoin(nodeModuleDirPath, "remixicon"),
         "iconsCssRawCode": fs
-            .readFileSync(pathJoin(dsfrDirPath, "utility", "icons", "icons.css"))
+            .readFileSync(pathJoin(sdsDirPath, "utility", "icons", "icons.css"))
             .toString("utf8")
     });
 
     fs.writeFileSync(
-        pathJoin(dsfrDirPath, PATH_OF_ICONS_JSON),
+        pathJoin(sdsDirPath, PATH_OF_ICONS_JSON),
         Buffer.from(JSON.stringify(icons, null, 2), "utf8")
     );
 
@@ -112,7 +137,7 @@ function removeCharset(rawCssCode: string): string {
     cssToTs({
         icons,
         "generatedDirPath": pathJoin(projectRootDirPath, "src", "fr", "generatedFromCss"),
-        rawDsfrCssCode
+        rawSDSCssCode
     });
 
     await tsc({
@@ -132,7 +157,7 @@ function removeCharset(rawCssCode: string): string {
         "recursive": true
     });
 
-    fs.cpSync(pathJoin(dsfrDirPath, "favicon"), pathJoin(distDirPath, "favicon"), {
+    fs.cpSync(pathJoin(sdsDirPath, "favicon"), pathJoin(distDirPath, "favicon"), {
         "recursive": true
     });
 
@@ -205,8 +230,8 @@ function removeCharset(rawCssCode: string): string {
             );
         }
 
-        fs.cpSync(dsfrDirPath, pathJoin(distDirPath, "dsfr"), { "recursive": true });
-        fs.rmSync(dsfrDirPath, { "recursive": true });
+        fs.cpSync(sdsDirPath, pathJoin(distDirPath, "sds"), { "recursive": true });
+        fs.rmSync(sdsDirPath, { "recursive": true });
         fs.cpSync(pathJoin(projectRootDirPath, "src"), pathJoin(distDirPath, "src"), {
             "recursive": true
         });

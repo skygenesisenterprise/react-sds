@@ -13,10 +13,10 @@ import {
     IntrinsicGraphLineType
 } from "./chartWrapper";
 
-declare global {
+declare module "react" {
     namespace JSX {
         interface IntrinsicElements {
-            // https://github.com/GouvernementFR/dsfr-chart/blob/v1.0.0/src/components/LineChart.vue#L70
+            // https://github.com/GouvernementFR/sds-chart/blob/v1.0.0/src/components/LineChart.vue#L70
             "line-chart": IntrinsicGraphType & IntrinsicGraphLineType;
         }
     }
@@ -26,7 +26,7 @@ export type LineChartBaseProps = ChartProps & ChartLineProps;
 
 export type LineChartProps = LineChartBaseProps & BaseChartProps;
 
-/** @see <https://codegouvaor.github.io/react-ads/?path=/docs/charts-linechart> */
+/** @see <https://skygenesisenterprise.github.io/react-sds/?path=/docs/charts-linechart> */
 export const LineChart = chartWrapper(
     (props: LineChartBaseProps) => <line-chart {...stringifyObjectValue(props)} />,
     "line-chart"

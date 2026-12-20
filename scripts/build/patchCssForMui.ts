@@ -1,10 +1,10 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import * as css from "css";
 
-export function patchCssForMui(params: { rawDsfrCssCode: string }) {
-    const { rawDsfrCssCode } = params;
+export function patchCssForMui(params: { rawSDSCssCode: string }) {
+    const { rawSDSCssCode } = params;
 
-    const parsedCss = css.parse(rawDsfrCssCode);
+    const parsedCss = css.parse(rawSDSCssCode);
 
     (function callee(rules: any[], media: string): any[] {
         return [
@@ -33,7 +33,7 @@ export function patchCssForMui(params: { rawDsfrCssCode: string }) {
     );
 
     return {
-        "rawDsfrCssCodePatchedForMui": css.stringify(parsedCss, { "compress": false }),
-        "rawDsfrCssCodePatchedForMuiMinified": css.stringify(parsedCss, { "compress": true })
+        "rawSDSCssCodePatchedForMui": css.stringify(parsedCss, { "compress": false }),
+        "rawSDSCssCodePatchedForMuiMinified": css.stringify(parsedCss, { "compress": true })
     };
 }

@@ -1,62 +1,211 @@
-export type ProductCategory = "platforms" | "operations";
+import type { FrIconClassName } from "@skygenesisenterprise/react-sds/fr";
+import { sectionPaths, type PrimaryNavKey } from "@/lib/site-structure";
 
-export type Product = {
-    id: string;
-    category: ProductCategory;
-    iconId: string;
-    badge: "core" | "new" | "beta";
+/**
+ * Content configuration of the portal homepage.
+ *
+ * Demo content lives here, never in the components: every block of the
+ * homepage is rendered from this configuration + the message catalogs, so the
+ * mock data can later be replaced by a Sky Genesis Enterprise API without touching the
+ * visual layer.
+ *
+ * Label/desc/date texts are not stored here — they come from the `home.*`
+ * message keys referenced by each entry.
+ */
+
+export const HOME_PATH = "/";
+export const PROJECTS_PATH = "/projets";
+export const POLICIES_PATH = "/politiques-publiques";
+export const NEWS_PATH = "/actualites";
+export const DATA_PATH = "/donnees";
+export const ORGANISATION_PATH = "/organisation";
+export const INDICATORS_PATH = "/donnees/indicateurs";
+
+/* ------------------------------------------------------------------ */
+/* 06 — Six domains                                                     */
+/* ------------------------------------------------------------------ */
+
+export type HomeDomain = {
+  key: PrimaryNavKey;
+  href: string;
+  iconId: FrIconClassName;
 };
 
-export const productCategories: ProductCategory[] = ["platforms", "operations"];
-
-export const productCatalog: Product[] = [
-    { id: "cloud", category: "platforms", iconId: "fr-icon-cloud-line", badge: "core" },
-    { id: "sds", category: "platforms", iconId: "fr-icon-code-s-slash-line", badge: "new" },
-    { id: "identity", category: "platforms", iconId: "fr-icon-lock-line", badge: "core" },
-    {
-        id: "observability",
-        category: "operations",
-        iconId: "fr-icon-line-chart-line",
-        badge: "core"
-    },
-    { id: "workspace", category: "operations", iconId: "fr-icon-team-line", badge: "beta" },
-    { id: "security", category: "operations", iconId: "fr-icon-shield-check-line", badge: "new" }
+/** Order follows the header taxonomy — a single taxonomy for the portal. */
+export const homeDomains: ReadonlyArray<HomeDomain> = [
+  { key: "infrastructures", href: sectionPaths.infrastructures, iconId: "fr-icon-building-line" },
+  { key: "logement", href: sectionPaths.logement, iconId: "fr-icon-home-4-line" },
+  { key: "energie", href: sectionPaths.energie, iconId: "fr-icon-charging-pile-2-line" },
+  { key: "mobilite", href: sectionPaths.mobilite, iconId: "fr-icon-car-line" },
+  { key: "numerique", href: sectionPaths.numerique, iconId: "fr-icon-server-line" },
+  { key: "territoires", href: sectionPaths.territoires, iconId: "fr-icon-road-map-line" },
 ];
 
-export const homeProductIds = ["cloud", "sds", "identity"] as const;
+/* ------------------------------------------------------------------ */
+/* 07 — Major national projects                                         */
+/* ------------------------------------------------------------------ */
 
-export const homeEditorial = {
-    feature: { id: "platform", href: "/solutions#cloud" },
-    secondary: [
-        { id: "security", href: "/solutions#cybersecurity" },
-        { id: "sovereignty", href: "/solutions#sovereignty" }
-    ]
-} as const;
+export type ProjectStatusKey = "inConstruction" | "inProgress" | "inStudies" | "delivered";
+export type ProjectKindKey = "nationalInfrastructure" | "nationalProgram";
 
-export const solutionSections = [
-    { id: "cloud", iconId: "fr-icon-cloud-line" },
-    { id: "software", iconId: "fr-icon-code-s-slash-line" },
-    { id: "cybersecurity", iconId: "fr-icon-shield-check-line" },
-    { id: "sovereignty", iconId: "fr-icon-building-line" }
-] as const;
+export type HomeProject = {
+  key: string;
+  domainKey: PrimaryNavKey;
+  kindKey: ProjectKindKey;
+  statusKey: ProjectStatusKey;
+  progress: number;
+  href: string;
+};
 
-export const newsArticles = [
-    {
-        slug: "sovereign-cloud-2026",
-        image: "/media/news-cloud.svg"
-    },
-    {
-        slug: "react-sds-1-1",
-        image: "/media/news-sds.svg"
-    },
-    {
-        slug: "sovereignty-report",
-        image: "/media/news-sovereignty.svg"
-    },
-    {
-        slug: "developer-academy",
-        image: "/media/news-academy.svg"
-    }
-] as const;
+export const homeProjects: ReadonlyArray<HomeProject> = [
+  {
+    key: "railNordSud",
+    domainKey: "mobilite",
+    kindKey: "nationalInfrastructure",
+    statusKey: "inConstruction",
+    progress: 72,
+    href: `${PROJECTS_PATH}/ligne-ferroviaire-nord-sud`,
+  },
+  {
+    key: "tresHautDebit",
+    domainKey: "numerique",
+    kindKey: "nationalProgram",
+    statusKey: "inProgress",
+    progress: 58,
+    href: `${PROJECTS_PATH}/reseau-tres-haut-debit-national`,
+  },
+  {
+    key: "barrageVallee",
+    domainKey: "territoires",
+    kindKey: "nationalInfrastructure",
+    statusKey: "inStudies",
+    progress: 34,
+    href: `${PROJECTS_PATH}/grand-barrage-de-la-vallee`,
+  },
+  {
+    key: "renovationEnergetique",
+    domainKey: "logement",
+    kindKey: "nationalProgram",
+    statusKey: "inProgress",
+    progress: 46,
+    href: `${PROJECTS_PATH}/renovation-energetique-des-logements`,
+  },
+];
 
-export type NewsSlug = (typeof newsArticles)[number]["slug"];
+/* ------------------------------------------------------------------ */
+/* 08 — The infrastructure of Sky Genesis Enterprise (State)                     */
+/* ------------------------------------------------------------------ */
+
+export type HomeStateItem = {
+  key: string;
+  iconId: FrIconClassName;
+};
+
+export const homeStateItems: ReadonlyArray<HomeStateItem> = [
+  { key: "reseauxSouverains", iconId: "fr-icon-global-line" },
+  { key: "dataCenters", iconId: "fr-icon-server-line" },
+  { key: "cloudSouverain", iconId: "fr-icon-cloud-line" },
+  { key: "telecommunications", iconId: "fr-icon-signal-tower-line" },
+  { key: "batimentsPublics", iconId: "fr-icon-building-line" },
+  { key: "infrastructuresNumeriques", iconId: "fr-icon-hard-drive-2-line" },
+  { key: "interoperabilite", iconId: "fr-icon-links-line" },
+  { key: "continuite", iconId: "fr-icon-shield-line" },
+];
+
+/* ------------------------------------------------------------------ */
+/* 09 — Conceptual map filters                                          */
+/* ------------------------------------------------------------------ */
+
+export type HomeMapFilter = {
+  key: string;
+  href: string;
+};
+
+export const homeMapFilters: ReadonlyArray<HomeMapFilter> = [
+  { key: "mobilite", href: sectionPaths.mobilite },
+  { key: "energie", href: sectionPaths.energie },
+  { key: "numerique", href: sectionPaths.numerique },
+  { key: "eau", href: "/territoires/eau" },
+  { key: "logement", href: sectionPaths.logement },
+  { key: "projets", href: PROJECTS_PATH },
+];
+
+/* ------------------------------------------------------------------ */
+/* 10 — Figures                                                         */
+/* ------------------------------------------------------------------ */
+
+export type HomeStatistic = {
+  key: string;
+  href: string;
+};
+
+export const homeStatistics: ReadonlyArray<HomeStatistic> = [
+  { key: "routesNationales", href: INDICATORS_PATH },
+  { key: "reseauFerroviaire", href: INDICATORS_PATH },
+  { key: "couvertureTresHautDebit", href: INDICATORS_PATH },
+  { key: "grandsProjets", href: PROJECTS_PATH },
+];
+
+/* ------------------------------------------------------------------ */
+/* 11 — Priorities                                                      */
+/* ------------------------------------------------------------------ */
+
+export type HomePriority = {
+  key: string;
+  iconId: FrIconClassName;
+  href: string;
+};
+
+export const homePriorities: ReadonlyArray<HomePriority> = [
+  { key: "resilienceNationale", iconId: "fr-icon-shield-line", href: `${POLICIES_PATH}/resilience-nationale` },
+  { key: "souveraineteNumerique", iconId: "fr-icon-lock-line", href: `${POLICIES_PATH}/souverainete-numerique` },
+  { key: "transitionEnergetique", iconId: "fr-icon-leaf-line", href: `${POLICIES_PATH}/transition-energetique` },
+  { key: "mobiliteNationale", iconId: "fr-icon-train-line", href: `${POLICIES_PATH}/mobilite-nationale` },
+  { key: "logementHabitat", iconId: "fr-icon-home-4-line", href: `${POLICIES_PATH}/logement-et-habitat` },
+  { key: "territoiresDurables", iconId: "fr-icon-earth-line", href: `${POLICIES_PATH}/territoires-durables` },
+];
+
+/* ------------------------------------------------------------------ */
+/* 12 — News                                                            */
+/* ------------------------------------------------------------------ */
+
+export type HomeNewsItem = {
+  key: string;
+  href: string;
+};
+
+export const homeNews = {
+  featured: { key: "railModernisation", href: `${NEWS_PATH}/modernisation-du-reseau-ferroviaire` },
+  secondary: [
+    { key: "cloudStrategy", href: `${NEWS_PATH}/strategie-cloud-de-l-etat` },
+    { key: "fibreBarometer", href: `${NEWS_PATH}/tres-haut-debit-98-7-du-territoire-couvert` },
+  ] as ReadonlyArray<HomeNewsItem>,
+};
+
+/* ------------------------------------------------------------------ */
+/* 13 — Data & transparency                                             */
+/* ------------------------------------------------------------------ */
+
+export const homeDataResources: ReadonlyArray<HomeNewsItem> = [
+  { key: "donneesOuvertes", href: `${DATA_PATH}/ouvertes` },
+  { key: "statistiques", href: `${DATA_PATH}/statistiques` },
+  { key: "cartes", href: `${DATA_PATH}/cartes` },
+  { key: "indicateurs", href: INDICATORS_PATH },
+  { key: "projets", href: PROJECTS_PATH },
+  { key: "marchesPublics", href: "/marches-publics" },
+  { key: "publications", href: "/publications-officielles" },
+  { key: "standards", href: `${DATA_PATH}/standards` },
+];
+
+/* ------------------------------------------------------------------ */
+/* 14 — Resilience                                                      */
+/* ------------------------------------------------------------------ */
+
+export const homeResilienceItems: ReadonlyArray<string> = [
+  "infrastructuresCritiques",
+  "continuiteServices",
+  "redondance",
+  "resilienceEnergetique",
+  "resilienceNumerique",
+  "resilienceTerritoriale",
+];

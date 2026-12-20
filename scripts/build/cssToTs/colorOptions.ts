@@ -12,7 +12,7 @@ import { threeDigitColorHexToSixDigitsColorHex } from "../../tools/threeDigitCol
 
 export type ColorScheme = "light" | "dark";
 
-// Color palette parsed from the (legacy) DSFR stylesheet. See PROVENANCE.md / MIGRATION.md.
+// Color palette parsed from the (legacy) SDS stylesheet. See PROVENANCE.md / MIGRATION.md.
 
 export type Variant = "main" | "sun" | "moon";
 

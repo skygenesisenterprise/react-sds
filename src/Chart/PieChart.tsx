@@ -12,10 +12,10 @@ import {
     type ChartColor
 } from "./chartWrapper";
 
-declare global {
+declare module "react" {
     namespace JSX {
         interface IntrinsicElements {
-            // https://github.com/GouvernementFR/dsfr-chart/blob/v1.0.0/src/components/PieChart.vue#L59
+            // https://github.com/GouvernementFR/sds-chart/blob/v1.0.0/src/components/PieChart.vue#L59
             "pie-chart": {
                 fill?: string;
             } & IntrinsicGraphType;
@@ -31,7 +31,7 @@ export type PieChartBaseProps = {
 
 export type PieChartProps = PieChartBaseProps & BaseChartProps;
 
-/** @see <https://codegouvaor.github.io/react-ads/?path=/docs/charts-piechart> */
+/** @see <https://skygenesisenterprise.github.io/react-sds/?path=/docs/charts-piechart> */
 export const PieChart = chartWrapper(
     (props: PieChartBaseProps) => <pie-chart {...stringifyObjectValue(props)} />,
     "pie-chart"

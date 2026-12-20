@@ -72,7 +72,7 @@ export const PictoWrapper: React.FC<PictoProps> = memo(
     )
 );
 
-export function createPicto(SvgPath: JSX.Element, displayName: string) {
+export function createPicto(SvgPath: React.JSX.Element, displayName: string) {
     const IconComponent: React.FC<PictoProps> = props => (
         <PictoWrapper {...props}>{SvgPath}</PictoWrapper>
     );

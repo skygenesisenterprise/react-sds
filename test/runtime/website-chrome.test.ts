@@ -46,7 +46,7 @@ const navigation = [
 ];
 
 describe("website Header presentation", () => {
-    it("keeps the DSFR navigation contract while adding the website skin", () => {
+    it("keeps the SDS navigation contract while adding the website skin", () => {
         setIdentityAndHomeLinkProps({ identity, homeLinkProps });
 
         const html = renderToStaticMarkup(

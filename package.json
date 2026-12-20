@@ -37,7 +37,7 @@
     },
     "bin": {
         "react-sds": "dist/bin/react-sds.js",
-        "copy-dsfr-to-public": "dist/bin/copy-dsfr-to-public.js",
+        "copy-sds-to-public": "dist/bin/copy-sds-to-public.js",
         "only-include-used-icons": "dist/bin/only-include-used-icons.js"
     },
     "lint-staged": {
@@ -61,7 +61,7 @@
         "dist/",
         "!dist/tsconfig.tsbuildinfo",
         "!dist/bin/tsconfig.tsbuildinfo",
-        "dsfr/"
+        "sds/"
     ],
     "keywords": [
         "sky design system",
@@ -84,7 +84,9 @@
     "peerDependencies": {
         "@gouvfr/dsfr-chart": "^1.0.0",
         "discord.js": "^14.0.0",
-        "react-native": "^0.72.0"
+        "react-native": "^0.72.0",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0"
     },
     "peerDependenciesMeta": {
         "@gouvfr/dsfr-chart": {
@@ -121,8 +123,8 @@
         "@types/memoizee": "^0.4.8",
         "@types/mustache": "^4.2.6",
         "@types/node": "^18.7.18",
-        "@types/react": "18.0.21",
-        "@types/react-dom": "18.0.6",
+        "@types/react": "~19.3.4",
+        "@types/react-dom": "~19.3.0",
         "@types/yargs-parser": "21.0.3",
         "@typescript-eslint/eslint-plugin": "^5.43.0",
         "@typescript-eslint/parser": "^5.43.0",
@@ -139,13 +141,13 @@
         "lint-staged": "^11.0.0",
         "memoizee": "^0.4.15",
         "mustache": "^4.2.0",
-        "next": "13.5.1",
+        "next": "16.5.3",
         "parse-numeric-range": "^1.3.0",
         "patch-package": "^8.0.0",
         "powerhooks": "^0.22.0",
         "prettier": "^3.9.6",
-        "react": "18.2.0",
-        "react-dom": "18.2.0",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
         "react-native": "0.87.1",
         "remixicon": "^4.2.0",
         "storybook-dark-mode": "^1.1.2",
@@ -153,7 +155,7 @@
         "ts-node": "^10.9.1",
         "tss-react": "^4.9.1",
         "type-route": "^1.0.1",
-        "typescript": "^4.9.1",
+        "typescript": "^5.9.3",
         "vitest": "^0.24.3"
     },
     "main": "dist/index.js",
@@ -171,7 +173,7 @@
         "./main.css": "./dist/main.css",
         "./early-color-scheme.js": "./dist/early-color-scheme.js",
         "./package.json": "./package.json",
-        "./dsfr/*": "./dsfr/*",
+        "./sds/*": "./sds/*",
         "./Accordion": {
             "types": "./dist/Accordion.d.ts",
             "default": "./dist/Accordion.js"
@@ -445,12 +447,11 @@
             "default": "./dist/Upload.js"
         },
         "./assets/blank-favicon.svg": "./dist/assets/blank-favicon.svg",
-        "./assets/dsfr_plus_icons.css": "./dist/assets/dsfr_plus_icons.css",
-        "./assets/dsfr_plus_icons.scss": "./dist/assets/dsfr_plus_icons.scss",
         "./assets/language-select.css": "./dist/assets/language-select.css",
-        "./assets/sds-brand-placeholder.svg": "./dist/assets/sds-brand-placeholder.svg",
         "./assets/sds-identity.css": "./dist/assets/sds-identity.css",
         "./assets/sds/tokens.css": "./dist/assets/sds/tokens.css",
+        "./assets/sds_plus_icons.css": "./dist/assets/sds_plus_icons.css",
+        "./assets/sds_plus_icons.scss": "./dist/assets/sds_plus_icons.scss",
         "./assets/search-bar.css": "./dist/assets/search-bar.css",
         "./blocks/PasswordInput": {
             "types": "./dist/blocks/PasswordInput.d.ts",
@@ -836,13 +837,13 @@
             "types": "./dist/next-app-router/index.d.ts",
             "default": "./dist/next-app-router/index.js"
         },
-        "./next-app-router/DsfrHead": {
-            "types": "./dist/next-app-router/DsfrHead.d.ts",
-            "default": "./dist/next-app-router/DsfrHead.js"
+        "./next-app-router/SDSHead": {
+            "types": "./dist/next-app-router/SDSHead.d.ts",
+            "default": "./dist/next-app-router/SDSHead.js"
         },
-        "./next-app-router/DsfrProvider": {
-            "types": "./dist/next-app-router/DsfrProvider.d.ts",
-            "default": "./dist/next-app-router/DsfrProvider.js"
+        "./next-app-router/SDSProvider": {
+            "types": "./dist/next-app-router/SDSProvider.d.ts",
+            "default": "./dist/next-app-router/SDSProvider.js"
         },
         "./next-app-router/getHtmlAttributes": {
             "types": "./dist/next-app-router/getHtmlAttributes.d.ts",
@@ -1388,10 +1389,6 @@
             "types": "./dist/sds/portal/SDSOfficialNotice.d.ts",
             "default": "./dist/sds/portal/SDSOfficialNotice.js"
         },
-        "./sds/portal/SDSPageHeader": {
-            "types": "./dist/sds/portal/SDSPageHeader.d.ts",
-            "default": "./dist/sds/portal/SDSPageHeader.js"
-        },
         "./sds/portal/SDSPagination": {
             "types": "./dist/sds/portal/SDSPagination.d.ts",
             "default": "./dist/sds/portal/SDSPagination.js"
@@ -1455,13 +1452,12 @@
         "./styles/components/header.css": "./dist/styles/components/header.css",
         "./styles/components/prose.css": "./dist/styles/components/prose.css",
         "./styles/components/sds-card.css": "./dist/styles/components/sds-card.css",
+        "./styles/components/sds-header.css": "./dist/styles/components/sds-header.css",
         "./styles/components/sds-layout.css": "./dist/styles/components/sds-layout.css",
         "./styles/components/sds-portal.css": "./dist/styles/components/sds-portal.css",
         "./styles/components/sds-search.css": "./dist/styles/components/sds-search.css",
         "./styles/components/sds-typography.css": "./dist/styles/components/sds-typography.css",
         "./styles/components/table.css": "./dist/styles/components/table.css",
-        "./styles/components/website-footer.css": "./dist/styles/components/website-footer.css",
-        "./styles/components/website-header.css": "./dist/styles/components/website-header.css",
         "./styles/layout.css": "./dist/styles/layout.css",
         "./styles/reset.css": "./dist/styles/reset.css",
         "./styles/themes.css": "./dist/styles/themes.css",
@@ -1615,5 +1611,1068 @@
     },
     "publishConfig": {
         "access": "public"
+    },
+    "typesVersions": {
+        "*": {
+            "discord/server": [
+                "dist/discord/index.d.ts"
+            ],
+            "Accordion": [
+                "dist/Accordion.d.ts"
+            ],
+            "Alert": [
+                "dist/Alert.d.ts"
+            ],
+            "BackToTop": [
+                "dist/BackToTop.d.ts"
+            ],
+            "Badge": [
+                "dist/Badge.d.ts"
+            ],
+            "Breadcrumb": [
+                "dist/Breadcrumb.d.ts"
+            ],
+            "Button": [
+                "dist/Button.d.ts"
+            ],
+            "ButtonsGroup": [
+                "dist/ButtonsGroup.d.ts"
+            ],
+            "CallOut": [
+                "dist/CallOut.d.ts"
+            ],
+            "Card": [
+                "dist/Card.d.ts"
+            ],
+            "Chart/BarChart": [
+                "dist/Chart/BarChart.d.ts"
+            ],
+            "Chart/BarLineChart": [
+                "dist/Chart/BarLineChart.d.ts"
+            ],
+            "Chart/GaugeChart": [
+                "dist/Chart/GaugeChart.d.ts"
+            ],
+            "Chart/LineChart": [
+                "dist/Chart/LineChart.d.ts"
+            ],
+            "Chart/MultiLineChart": [
+                "dist/Chart/MultiLineChart.d.ts"
+            ],
+            "Chart/PieChart": [
+                "dist/Chart/PieChart.d.ts"
+            ],
+            "Chart/RadarChart": [
+                "dist/Chart/RadarChart.d.ts"
+            ],
+            "Chart/ScatterChart": [
+                "dist/Chart/ScatterChart.d.ts"
+            ],
+            "Chart/chartWrapper": [
+                "dist/Chart/chartWrapper.d.ts"
+            ],
+            "Checkbox": [
+                "dist/Checkbox.d.ts"
+            ],
+            "Display": [
+                "dist/Display/index.d.ts"
+            ],
+            "Display/Artwork": [
+                "dist/Display/Artwork/index.d.ts"
+            ],
+            "Display/Artwork/Artwork": [
+                "dist/Display/Artwork/Artwork.d.ts"
+            ],
+            "Display/Artwork/ArtworkGov": [
+                "dist/Display/Artwork/ArtworkGov.d.ts"
+            ],
+            "Display/Artwork/ArtworkWhiteLabel/ArtworkWhiteLabel": [
+                "dist/Display/Artwork/ArtworkWhiteLabel/ArtworkWhiteLabel.d.ts"
+            ],
+            "Display/Artwork/ArtworkWhiteLabel/DisplayArtworkWhiteLabelProvider": [
+                "dist/Display/Artwork/ArtworkWhiteLabel/DisplayArtworkWhiteLabelProvider.d.ts"
+            ],
+            "Display/Artwork/ArtworkWhiteLabel/context": [
+                "dist/Display/Artwork/ArtworkWhiteLabel/context.d.ts"
+            ],
+            "Display/Artwork/ArtworkWhiteLabel/useArtworkWhiteLabel": [
+                "dist/Display/Artwork/ArtworkWhiteLabel/useArtworkWhiteLabel.d.ts"
+            ],
+            "Display/Display": [
+                "dist/Display/Display.d.ts"
+            ],
+            "Download": [
+                "dist/Download.d.ts"
+            ],
+            "Follow": [
+                "dist/Follow.d.ts"
+            ],
+            "Footer": [
+                "dist/Footer.d.ts"
+            ],
+            "Header": [
+                "dist/Header/index.d.ts"
+            ],
+            "Header/Header": [
+                "dist/Header/Header.d.ts"
+            ],
+            "Header/useIsHeaderMenuModalOpen": [
+                "dist/Header/useIsHeaderMenuModalOpen.d.ts"
+            ],
+            "Highlight": [
+                "dist/Highlight.d.ts"
+            ],
+            "Input": [
+                "dist/Input.d.ts"
+            ],
+            "LanguageSelect": [
+                "dist/LanguageSelect.d.ts"
+            ],
+            "MainNavigation": [
+                "dist/MainNavigation/index.d.ts"
+            ],
+            "MainNavigation/MainNavigation": [
+                "dist/MainNavigation/MainNavigation.d.ts"
+            ],
+            "MainNavigation/MegaMenu": [
+                "dist/MainNavigation/MegaMenu.d.ts"
+            ],
+            "MainNavigation/Menu": [
+                "dist/MainNavigation/Menu.d.ts"
+            ],
+            "Modal": [
+                "dist/Modal/index.d.ts"
+            ],
+            "Modal/Modal": [
+                "dist/Modal/Modal.d.ts"
+            ],
+            "Modal/useIsModalOpen": [
+                "dist/Modal/useIsModalOpen.d.ts"
+            ],
+            "Notice": [
+                "dist/Notice.d.ts"
+            ],
+            "Pagination": [
+                "dist/Pagination.d.ts"
+            ],
+            "Quote": [
+                "dist/Quote.d.ts"
+            ],
+            "RadioButtons": [
+                "dist/RadioButtons.d.ts"
+            ],
+            "Range": [
+                "dist/Range.d.ts"
+            ],
+            "SearchBar": [
+                "dist/SearchBar/index.d.ts"
+            ],
+            "SearchBar/SearchBar": [
+                "dist/SearchBar/SearchBar.d.ts"
+            ],
+            "SearchBar/SearchButton": [
+                "dist/SearchBar/SearchButton.d.ts"
+            ],
+            "SegmentedControl": [
+                "dist/SegmentedControl.d.ts"
+            ],
+            "Select": [
+                "dist/Select.d.ts"
+            ],
+            "SelectNext": [
+                "dist/SelectNext.d.ts"
+            ],
+            "SideMenu": [
+                "dist/SideMenu.d.ts"
+            ],
+            "SkipLinks": [
+                "dist/SkipLinks.d.ts"
+            ],
+            "Stepper": [
+                "dist/Stepper.d.ts"
+            ],
+            "Summary": [
+                "dist/Summary.d.ts"
+            ],
+            "Table": [
+                "dist/Table.d.ts"
+            ],
+            "Tabs": [
+                "dist/Tabs.d.ts"
+            ],
+            "Tag": [
+                "dist/Tag.d.ts"
+            ],
+            "TagsGroup": [
+                "dist/TagsGroup.d.ts"
+            ],
+            "Tile": [
+                "dist/Tile.d.ts"
+            ],
+            "ToggleSwitch": [
+                "dist/ToggleSwitch.d.ts"
+            ],
+            "ToggleSwitchGroup": [
+                "dist/ToggleSwitchGroup.d.ts"
+            ],
+            "Tooltip": [
+                "dist/Tooltip.d.ts"
+            ],
+            "Upload": [
+                "dist/Upload.d.ts"
+            ],
+            "blocks/PasswordInput": [
+                "dist/blocks/PasswordInput.d.ts"
+            ],
+            "consentManagement": [
+                "dist/consentManagement/index.d.ts"
+            ],
+            "consentManagement/ConsentBannerAndConsentManagement": [
+                "dist/consentManagement/ConsentBannerAndConsentManagement/index.d.ts"
+            ],
+            "consentManagement/ConsentBannerAndConsentManagement/ConsentBanner": [
+                "dist/consentManagement/ConsentBannerAndConsentManagement/ConsentBanner.d.ts"
+            ],
+            "consentManagement/ConsentBannerAndConsentManagement/ConsentBannerAndConsentManagement": [
+                "dist/consentManagement/ConsentBannerAndConsentManagement/ConsentBannerAndConsentManagement.d.ts"
+            ],
+            "consentManagement/ConsentBannerAndConsentManagement/ConsentManagement": [
+                "dist/consentManagement/ConsentBannerAndConsentManagement/ConsentManagement.d.ts"
+            ],
+            "consentManagement/ConsentBannerAndConsentManagement/translation": [
+                "dist/consentManagement/ConsentBannerAndConsentManagement/translation.d.ts"
+            ],
+            "consentManagement/Placeholder": [
+                "dist/consentManagement/Placeholder.d.ts"
+            ],
+            "consentManagement/createConsentManagement": [
+                "dist/consentManagement/createConsentManagement.d.ts"
+            ],
+            "consentManagement/processConsentChanges": [
+                "dist/consentManagement/processConsentChanges.d.ts"
+            ],
+            "consentManagement/types": [
+                "dist/consentManagement/types.d.ts"
+            ],
+            "consentManagement/useConsent": [
+                "dist/consentManagement/useConsent.d.ts"
+            ],
+            "discord": [
+                "dist/discord/index.d.ts"
+            ],
+            "discord/client": [
+                "dist/discord/client.d.ts"
+            ],
+            "discord/commands": [
+                "dist/discord/commands.d.ts"
+            ],
+            "discord/embeds": [
+                "dist/discord/embeds.d.ts"
+            ],
+            "discord/loader": [
+                "dist/discord/loader.d.ts"
+            ],
+            "discord/notifications": [
+                "dist/discord/notifications.d.ts"
+            ],
+            "discord/types": [
+                "dist/discord/types.d.ts"
+            ],
+            "discord/webhooks": [
+                "dist/discord/webhooks.d.ts"
+            ],
+            "fr": [
+                "dist/fr/index.d.ts"
+            ],
+            "fr/breakpoints": [
+                "dist/fr/breakpoints.d.ts"
+            ],
+            "fr/colors": [
+                "dist/fr/colors.d.ts"
+            ],
+            "fr/cx": [
+                "dist/fr/cx.d.ts"
+            ],
+            "fr/generatedFromCss/breakpoints": [
+                "dist/fr/generatedFromCss/breakpoints.d.ts"
+            ],
+            "fr/generatedFromCss/classNames": [
+                "dist/fr/generatedFromCss/classNames.d.ts"
+            ],
+            "fr/generatedFromCss/colorDecisionAndCorrespondingOptions": [
+                "dist/fr/generatedFromCss/colorDecisionAndCorrespondingOptions.d.ts"
+            ],
+            "fr/generatedFromCss/colorDecisions": [
+                "dist/fr/generatedFromCss/colorDecisions.d.ts"
+            ],
+            "fr/generatedFromCss/colorOptions": [
+                "dist/fr/generatedFromCss/colorOptions.d.ts"
+            ],
+            "fr/generatedFromCss/getColorDecisionsHex": [
+                "dist/fr/generatedFromCss/getColorDecisionsHex.d.ts"
+            ],
+            "fr/generatedFromCss/getColorOptionsHex": [
+                "dist/fr/generatedFromCss/getColorOptionsHex.d.ts"
+            ],
+            "fr/generatedFromCss/spacing": [
+                "dist/fr/generatedFromCss/spacing.d.ts"
+            ],
+            "fr/generatedFromCss/typography": [
+                "dist/fr/generatedFromCss/typography.d.ts"
+            ],
+            "fr/shadows": [
+                "dist/fr/shadows.d.ts"
+            ],
+            "fr/spacing": [
+                "dist/fr/spacing.d.ts"
+            ],
+            "i18n": [
+                "dist/i18n.d.ts"
+            ],
+            "index": [
+                "dist/index.d.ts"
+            ],
+            "link": [
+                "dist/link.d.ts"
+            ],
+            "mui": [
+                "dist/mui/index.d.ts"
+            ],
+            "mui/mui": [
+                "dist/mui/mui.d.ts"
+            ],
+            "mui/useIsGov": [
+                "dist/mui/useIsGov.d.ts"
+            ],
+            "native": [
+                "dist/native/index.d.ts"
+            ],
+            "native/components": [
+                "dist/native/components/index.d.ts"
+            ],
+            "native/components/Alert": [
+                "dist/native/components/Alert.d.ts"
+            ],
+            "native/components/Avatar": [
+                "dist/native/components/Avatar.d.ts"
+            ],
+            "native/components/Badge": [
+                "dist/native/components/Badge.d.ts"
+            ],
+            "native/components/Button": [
+                "dist/native/components/Button.d.ts"
+            ],
+            "native/components/Card": [
+                "dist/native/components/Card.d.ts"
+            ],
+            "native/components/Checkbox": [
+                "dist/native/components/Checkbox.d.ts"
+            ],
+            "native/components/DocumentCard": [
+                "dist/native/components/DocumentCard.d.ts"
+            ],
+            "native/components/GovernmentBanner": [
+                "dist/native/components/GovernmentBanner.d.ts"
+            ],
+            "native/components/Header": [
+                "dist/native/components/Header.d.ts"
+            ],
+            "native/components/IconButton": [
+                "dist/native/components/IconButton.d.ts"
+            ],
+            "native/components/IdentityBadge": [
+                "dist/native/components/IdentityBadge.d.ts"
+            ],
+            "native/components/Input": [
+                "dist/native/components/Input.d.ts"
+            ],
+            "native/components/Link": [
+                "dist/native/components/Link.d.ts"
+            ],
+            "native/components/List": [
+                "dist/native/components/List.d.ts"
+            ],
+            "native/components/ListItem": [
+                "dist/native/components/ListItem.d.ts"
+            ],
+            "native/components/Loading": [
+                "dist/native/components/Loading.d.ts"
+            ],
+            "native/components/NavItem": [
+                "dist/native/components/NavItem.d.ts"
+            ],
+            "native/components/NotificationCard": [
+                "dist/native/components/NotificationCard.d.ts"
+            ],
+            "native/components/ProcedureCard": [
+                "dist/native/components/ProcedureCard.d.ts"
+            ],
+            "native/components/Progress": [
+                "dist/native/components/Progress.d.ts"
+            ],
+            "native/components/Radio": [
+                "dist/native/components/Radio.d.ts"
+            ],
+            "native/components/RadioGroup": [
+                "dist/native/components/RadioGroup.d.ts"
+            ],
+            "native/components/Section": [
+                "dist/native/components/Section.d.ts"
+            ],
+            "native/components/Select": [
+                "dist/native/components/Select.d.ts"
+            ],
+            "native/components/ServiceCard": [
+                "dist/native/components/ServiceCard.d.ts"
+            ],
+            "native/components/Status": [
+                "dist/native/components/Status.d.ts"
+            ],
+            "native/components/StatusBadge": [
+                "dist/native/components/StatusBadge.d.ts"
+            ],
+            "native/components/Switch": [
+                "dist/native/components/Switch.d.ts"
+            ],
+            "native/components/TabBar": [
+                "dist/native/components/TabBar.d.ts"
+            ],
+            "native/components/TextArea": [
+                "dist/native/components/TextArea.d.ts"
+            ],
+            "native/hooks": [
+                "dist/native/hooks/index.d.ts"
+            ],
+            "native/primitives": [
+                "dist/native/primitives/index.d.ts"
+            ],
+            "native/primitives/Container": [
+                "dist/native/primitives/Container.d.ts"
+            ],
+            "native/primitives/Divider": [
+                "dist/native/primitives/Divider.d.ts"
+            ],
+            "native/primitives/Heading": [
+                "dist/native/primitives/Heading.d.ts"
+            ],
+            "native/primitives/Icon": [
+                "dist/native/primitives/Icon.d.ts"
+            ],
+            "native/primitives/Stack": [
+                "dist/native/primitives/Stack.d.ts"
+            ],
+            "native/primitives/Text": [
+                "dist/native/primitives/Text.d.ts"
+            ],
+            "native/theme": [
+                "dist/native/theme/index.d.ts"
+            ],
+            "native/theme/SDSProvider": [
+                "dist/native/theme/SDSProvider.d.ts"
+            ],
+            "native/theme/context": [
+                "dist/native/theme/context.d.ts"
+            ],
+            "native/theme/useSDSTheme": [
+                "dist/native/theme/useSDSTheme.d.ts"
+            ],
+            "native/tokens": [
+                "dist/native/tokens/index.d.ts"
+            ],
+            "native/tokens/colors": [
+                "dist/native/tokens/colors.d.ts"
+            ],
+            "native/tokens/dimensions": [
+                "dist/native/tokens/dimensions.d.ts"
+            ],
+            "native/tokens/elevation": [
+                "dist/native/tokens/elevation.d.ts"
+            ],
+            "native/tokens/motion": [
+                "dist/native/tokens/motion.d.ts"
+            ],
+            "native/tokens/radius": [
+                "dist/native/tokens/radius.d.ts"
+            ],
+            "native/tokens/spacing": [
+                "dist/native/tokens/spacing.d.ts"
+            ],
+            "native/tokens/typography": [
+                "dist/native/tokens/typography.d.ts"
+            ],
+            "native/utils": [
+                "dist/native/utils/index.d.ts"
+            ],
+            "native/utils/elevation": [
+                "dist/native/utils/elevation.d.ts"
+            ],
+            "next-app-router": [
+                "dist/next-app-router/index.d.ts"
+            ],
+            "next-app-router/SDSHead": [
+                "dist/next-app-router/SDSHead.d.ts"
+            ],
+            "next-app-router/SDSProvider": [
+                "dist/next-app-router/SDSProvider.d.ts"
+            ],
+            "next-app-router/getHtmlAttributes": [
+                "dist/next-app-router/getHtmlAttributes.d.ts"
+            ],
+            "next-app-router/server-only-index": [
+                "dist/next-app-router/server-only-index.d.ts"
+            ],
+            "next-app-router/zz_internal/defaultColorScheme": [
+                "dist/next-app-router/zz_internal/defaultColorScheme.d.ts"
+            ],
+            "next-app-router/zz_internal/fontUrlByFileBasename": [
+                "dist/next-app-router/zz_internal/fontUrlByFileBasename.d.ts"
+            ],
+            "next-pagesdir": [
+                "dist/next-pagesdir.d.ts"
+            ],
+            "picto": [
+                "dist/picto/index.d.ts"
+            ],
+            "picto/Accessibility": [
+                "dist/picto/Accessibility.d.ts"
+            ],
+            "picto/Airport": [
+                "dist/picto/Airport.d.ts"
+            ],
+            "picto/Application": [
+                "dist/picto/Application.d.ts"
+            ],
+            "picto/Archive": [
+                "dist/picto/Archive.d.ts"
+            ],
+            "picto/ArmyTank": [
+                "dist/picto/ArmyTank.d.ts"
+            ],
+            "picto/Art": [
+                "dist/picto/Art.d.ts"
+            ],
+            "picto/Astronaut": [
+                "dist/picto/Astronaut.d.ts"
+            ],
+            "picto/Audio": [
+                "dist/picto/Audio.d.ts"
+            ],
+            "picto/Avatar": [
+                "dist/picto/Avatar.d.ts"
+            ],
+            "picto/Backpack": [
+                "dist/picto/Backpack.d.ts"
+            ],
+            "picto/Base": [
+                "dist/picto/Base.d.ts"
+            ],
+            "picto/Binders": [
+                "dist/picto/Binders.d.ts"
+            ],
+            "picto/Book": [
+                "dist/picto/Book.d.ts"
+            ],
+            "picto/Calendar": [
+                "dist/picto/Calendar.d.ts"
+            ],
+            "picto/Catalog": [
+                "dist/picto/Catalog.d.ts"
+            ],
+            "picto/CityHall": [
+                "dist/picto/CityHall.d.ts"
+            ],
+            "picto/Coding": [
+                "dist/picto/Coding.d.ts"
+            ],
+            "picto/Community": [
+                "dist/picto/Community.d.ts"
+            ],
+            "picto/Companie": [
+                "dist/picto/Companie.d.ts"
+            ],
+            "picto/Compass": [
+                "dist/picto/Compass.d.ts"
+            ],
+            "picto/Conclusion": [
+                "dist/picto/Conclusion.d.ts"
+            ],
+            "picto/ConnectionLost": [
+                "dist/picto/ConnectionLost.d.ts"
+            ],
+            "picto/Contract": [
+                "dist/picto/Contract.d.ts"
+            ],
+            "picto/Culture": [
+                "dist/picto/Culture.d.ts"
+            ],
+            "picto/DataVisualization": [
+                "dist/picto/DataVisualization.d.ts"
+            ],
+            "picto/Datalma": [
+                "dist/picto/Datalma.d.ts"
+            ],
+            "picto/DigitalArt": [
+                "dist/picto/DigitalArt.d.ts"
+            ],
+            "picto/Doctor": [
+                "dist/picto/Doctor.d.ts"
+            ],
+            "picto/Document": [
+                "dist/picto/Document.d.ts"
+            ],
+            "picto/DocumentAdd": [
+                "dist/picto/DocumentAdd.d.ts"
+            ],
+            "picto/DocumentDownload": [
+                "dist/picto/DocumentDownload.d.ts"
+            ],
+            "picto/DocumentSearch": [
+                "dist/picto/DocumentSearch.d.ts"
+            ],
+            "picto/DrivingLicense": [
+                "dist/picto/DrivingLicense.d.ts"
+            ],
+            "picto/DrivingLicenseNew": [
+                "dist/picto/DrivingLicenseNew.d.ts"
+            ],
+            "picto/EarOff": [
+                "dist/picto/EarOff.d.ts"
+            ],
+            "picto/Ecosystem": [
+                "dist/picto/Ecosystem.d.ts"
+            ],
+            "picto/Environment": [
+                "dist/picto/Environment.d.ts"
+            ],
+            "picto/Error": [
+                "dist/picto/Error.d.ts"
+            ],
+            "picto/EyeOff": [
+                "dist/picto/EyeOff.d.ts"
+            ],
+            "picto/Factory": [
+                "dist/picto/Factory.d.ts"
+            ],
+            "picto/Firefighter": [
+                "dist/picto/Firefighter.d.ts"
+            ],
+            "picto/FlowList": [
+                "dist/picto/FlowList.d.ts"
+            ],
+            "picto/FlowSettings": [
+                "dist/picto/FlowSettings.d.ts"
+            ],
+            "picto/Food": [
+                "dist/picto/Food.d.ts"
+            ],
+            "picto/Gendarmerie": [
+                "dist/picto/Gendarmerie.d.ts"
+            ],
+            "picto/Grocery": [
+                "dist/picto/Grocery.d.ts"
+            ],
+            "picto/Health": [
+                "dist/picto/Health.d.ts"
+            ],
+            "picto/Hospital": [
+                "dist/picto/Hospital.d.ts"
+            ],
+            "picto/House": [
+                "dist/picto/House.d.ts"
+            ],
+            "picto/HumanCooperation": [
+                "dist/picto/HumanCooperation.d.ts"
+            ],
+            "picto/InProgress": [
+                "dist/picto/InProgress.d.ts"
+            ],
+            "picto/Information": [
+                "dist/picto/Information.d.ts"
+            ],
+            "picto/Innovation": [
+                "dist/picto/Innovation.d.ts"
+            ],
+            "picto/InternationalDrivingLicense": [
+                "dist/picto/InternationalDrivingLicense.d.ts"
+            ],
+            "picto/InternationalDrivingLicenseNew": [
+                "dist/picto/InternationalDrivingLicenseNew.d.ts"
+            ],
+            "picto/Internet": [
+                "dist/picto/Internet.d.ts"
+            ],
+            "picto/JusticeScales": [
+                "dist/picto/JusticeScales.d.ts"
+            ],
+            "picto/Language": [
+                "dist/picto/Language.d.ts"
+            ],
+            "picto/Leaf": [
+                "dist/picto/Leaf.d.ts"
+            ],
+            "picto/LocationFrance": [
+                "dist/picto/LocationFrance.d.ts"
+            ],
+            "picto/LocationOverseasFrance": [
+                "dist/picto/LocationOverseasFrance.d.ts"
+            ],
+            "picto/Luggage": [
+                "dist/picto/Luggage.d.ts"
+            ],
+            "picto/MainSend": [
+                "dist/picto/MainSend.d.ts"
+            ],
+            "picto/Map": [
+                "dist/picto/Map.d.ts"
+            ],
+            "picto/MapPin": [
+                "dist/picto/MapPin.d.ts"
+            ],
+            "picto/MedicalResearch": [
+                "dist/picto/MedicalResearch.d.ts"
+            ],
+            "picto/MentalDisabilities": [
+                "dist/picto/MentalDisabilities.d.ts"
+            ],
+            "picto/Money": [
+                "dist/picto/Money.d.ts"
+            ],
+            "picto/Moon": [
+                "dist/picto/Moon.d.ts"
+            ],
+            "picto/Mountain": [
+                "dist/picto/Mountain.d.ts"
+            ],
+            "picto/NationalIdentityCard": [
+                "dist/picto/NationalIdentityCard.d.ts"
+            ],
+            "picto/NationalIdentityCardPassport": [
+                "dist/picto/NationalIdentityCardPassport.d.ts"
+            ],
+            "picto/NavyAnchor": [
+                "dist/picto/NavyAnchor.d.ts"
+            ],
+            "picto/NavyBachi": [
+                "dist/picto/NavyBachi.d.ts"
+            ],
+            "picto/Notification": [
+                "dist/picto/Notification.d.ts"
+            ],
+            "picto/NuclearPlant": [
+                "dist/picto/NuclearPlant.d.ts"
+            ],
+            "picto/Paint": [
+                "dist/picto/Paint.d.ts"
+            ],
+            "picto/Passport": [
+                "dist/picto/Passport.d.ts"
+            ],
+            "picto/Pictures": [
+                "dist/picto/Pictures.d.ts"
+            ],
+            "picto/Podcast": [
+                "dist/picto/Podcast.d.ts"
+            ],
+            "picto/Police": [
+                "dist/picto/Police.d.ts"
+            ],
+            "picto/PressCard": [
+                "dist/picto/PressCard.d.ts"
+            ],
+            "picto/School": [
+                "dist/picto/School.d.ts"
+            ],
+            "picto/Search": [
+                "dist/picto/Search.d.ts"
+            ],
+            "picto/SelfTraining": [
+                "dist/picto/SelfTraining.d.ts"
+            ],
+            "picto/SignDocument": [
+                "dist/picto/SignDocument.d.ts"
+            ],
+            "picto/Smartphone": [
+                "dist/picto/Smartphone.d.ts"
+            ],
+            "picto/Success": [
+                "dist/picto/Success.d.ts"
+            ],
+            "picto/Sun": [
+                "dist/picto/Sun.d.ts"
+            ],
+            "picto/System": [
+                "dist/picto/System.d.ts"
+            ],
+            "picto/TaxStamp": [
+                "dist/picto/TaxStamp.d.ts"
+            ],
+            "picto/TechnicalError": [
+                "dist/picto/TechnicalError.d.ts"
+            ],
+            "picto/TravelBack": [
+                "dist/picto/TravelBack.d.ts"
+            ],
+            "picto/Tree": [
+                "dist/picto/Tree.d.ts"
+            ],
+            "picto/Vaccine": [
+                "dist/picto/Vaccine.d.ts"
+            ],
+            "picto/VehicleRegistrationDocument": [
+                "dist/picto/VehicleRegistrationDocument.d.ts"
+            ],
+            "picto/Video": [
+                "dist/picto/Video.d.ts"
+            ],
+            "picto/VideoGames": [
+                "dist/picto/VideoGames.d.ts"
+            ],
+            "picto/Virus": [
+                "dist/picto/Virus.d.ts"
+            ],
+            "picto/Warning": [
+                "dist/picto/Warning.d.ts"
+            ],
+            "picto/Wheelchair": [
+                "dist/picto/Wheelchair.d.ts"
+            ],
+            "picto/utils/PictoWrapper": [
+                "dist/picto/utils/PictoWrapper.d.ts"
+            ],
+            "sds": [
+                "dist/sds/index.d.ts"
+            ],
+            "sds/content": [
+                "dist/sds/content/index.d.ts"
+            ],
+            "sds/content/SDSArticleCard": [
+                "dist/sds/content/SDSArticleCard.d.ts"
+            ],
+            "sds/content/SDSCard": [
+                "dist/sds/content/SDSCard.d.ts"
+            ],
+            "sds/content/SDSDocument": [
+                "dist/sds/content/SDSDocument.d.ts"
+            ],
+            "sds/content/SDSDownload": [
+                "dist/sds/content/SDSDownload.d.ts"
+            ],
+            "sds/content/SDSEvent": [
+                "dist/sds/content/SDSEvent.d.ts"
+            ],
+            "sds/content/SDSLinkList": [
+                "dist/sds/content/SDSLinkList.d.ts"
+            ],
+            "sds/content/SDSMeetingCard": [
+                "dist/sds/content/SDSMeetingCard.d.ts"
+            ],
+            "sds/content/SDSNewsList": [
+                "dist/sds/content/SDSNewsList.d.ts"
+            ],
+            "sds/content/SDSTeaserCard": [
+                "dist/sds/content/SDSTeaserCard.d.ts"
+            ],
+            "sds/layout": [
+                "dist/sds/layout/index.d.ts"
+            ],
+            "sds/layout/SDSColumns": [
+                "dist/sds/layout/SDSColumns.d.ts"
+            ],
+            "sds/layout/SDSContainer": [
+                "dist/sds/layout/SDSContainer.d.ts"
+            ],
+            "sds/layout/SDSGrid": [
+                "dist/sds/layout/SDSGrid.d.ts"
+            ],
+            "sds/layout/SDSMain": [
+                "dist/sds/layout/SDSMain.d.ts"
+            ],
+            "sds/layout/SDSPage": [
+                "dist/sds/layout/SDSPage.d.ts"
+            ],
+            "sds/layout/SDSSection": [
+                "dist/sds/layout/SDSSection.d.ts"
+            ],
+            "sds/layout/SDSStack": [
+                "dist/sds/layout/SDSStack.d.ts"
+            ],
+            "sds/portal": [
+                "dist/sds/portal/index.d.ts"
+            ],
+            "sds/portal/SDSBreadcrumb": [
+                "dist/sds/portal/SDSBreadcrumb.d.ts"
+            ],
+            "sds/portal/SDSGovernmentFooter": [
+                "dist/sds/portal/SDSGovernmentFooter.d.ts"
+            ],
+            "sds/portal/SDSGovernmentHeader": [
+                "dist/sds/portal/SDSGovernmentHeader.d.ts"
+            ],
+            "sds/portal/SDSHero": [
+                "dist/sds/portal/SDSHero.d.ts"
+            ],
+            "sds/portal/SDSMegaMenu": [
+                "dist/sds/portal/SDSMegaMenu.d.ts"
+            ],
+            "sds/portal/SDSMinistryHeader": [
+                "dist/sds/portal/SDSMinistryHeader.d.ts"
+            ],
+            "sds/portal/SDSNavigation": [
+                "dist/sds/portal/SDSNavigation.d.ts"
+            ],
+            "sds/portal/SDSOfficialNotice": [
+                "dist/sds/portal/SDSOfficialNotice.d.ts"
+            ],
+            "sds/portal/SDSPagination": [
+                "dist/sds/portal/SDSPagination.d.ts"
+            ],
+            "sds/portal/SDSPortal": [
+                "dist/sds/portal/SDSPortal.d.ts"
+            ],
+            "sds/portal/SDSSearch": [
+                "dist/sds/portal/SDSSearch.d.ts"
+            ],
+            "sds/portal/SDSServiceBanner": [
+                "dist/sds/portal/SDSServiceBanner.d.ts"
+            ],
+            "sds/portal/context": [
+                "dist/sds/portal/context.d.ts"
+            ],
+            "sds/tokens": [
+                "dist/sds/tokens.d.ts"
+            ],
+            "sds/typography": [
+                "dist/sds/typography/index.d.ts"
+            ],
+            "sds/typography/SDSHeading": [
+                "dist/sds/typography/SDSHeading.d.ts"
+            ],
+            "sds/typography/SDSLead": [
+                "dist/sds/typography/SDSLead.d.ts"
+            ],
+            "sds/typography/SDSLink": [
+                "dist/sds/typography/SDSLink.d.ts"
+            ],
+            "sds/typography/SDSText": [
+                "dist/sds/typography/SDSText.d.ts"
+            ],
+            "shared/Fieldset": [
+                "dist/shared/Fieldset.d.ts"
+            ],
+            "spa": [
+                "dist/spa.d.ts"
+            ],
+            "start": [
+                "dist/start.d.ts"
+            ],
+            "tools/Deferred": [
+                "dist/tools/Deferred.d.ts"
+            ],
+            "tools/JSX": [
+                "dist/tools/JSX.d.ts"
+            ],
+            "tools/StatefulObservable": [
+                "dist/tools/StatefulObservable/index.d.ts"
+            ],
+            "tools/StatefulObservable/StatefulObservable": [
+                "dist/tools/StatefulObservable/StatefulObservable.d.ts"
+            ],
+            "tools/StatefulObservable/hooks": [
+                "dist/tools/StatefulObservable/hooks/index.d.ts"
+            ],
+            "tools/StatefulObservable/hooks/useObservable": [
+                "dist/tools/StatefulObservable/hooks/useObservable.d.ts"
+            ],
+            "tools/StatefulObservable/hooks/useRerenderOnChange": [
+                "dist/tools/StatefulObservable/hooks/useRerenderOnChange.d.ts"
+            ],
+            "tools/UnpackProps": [
+                "dist/tools/UnpackProps.d.ts"
+            ],
+            "tools/cx": [
+                "dist/tools/cx.d.ts"
+            ],
+            "tools/deepAssign": [
+                "dist/tools/deepAssign.d.ts"
+            ],
+            "tools/deepCopy": [
+                "dist/tools/deepCopy.d.ts"
+            ],
+            "tools/generateValidHtmlId": [
+                "dist/tools/generateValidHtmlId.d.ts"
+            ],
+            "tools/getAssetUrl": [
+                "dist/tools/getAssetUrl.d.ts"
+            ],
+            "tools/getBaseFontSizePx": [
+                "dist/tools/getBaseFontSizePx.d.ts"
+            ],
+            "tools/isBrowser": [
+                "dist/tools/isBrowser.d.ts"
+            ],
+            "tools/memoize": [
+                "dist/tools/memoize.d.ts"
+            ],
+            "tools/observeInputValue": [
+                "dist/tools/observeInputValue.d.ts"
+            ],
+            "tools/partition": [
+                "dist/tools/partition.d.ts"
+            ],
+            "tools/powerhooks/useCallbackFactory": [
+                "dist/tools/powerhooks/useCallbackFactory.d.ts"
+            ],
+            "tools/powerhooks/useConst": [
+                "dist/tools/powerhooks/useConst.d.ts"
+            ],
+            "tools/powerhooks/useConstCallback": [
+                "dist/tools/powerhooks/useConstCallback.d.ts"
+            ],
+            "tools/powerhooks/useNamedState": [
+                "dist/tools/powerhooks/useNamedState.d.ts"
+            ],
+            "tools/signal": [
+                "dist/tools/signal.d.ts"
+            ],
+            "tools/structuredCloneButFunctions": [
+                "dist/tools/structuredCloneButFunctions.d.ts"
+            ],
+            "tools/useAnalyticsId": [
+                "dist/tools/useAnalyticsId.d.ts"
+            ],
+            "tools/useWindowInnerSize": [
+                "dist/tools/useWindowInnerSize.d.ts"
+            ],
+            "tss": [
+                "dist/tss.d.ts"
+            ],
+            "useBreakpointsValues": [
+                "dist/useBreakpointsValues.d.ts"
+            ],
+            "useBreakpointsValuesPx": [
+                "dist/useBreakpointsValuesPx.d.ts"
+            ],
+            "useColors": [
+                "dist/useColors.d.ts"
+            ],
+            "useIsDark": [
+                "dist/useIsDark/index.d.ts"
+            ],
+            "useIsDark/client": [
+                "dist/useIsDark/client.d.ts"
+            ],
+            "useIsDark/constants": [
+                "dist/useIsDark/constants.d.ts"
+            ],
+            "useIsDark/scriptToRunAsap": [
+                "dist/useIsDark/scriptToRunAsap.d.ts"
+            ],
+            "useIsDark/server": [
+                "dist/useIsDark/server.d.ts"
+            ],
+            "zz_internal/identityAndHomeLinkProps": [
+                "dist/zz_internal/identityAndHomeLinkProps.d.ts"
+            ]
+        }
     }
 }

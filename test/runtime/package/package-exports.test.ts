@@ -23,7 +23,7 @@ const packageJsonPath = pathJoin(projectRootDirPath, "package.json");
  * Subpaths reported broken in consumer projects (TS2307 / MODULE_NOT_FOUND) plus a few
  * representatives of each emitted shape: flat files (SkipLinks), directories with an
  * index (Header, MainNavigation, Display), deep files (MainNavigation/MegaMenu),
- * namespaces (native, ads, fr) and the root entry.
+ * namespaces (native, sds, fr) and the root entry.
  */
 const PUBLIC_SUBPATHS = [
     ".",
@@ -38,7 +38,7 @@ const PUBLIC_SUBPATHS = [
     "/sds",
     "/fr",
     "/next-pagesdir",
-    "/next-app-router/DsfrHead",
+    "/next-app-router/SDSHead",
     "/discord",
     "/discord/server",
     "/main.css",
@@ -68,7 +68,7 @@ describe("published package: package.json exports", () => {
             const targets = typeof target === "string" ? [target] : Object.values(target);
 
             for (const filePath of targets) {
-                if (filePath === "./package.json" || filePath === "./dsfr/*") {
+                if (filePath === "./package.json" || filePath === "./sds/*") {
                     continue;
                 }
 

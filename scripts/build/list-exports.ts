@@ -32,7 +32,7 @@ const EXTENSIONED_ASSET_FILES = [".css", ".svg", ".png", ".scss"] as const;
 /**
  * Entries that are not derivable from the `dist/` file tree alone, or that need to
  * stay exactly as they are (root entry, server-only Discord alias, runtime/CSS
- * artifacts, the legacy DSFR CSS tree shipped at the package root, package.json).
+ * artifacts, the legacy SDS CSS tree shipped at the package root, package.json).
  */
 const SPECIAL_EXPORTS: ExportsMap = {
     ".": {
@@ -46,15 +46,15 @@ const SPECIAL_EXPORTS: ExportsMap = {
     "./main.css": "./dist/main.css",
     "./early-color-scheme.js": "./dist/early-color-scheme.js",
     "./package.json": "./package.json",
-    "./dsfr/*": "./dsfr/*"
+    "./sds/*": "./sds/*"
 };
 
 /**
  * Directories of `dist/` that are build/local-linking artifacts and must never be
  * declared in `exports` (`bin/` is the CLI, `src/` is only copied for local linking,
- * `dsfr/`/`favicon/` are shipped as-is at the package root).
+ * `sds/`/`favicon/` are shipped as-is at the package root).
  */
-const EXCLUDED_DIR_NAMES = new Set(["bin", "src", "dsfr", "favicon"]);
+const EXCLUDED_DIR_NAMES = new Set(["bin", "src", "favicon"]);
 
 const walk = (dirPath: string): string[] =>
     fs.readdirSync(dirPath, { "withFileTypes": true }).reduce<string[]>((filePaths, dirent) => {
@@ -63,10 +63,27 @@ const walk = (dirPath: string): string[] =>
         return dirent.isDirectory() ? [...filePaths, ...walk(filePath)] : [...filePaths, filePath];
     }, []);
 
+const SDS_NAMESPACE_DIRS = new Set(["content", "layout", "portal", "typography"]);
+
+/**
+ * `dist/sds/` contains both the compiled SDS namespace and the legacy CSS/JS
+ * asset tree copied from the upstream dependency. Only the compiled namespace
+ * modules are public subpaths; the legacy tree stays reachable through the
+ * root `./sds/*` export.
+ */
+const isLegacySdsAsset = (relPath: string): boolean => {
+    if (!relPath.startsWith("sds/")) return false;
+    const rest = relPath.slice("sds/".length);
+    if (rest === "index.js" || rest === "tokens.js") return false;
+    const firstSegment = rest.split("/")[0];
+    return !SDS_NAMESPACE_DIRS.has(firstSegment);
+};
+
 const listDistFiles = (distDirPath: string): string[] =>
     walk(distDirPath)
         .map(filePath => pathRelative(distDirPath, filePath))
         .filter(relPath => !relPath.split("/").some(segment => EXCLUDED_DIR_NAMES.has(segment)))
+        .filter(relPath => !isLegacySdsAsset(relPath))
         .filter(relPath => relPath !== "package.json")
         .filter(relPath => !relPath.endsWith(".tsbuildinfo"))
         .filter(relPath => !relPath.endsWith(".js.map"))
@@ -123,6 +140,19 @@ export function generateExportsMap(params: { distDirPath: string }): ExportsMap 
  * `dist/` and writes it back, preserving the file indentation. Running it as part of
  * `pnpm build` guarantees the committed map always matches the emitted files.
  */
+export function generateTypesVersionsMap(params: { exports: ExportsMap }): Record<string, string[]> {
+    const typesVersions: Record<string, string[]> = {};
+
+    for (const [subpath, target] of Object.entries(params.exports)) {
+        if (typeof target === "string") continue;
+        if (subpath === ".") continue;
+        const typesPath = target.types.replace(/^\.\//, "");
+        typesVersions[subpath.replace(/^\.\//, "")] = [typesPath];
+    }
+
+    return typesVersions;
+}
+
 export function updatePackageJsonExports(params: { projectRootDirPath: string }): void {
     const { projectRootDirPath } = params;
 
@@ -132,9 +162,14 @@ export function updatePackageJsonExports(params: { projectRootDirPath: string })
 
     const packageJsonParsed = JSON.parse(packageJsonRaw);
 
-    packageJsonParsed["exports"] = generateExportsMap({
+    const exportsMap = generateExportsMap({
         "distDirPath": pathJoin(projectRootDirPath, "dist")
     });
+
+    packageJsonParsed["exports"] = exportsMap;
+    packageJsonParsed["typesVersions"] = {
+        "*": generateTypesVersionsMap({ "exports": exportsMap })
+    };
 
     const indentSize = (packageJsonRaw.match(/^(\s*)"name"/m) ?? [{ "length": 5 }])[1].length;
 

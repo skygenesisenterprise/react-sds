@@ -205,7 +205,7 @@ addModalTranslations({
 
 export { addModalTranslations };
 
-/** @see <https://codegouvaor.github.io/react-ads/?path=/docs/components-modal> */
+/** @see <https://skygenesisenterprise.github.io/react-sds/?path=/docs/components-modal> */
 export function createModal(params: { isOpenedByDefault: boolean; id: string }): {
     buttonProps: {
         /** Only for analytics, feel free to overwrite */
@@ -256,15 +256,15 @@ export function createModal(params: { isOpenedByDefault: boolean; id: string }):
     function open() {
         const modalElement = document.getElementById(id);
 
-        // @ts-expect-error: Property 'dsfr' does not exist on type 'Window & typeof globalThis'.ts(2339)
-        window.dsfr(modalElement).modal.disclose();
+        // @ts-expect-error: Property 'sds' does not exist on type 'Window & typeof globalThis'.ts(2339)
+        window.sds(modalElement).modal.disclose();
     }
 
     function close() {
         const modalElement = document.getElementById(id);
 
-        // @ts-expect-error: Property 'dsfr' does not exist on type 'Window & typeof globalThis'.ts(2339)
-        window.dsfr(modalElement).modal.conceal();
+        // @ts-expect-error: Property 'sds' does not exist on type 'Window & typeof globalThis'.ts(2339)
+        window.sds(modalElement).modal.conceal();
     }
 
     return {

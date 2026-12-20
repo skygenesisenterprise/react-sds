@@ -73,6 +73,44 @@ describe("SDS government portal components", () => {
         expect(html).toContain("Sous-titre");
     });
 
+    it("SDSHero supports the showcase variant", () => {
+        const html = renderToStaticMarkup(
+            createElement(SDSHero, {
+                "variant": "showcase",
+                "title": "Cloud infrastructure",
+                "subtitle": "Boundaries you can verify",
+                "actions": createElement("a", { "href": "#products" }, "Explore products")
+            })
+        );
+        expect(html).toContain("sds-hero--showcase");
+        expect(html).toContain('data-variant="showcase"');
+        expect(html).toContain("Explore products");
+    });
+
+    it("SDSHero supports the editorial variant with a lead story and side items", () => {
+        const html = renderToStaticMarkup(
+            createElement(SDSHero, {
+                "variant": "editorial",
+                "title": "IA, cybersécurité : 5 métiers d'avenir",
+                "subtitle": "Découvrez cinq professions aux débouchés prometteurs.",
+                "image": { "src": "/lead.jpg", "alt": "Salle de contrôle" },
+                "items": [
+                    {
+                        "category": "Finances publiques",
+                        "title": "Le Premier ministre défend le PLFSS",
+                        "href": "/actualites/plfss"
+                    }
+                ],
+                "asideAction": createElement("a", { "href": "/actualites" }, "Voir toute l'actualité")
+            })
+        );
+        expect(html).toContain("sds-hero--editorial");
+        expect(html).toContain('data-variant="editorial"');
+        expect(html).toContain('class="sds-hero__media"');
+        expect(html).toContain("Finances publiques");
+        expect(html).toContain("Voir toute l&#x27;actualité");
+    });
+
     it("SDSServiceBanner sets a role and a tone icon", () => {
         const html = renderToStaticMarkup(
             createElement(SDSServiceBanner, { "tone": "warning", "title": "Maintenance" }, "texte")

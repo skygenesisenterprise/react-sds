@@ -37,7 +37,7 @@ Useful commands:
 | ----------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `src/<Component>.tsx`                           | Component modules (subpath imports like `@skygenesisenterprise/react-sds/Button`)       |
 | `src/sds/`                                      | SDS foundations and design token contracts                                              |
-| `src/fr/`                                       | Legacy DSFR token helpers / CSS-derived types (kept for compatibility during migration) |
+| `src/fr/`                                       | Legacy SDS token helpers / CSS-derived types (kept for compatibility during migration) |
 | `src/next-app-router/`, `src/next-pagesdir.tsx` | Next.js integration helpers                                                             |
 | `src/native/`                                   | React Native / Expo foundation                                                          |
 | `src/bin/`                                      | CLI tools (`react-sds`, asset helpers)                                                  |
@@ -49,7 +49,7 @@ Useful commands:
 
 - **Discuss before large changes.** Open or comment on an issue first.
 - **Keep PRs focused.** One logical change per PR.
-- **Preserve compatibility.** Do not remove DSFR dependencies or rename `fr-*` classes unless a documented migration step requires it.
+- **Preserve compatibility.** Do not remove SDS dependencies or rename `fr-*` classes unless a documented migration step requires it.
 - **Use the link abstraction** (`getLink()`) for components that render links.
 - **Support controlled and uncontrolled patterns** where relevant.
 - **No hard-coded user-facing strings** in components; use the i18n mechanism.
@@ -80,4 +80,4 @@ npx tsc -w -p src
 
 ## Upstream attribution
 
-This repository contains SDS rebrand work and also preserves upstream legal/historical attribution (including React DSFR and Etalab/DSFR origins) where applicable. Do not remove attribution notices required by upstream licenses.
+This repository contains SDS rebrand work and also preserves upstream legal/historical attribution (including React SDS and Etalab/SDS origins) where applicable. Do not remove attribution notices required by upstream licenses.

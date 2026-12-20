@@ -26,9 +26,9 @@ export function Navigation() {
                 {
                     "text": "Charts",
                     "linkProps": {
-                        "href": "/dsfr-chart"
+                        "href": "/sds-chart"
                     },
-                    "isActive": segment === "dsfr-chart"
+                    "isActive": segment === "sds-chart"
                 },
                 {
                     "text": "External link",

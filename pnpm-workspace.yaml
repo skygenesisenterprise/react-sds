@@ -4,9 +4,12 @@ packages:
 allowBuilds:
   '@gouvfr/dsfr': false
   '@parcel/watcher': false
+  '@prisma/engines': true
+  '@swc/core': true
   core-js: false
   core-js-pure: false
   es5-ext: false
   esbuild: false
   husky: false
+  prisma: true
   sharp: true

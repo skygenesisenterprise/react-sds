@@ -49,14 +49,14 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for local development and contribution 
 
 ## Project status
 
-This repository is the rebranded React implementation of the Sky Design System. The migration preserves DSFR technical foundations where required (including `fr-*` class compatibility and DSFR asset/dependency handling) while moving active project identity to Sky Genesis Enterprise.
+This repository is the rebranded React implementation of the Sky Design System. The migration preserves legacy technical compatibility where required (including `fr-*` class compatibility and upstream dependency handling) while moving active project identity to Sky Genesis Enterprise.
 
 ## Upstream attribution
 
 This project builds on and preserves attribution for upstream work, including:
 
-- [codegouvfr/react-dsfr](https://github.com/codegouvfr/react-dsfr) and its maintainers
-- [@gouvfr/dsfr](https://github.com/GouvernementFR/dsfr) (DSFR) by Etalab / Direction interministérielle du numérique (DINUM)
+- Original upstream React implementation maintainers: [codegouvfr/react-dsfr](https://github.com/codegouvfr/react-dsfr)
+- Upstream design-system package by Etalab / Direction interministérielle du numérique (DINUM): [@gouvfr/dsfr](https://github.com/GouvernementFR/dsfr)
 
 Historical references to previous project names may remain in changelog/history where they provide legal or migration context.
 

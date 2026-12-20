@@ -1,8 +1,8 @@
 import React from "react";
 import { fr } from "../../fr";
-import ArtworkLightSvg from "../../dsfr/artwork/light.svg";
-import ArtworkDarkSvg from "../../dsfr/artwork/dark.svg";
-import ArtworkSystemSvg from "../../dsfr/artwork/system.svg";
+import ArtworkLightSvg from "../../sds/artwork/light.svg";
+import ArtworkDarkSvg from "../../sds/artwork/dark.svg";
+import ArtworkSystemSvg from "../../sds/artwork/system.svg";
 import { getAssetUrl } from "../../tools/getAssetUrl";
 
 export function ArtworkGov(props: { theme: "light" | "dark" | "system"; className?: string }) {

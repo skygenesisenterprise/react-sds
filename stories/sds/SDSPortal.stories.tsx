@@ -83,6 +83,73 @@ export const SDSHeroStory = hero.getStory(
     { "description": "Bannière héro avec sur-titre, titre, sous-titre et actions." }
 );
 
+export const SDSHeroShowcaseStory = hero.getStory(
+    {
+        "variant": "showcase",
+        "title": "Cloud infrastructure. Boundaries you can verify.",
+        "subtitle":
+            "Compute, storage, networking and platform services on infrastructure operated by Sky Genesis Enterprise.",
+        "actions": <a href="#products">Explore products →</a>
+    },
+    {
+        "description":
+            "Variante showcase : carte promotionnelle centrée sur un dégradé bleu, pour une offre produit ou une campagne."
+    }
+);
+
+const editorialPlaceholder = (label: string, color: string) =>
+    `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" fill=\"${color}\"/><text x=\"50%\" y=\"50%\" dominant-baseline=\"middle\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial, sans-serif\" font-size=\"32\" font-weight=\"700\">${label}</text></svg>`;
+const editorialImage = (label: string, color: string) =>
+    `data:image/svg+xml;charset=utf-8,${encodeURIComponent(editorialPlaceholder(label, color))}`;
+
+export const SDSHeroEditorialStory = hero.getStory(
+    {
+        "variant": "editorial",
+        "kicker": "À la une",
+        "title": "IA, cybersécurité : 5 métiers d'avenir et les formations pour y accéder",
+        "subtitle":
+            "Empêcher une cyberattaque de paralyser un hôpital, créer une intelligence artificielle capable de détecter des maladies : découvrez cinq professions aux débouchés prometteurs.",
+        "image": {
+            "src": editorialImage("À la une", "#1f3fae"),
+            "alt": "Illustration de l'article à la une"
+        },
+        "items": [
+            {
+                "category": "Finances publiques",
+                "title": "Le Premier ministre défend le PLFSS et le PLF 2027",
+                "href": "#",
+                "image": {
+                    "src": editorialImage("Finances", "#9f1239"),
+                    "alt": ""
+                }
+            },
+            {
+                "category": "Croissance",
+                "title": "Économie : comment accompagner les entreprises françaises",
+                "href": "#",
+                "image": {
+                    "src": editorialImage("Économie", "#b45309"),
+                    "alt": ""
+                }
+            },
+            {
+                "category": "Santé publique",
+                "title": "Agora : santé mentale des jeunes, comment faire face à la peur de l'avenir ?",
+                "href": "#",
+                "image": {
+                    "src": editorialImage("Santé", "#0f766e"),
+                    "alt": ""
+                }
+            }
+        ],
+        "asideAction": <a href="#actualites">Voir toute l'actualité</a>
+    },
+    {
+        "description":
+            "Variante editorial : article principal avec grand visuel, titre et chapô, colonne latérale d'actualités et bouton de lien."
+    }
+);
+
 const banner = getStoryFactory({
     sectionName,
     "wrappedComponent": { SDSServiceBanner },

@@ -11,9 +11,9 @@ import type { ColorScheme } from "./useIsDark";
 import { isBrowser } from "./tools/isBrowser";
 import { objectKeys } from "tsafe/objectKeys";
 import { fontUrlByFileBasename } from "./next-app-router/zz_internal/fontUrlByFileBasename";
-import AppleTouchIcon from "./dsfr/favicon/apple-touch-icon.png";
-import FaviconSvg from "./dsfr/favicon/favicon.svg";
-import FaviconIco from "./dsfr/favicon/favicon.ico";
+import AppleTouchIcon from "./sds/favicon/apple-touch-icon.png";
+import FaviconSvg from "./sds/favicon/favicon.svg";
+import FaviconIco from "./sds/favicon/favicon.ico";
 import { getAssetUrl } from "./tools/getAssetUrl";
 import { fr } from "./fr";
 import { start } from "./start";
@@ -21,13 +21,13 @@ import type { RegisterLink, RegisteredLinkProps } from "./link";
 import { setLink } from "./link";
 import { setUseLang } from "./i18n";
 import { assert } from "tsafe/assert";
-import "./assets/dsfr_plus_icons.css";
+import "./assets/sds_plus_icons.css";
 
 const isProduction = process.env.NODE_ENV !== "development";
 
 export type { RegisterLink, RegisteredLinkProps };
 
-export type CreateNextDsfrIntegrationApiParams = {
+export type CreateNextSDSIntegrationApiParams = {
     defaultColorScheme: ColorScheme | "system";
     /** Default: false */
     verbose?: boolean;
@@ -48,14 +48,14 @@ export type CreateNextDsfrIntegrationApiParams = {
      *
      * For example:
      * ```txt
-     * With a policy name of "react-ads":
+     * With a policy name of "react-sds":
      * Content-Security-Policy:
      *  require-trusted-types-for 'script';
-     *  trusted-types react-ads react-ads-asap nextjs nextjs#bundler;
+     *  trusted-types react-sds react-sds-asap nextjs nextjs#bundler;
      * ```
      *
      * @see https://developer.mozilla.org/fr/docs/Web/HTTP/Headers/Content-Security-Policy/trusted-types
-     * @default "react-ads"
+     * @default "react-sds"
      */
     trustedTypesPolicyName?: string;
     /**
@@ -89,12 +89,12 @@ function readIsDarkInCookie(cookie: string) {
     }
 }
 
-export type NextDsfrIntegrationApi = {
-    withDsfr: <AppComponent extends NextComponentType<any, any, any>>(
+export type NextSDSIntegrationApi = {
+    withSDS: <AppComponent extends NextComponentType<any, any, any>>(
         App: AppComponent
     ) => AppComponent;
-    dsfrDocumentApi: {
-        augmentDocumentForDsfr: (Document: NextComponentType<any, any, any>) => void;
+    sdsDocumentApi: {
+        augmentDocumentForSDS: (Document: NextComponentType<any, any, any>) => void;
         getColorSchemeHtmlAttributes: (
             props: DocumentProps
         ) =>
@@ -103,9 +103,9 @@ export type NextDsfrIntegrationApi = {
     };
 };
 
-export function createNextDsfrIntegrationApi(
-    params: CreateNextDsfrIntegrationApiParams
-): NextDsfrIntegrationApi {
+export function createNextSDSIntegrationApi(
+    params: CreateNextSDSIntegrationApiParams
+): NextSDSIntegrationApi {
     const {
         defaultColorScheme,
         verbose = false,
@@ -113,7 +113,7 @@ export function createNextDsfrIntegrationApi(
         preloadFonts = [],
         doPersistDarkModePreferenceWithCookie = false,
         useLang,
-        trustedTypesPolicyName = "react-ads",
+        trustedTypesPolicyName = "react-sds",
         doDisableFavicon = false
     } = params;
 
@@ -147,12 +147,12 @@ export function createNextDsfrIntegrationApi(
         });
     }
 
-    const isDarkPropKey = "dsfrIsDark";
+    const isDarkPropKey = "sdsIsDark";
 
-    function withDsfr<AppComponent extends NextComponentType<any, any, any>>(
+    function withSDS<AppComponent extends NextComponentType<any, any, any>>(
         App: AppComponent
     ): AppComponent {
-        function AppWithDsfr({
+        function AppWithSDS({
             [isDarkPropKey]: isDark,
             ...props
         }: AppProps & Record<typeof isDarkPropKey, boolean | undefined>) {
@@ -242,13 +242,13 @@ export function createNextDsfrIntegrationApi(
             );
         }
 
-        Object.keys(App).forEach(key => ((AppWithDsfr as any)[key] = (App as any)[key]));
+        Object.keys(App).forEach(key => ((AppWithSDS as any)[key] = (App as any)[key]));
 
         if (doPersistDarkModePreferenceWithCookie) {
             const super_getInitialProps =
                 App.getInitialProps?.bind(App) ?? DefaultApp.getInitialProps.bind(DefaultApp);
 
-            (AppWithDsfr as any).getInitialProps = async (appContext: AppContext) => {
+            (AppWithSDS as any).getInitialProps = async (appContext: AppContext) => {
                 const initialProps = await super_getInitialProps(appContext);
 
                 let isDark: boolean | undefined = undefined;
@@ -276,12 +276,12 @@ export function createNextDsfrIntegrationApi(
             };
         }
 
-        AppWithDsfr.displayName = AppWithDsfr.name;
+        AppWithSDS.displayName = AppWithSDS.name;
 
-        return AppWithDsfr as any;
+        return AppWithSDS as any;
     }
 
-    function augmentDocumentForDsfr(Document: NextComponentType<any, any, any>): void {
+    function augmentDocumentForSDS(Document: NextComponentType<any, any, any>): void {
         let super_getInitialProps = Document.getInitialProps?.bind(Document);
 
         if (super_getInitialProps === undefined) {
@@ -359,9 +359,9 @@ export function createNextDsfrIntegrationApi(
     }
 
     return {
-        withDsfr,
-        "dsfrDocumentApi": {
-            augmentDocumentForDsfr,
+        withSDS,
+        "sdsDocumentApi": {
+            augmentDocumentForSDS,
             getColorSchemeHtmlAttributes
         }
     };

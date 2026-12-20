@@ -93,7 +93,7 @@ describe("SDS layout primitives", () => {
     });
 
     it("exported from the SDS root barrel", async () => {
-        const ads = await import("../../../src/sds");
+        const sds = await import("../../../src/sds");
         for (const name of [
             "SDSPage",
             "SDSMain",
@@ -103,7 +103,7 @@ describe("SDS layout primitives", () => {
             "SDSGrid",
             "SDSColumns"
         ]) {
-            expect(typeof ads[name]).toBe("function");
+            expect(typeof sds[name]).toBe("function");
         }
     });
 });

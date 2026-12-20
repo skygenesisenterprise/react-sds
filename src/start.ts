@@ -44,22 +44,22 @@ export async function start(params: Params) {
     });
 
     // @ts-expect-error
-    window.dsfr = {
+    window.sds = {
         verbose,
         "mode": "react"
     };
 
     // @ts-expect-error
-    await import("./dsfr/dsfr.module");
+    await import("./sds/sds.module");
 
-    dDsfrLoaded.resolve();
+    dSDSLoaded.resolve();
 
     registerEffectAction(() => {
         // @ts-expect-error
-        window.dsfr.start();
+        window.sds.start();
     });
 }
 
-const dDsfrLoaded = new Deferred<void>();
+const dSDSLoaded = new Deferred<void>();
 
-export const prDsfrLoaded = dDsfrLoaded.pr;
+export const prSDSLoaded = dSDSLoaded.pr;

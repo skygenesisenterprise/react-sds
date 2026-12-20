@@ -23,11 +23,11 @@
 - Use `@/*` path aliases where configured.
 - Follow existing component patterns and naming conventions.
 - Use PascalCase for components and kebab-case for file names where applicable.
-- Keep changes consistent with surrounding code and DSFR/SDS compatibility constraints.
+- Keep changes consistent with surrounding code and SDS/SDS compatibility constraints.
 
 ## Rebrand / Compatibility Notes
 
 - Active identity should use SDS / Sky Genesis Enterprise / `@skygenesisenterprise/react-sds`.
-- Preserve upstream legal/historical attribution when required (React DSFR, Etalab, original maintainers).
-- Do not remove DSFR dependencies or rename `fr-*` classes.
+- Preserve upstream legal/historical attribution when required (React SDS, Etalab, original maintainers).
+- Do not remove SDS dependencies or rename `fr-*` classes.
 - Do not invent emails/domains; prefer verified Sky Genesis Enterprise GitHub/contact references already present in the repo.

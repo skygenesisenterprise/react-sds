@@ -72,4 +72,5 @@
 
 /* SDS header skin — loaded after the legacy layer to override header defaults. */
 @import url(./styles/components/sds-header.css);
+@import url(./styles/components/sds-footer.css);
 

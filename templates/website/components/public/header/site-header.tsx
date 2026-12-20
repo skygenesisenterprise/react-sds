@@ -5,114 +5,31 @@ import { Header } from "@skygenesisenterprise/react-sds/Header";
 import { SkipLinks } from "@skygenesisenterprise/react-sds/SkipLinks";
 import { headerFooterDisplayItem } from "@skygenesisenterprise/react-sds/Display";
 import type { HeaderProps } from "@skygenesisenterprise/react-sds/Header";
-import type { MainNavigationProps } from "@skygenesisenterprise/react-sds/MainNavigation";
-import type { MegaMenuProps } from "@skygenesisenterprise/react-sds/MainNavigation/MegaMenu";
 import { useTranslations } from "next-intl";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { useRouter } from "@/i18n/navigation";
 import { getDomainUrl } from "@/lib/domains";
-import {
-  pageAnchors,
-  primaryNavigation,
-  searchPath,
-  type NavigationSection,
-} from "@/lib/site-structure";
+import { pageAnchors, searchPath } from "@/lib/site-structure";
 import { useAuth } from "@/context/AuthContext";
 import { UserAccountMenu } from "@/components/public/header/user-account-menu";
 import { siteAccountConfig } from "@/lib/site-config";
-
-/** Whether the current pathname corresponds to a navigation href. */
-const isNavItemActive = (href: string, pathname: string): boolean =>
-  href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+import { SiteNavigation } from "./site-navigation";
 
 /**
- * Collect every href reachable from a navigation section (leader action,
- * themes and their destinations) so the parent tab can be marked active when
- * the user lands on any child page — even if the child href lives outside the
- * parent's own path tree.
- */
-function collectChildHrefs(section: NavigationSection): string[] {
-  const hrefs: string[] = [section.leader.link.href];
-  for (const item of section.primaryItems) {
-    hrefs.push(item.href);
-    for (const link of item.links) hrefs.push(link.href);
-  }
-  return hrefs;
-}
-
-/**
- * Sky Genesis Enterprise Header of Sky Genesis Enterprise of
- * Sky Genesis Enterprise.
+ * Sky Genesis Enterprise Header of the public portal.
  *
- * Main navigation — the permanent information architecture of the portal,
- * organised around the institutional perimeter of Sky Genesis Enterprise rather than
- * generic website categories:
+ * The SDS `Header` provides the institutional shell: brand lockup, quick
+ * access actions, search modal, mobile menu button and the mobile drawer.
+ * The primary navigation is `SiteNavigation`, aligned on the public website:
+ * centred tabs, shared hover mega-menu panels, click-through to section
+ * landing pages, keyboard support and mobile accordions.
  *
- *   Infrastructures  → Construire : normes, réseaux, patrimoine, grands projets
- *   Logement         → Loger      : habitat, construction, rénovation, logement public
- *   Énergie          → Alimenter  : électricité, réseaux, production, transition
- *   Mobilité         → Relier     : routier, ferroviaire, transports, aérien & maritime
- *   Numérique        → Numériser  : connectivité, infrastructures, services publics, données
- *   Territoires      → Aménager   : aménagement, eau, environnement, résilience
- *   Sky Genesis Enterprise     → Incarner   : missions, administration, politiques, international
- *
- * Each entry opens an institutional mega-menu (leader band with the entry
- * description and its main action, plus four theme columns of four links).
- *
- * The whole navigation is configuration-driven (`primaryNavigation` in
- * `@/lib/site-structure`): the seven entries open the panels, and nothing else
- * competes with them in the header. The State's own infrastructure (Sky Genesis Enterprise
- * buildings, Sky Genesis Enterprise cloud, telecommunications…) is deliberately not one of
- * the portal's policy domains and has no dedicated entry in the header.
- *
- * The header behaviour (mega-menu opening on click, close on outside click and
- * `Escape`, keyboard support, mobile drawer) is provided by the SDS runtime
- * (`StartSDSOnHydration`). When the user is authenticated the “Sky Genesis” link
- * is hidden and a custom account menu (`UserAccountMenu`) is rendered instead.
+ * When the user is authenticated the “Sky Genesis” link is hidden and a
+ * custom account menu (`UserAccountMenu`) is rendered instead.
  */
 export function SiteHeader() {
   const t = useTranslations();
-  const tPrimaryNav = useTranslations("nav.primary");
-  const tNavPanel = useTranslations("nav.panel");
   const tBrand = useTranslations("brand");
-  const pathname = usePathname();
   const router = useRouter();
-
-  const navigationItems: MainNavigationProps.Item[] = primaryNavigation.map((section) => {
-    const childHrefs = collectChildHrefs(section);
-    const isActive =
-      isNavItemActive(section.href, pathname) ||
-      childHrefs.some((href) => isNavItemActive(href, pathname));
-
-    // The four themes of the section are the pillars of its panel: each one is
-    // headed by its title (plain text, not navigable) and followed by its four
-    // links, so the destinations are immediately visible and reachable.
-    const categories: MegaMenuProps.Category[] = section.primaryItems.map(
-      (item): MegaMenuProps.Category => ({
-        categoryMainText: tNavPanel(item.labelKey),
-        links: item.links.map((link) => ({
-          text: tNavPanel(link.labelKey),
-          linkProps: { href: link.href },
-          isActive: isNavItemActive(link.href, pathname),
-        })),
-      })
-    );
-
-    return {
-      isActive,
-      text: tPrimaryNav(section.labelKey),
-      megaMenu: {
-        leader: {
-          title: tNavPanel(section.leader.titleKey),
-          paragraph: tNavPanel(section.leader.paragraphKey),
-          link: {
-            text: tNavPanel(section.leader.link.labelKey),
-            linkProps: { href: section.leader.link.href },
-          },
-        },
-        categories,
-      },
-    };
-  });
 
   const handleSearch = (text: string) => {
     const query = text.trim();
@@ -122,10 +39,9 @@ export function SiteHeader() {
   // Auth state for conditional account UI
   const { isAuthenticated, isLoading: isAuthLoading } = useAuth();
 
-  // Quick-access items — “Sky Genesis” is a transversal action: it points to the
-  // SSO identity layer when the user is not authenticated (Sky Genesis Enterprise portal
-  // never duplicates Sky Genesis's identity functionality), and is replaced by the
-  // account menu (with its personal entries) once the user is authenticated.
+  // Quick-access items — “My Space” is a transversal action: it points to the
+  // SSO identity layer when the user is not authenticated, and is replaced by
+  // the account menu once the user is authenticated.
   const quickAccessItems = React.useMemo(() => {
     const items: HeaderProps.QuickAccessItem[] = [];
 
@@ -150,7 +66,7 @@ export function SiteHeader() {
         ]}
       />
       <Header
-        className="gov-header"
+        className="gov-header sds-site-header"
         identity={{
           imgUrl: "/brand/sky-genesis-enterprise.svg",
           alt: tBrand("companyName"),
@@ -163,7 +79,7 @@ export function SiteHeader() {
           href: "/",
           title: t("header.homeTitle"),
         }}
-        navigation={navigationItems}
+        navigation={<SiteNavigation />}
         quickAccessItems={quickAccessItems}
         renderSearchInput={(params) => (
           <input {...params} placeholder={t("meta.searchPlaceholder")} />

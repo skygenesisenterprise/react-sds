@@ -1452,6 +1452,7 @@
         "./styles/components/header.css": "./dist/styles/components/header.css",
         "./styles/components/prose.css": "./dist/styles/components/prose.css",
         "./styles/components/sds-card.css": "./dist/styles/components/sds-card.css",
+        "./styles/components/sds-footer.css": "./dist/styles/components/sds-footer.css",
         "./styles/components/sds-header.css": "./dist/styles/components/sds-header.css",
         "./styles/components/sds-layout.css": "./dist/styles/components/sds-layout.css",
         "./styles/components/sds-portal.css": "./dist/styles/components/sds-portal.css",

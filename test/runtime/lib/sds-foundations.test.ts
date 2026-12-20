@@ -152,7 +152,8 @@ describe("SDS CSS foundation", () => {
             "./styles/utilities.css",
             "./sds/utility/icons/icons.min.css",
             "./sds/sds.css",
-            "./styles/components/sds-header.css"
+            "./styles/components/sds-header.css",
+            "./styles/components/sds-footer.css"
         ]);
     });
 

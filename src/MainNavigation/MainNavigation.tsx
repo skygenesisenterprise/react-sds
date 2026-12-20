@@ -44,6 +44,8 @@ export namespace MainNavigationProps {
             isActive?: boolean;
             className?: string;
             text: ReactNode;
+            /** Landing page of the section, used on desktop mega-menu tabs. */
+            href?: string;
         };
 
         export type Link = Common & {
@@ -64,9 +66,15 @@ export namespace MainNavigationProps {
         export type MegaMenu = Common & {
             linkProps?: never;
             menuLinks?: never;
+            /**
+             * Landing page of the section. On desktop, a click on the tab
+             * opens this destination; hovering opens the panel.
+             */
+            href?: string;
             megaMenu: {
                 leader?: MegaMenuProps.Leader;
                 categories: MegaMenuProps.Category[];
+                footerLinks?: MegaMenuProps.FooterLink[];
             };
             /** @see <https://github.com/skygenesisenterprise/react-sds/issues/38> */
             buttonProps?: React.ButtonHTMLAttributes<HTMLButtonElement>;
@@ -110,6 +118,7 @@ export const MainNavigation = memo(
                                 isActive = false,
                                 linkProps,
                                 menuLinks = [],
+                                href,
                                 megaMenu,
                                 buttonProps = {}
                             },
@@ -144,6 +153,9 @@ export const MainNavigation = memo(
                                             )}
                                             aria-expanded={false}
                                             aria-controls={getMenuId(i)}
+                                            {...(href !== undefined && {
+                                                "data-sds-landing-href": href
+                                            })}
                                             {...(isActive && { ["aria-current"]: true })}
                                         >
                                             {text}
@@ -172,6 +184,7 @@ export const MainNavigation = memo(
                                                 id={getMenuId(i)}
                                                 leader={megaMenu.leader}
                                                 categories={megaMenu.categories}
+                                                footerLinks={megaMenu.footerLinks}
                                             />
                                         )}
                                     </>

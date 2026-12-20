@@ -269,7 +269,9 @@
           "representations": "Représentations"
         }
       }
-    }
+    },
+    "mainLabel": "Navigation principale",
+    "linkDescription": "{section} · {theme}"
   },
   "footer": {
     "contentDescription": "Le site officiel de Sky Genesis Enterprise.",
@@ -304,7 +306,8 @@
       "cookies": "Gestion des cookies",
       "publications": "Publications officielles"
     },
-    "license": "Sauf mention contraire, tous les contenus de ce site sont disponibles sous <link>licence APSL</link>."
+    "license": "Sauf mention contraire, tous les contenus de ce site sont disponibles sous <link>licence APSL</link>.",
+    "copyright": "© {year} Sky Genesis Enterprise. Tous droits réservés."
   },
   "stayInTouch": {
     "newsletter": {

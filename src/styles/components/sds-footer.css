@@ -1,0 +1,336 @@
+/**
+ * SDS footer — website-aligned presentation.
+ *
+ * Left: brand identity, description and official domains.
+ * Right: link columns in a four-column grid that wraps onto additional rows.
+ * Bottom: copyright/licence on the left, legal links on the right with
+ * vertical separators.
+ *
+ * Loaded after the legacy SDS stylesheet (see `scripts/build/main.css` and
+ * the `Footer` component import) so these rules win over upstream defaults.
+ */
+
+.fr-footer.sds-site-footer {
+    margin: 0;
+    padding: 0;
+    color: var(--sds-color-text, #1f2a5f);
+    background-color: var(--sds-color-background, #ffffff);
+    border-top: 1px solid var(--sds-color-border, #e5e9f0);
+    box-shadow: none;
+}
+
+.fr-footer.sds-site-footer::before {
+    display: none;
+}
+
+.sds-site-footer__container {
+    width: 100%;
+    max-width: 96rem;
+    margin-inline: auto;
+    padding: 3.5rem 2rem 1.5rem;
+}
+
+.sds-site-footer__main {
+    display: grid;
+    grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr);
+    gap: 3rem 2rem;
+    align-items: start;
+    padding-bottom: 3rem;
+}
+
+/* ---- Left brand column -------------------------------------------------- */
+
+.fr-footer.sds-site-footer .sds-site-footer__brand-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.875rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.fr-footer.sds-site-footer .fr-footer__brand {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.fr-footer.sds-site-footer .fr-footer__brand::before,
+.fr-footer.sds-site-footer .fr-footer__brand::after {
+    display: none;
+}
+
+.fr-footer.sds-site-footer .fr-footer__brand .sds-identity__footer {
+    align-self: flex-start;
+}
+
+.fr-footer.sds-site-footer .fr-footer__brand .sds-identity__img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 0.75rem;
+}
+
+.fr-footer.sds-site-footer .fr-footer__brand .sds-identity__institution {
+    margin-top: 0.375rem;
+    font-size: 0.75rem;
+    color: var(--sds-color-text-muted, #4b5563);
+}
+
+.fr-footer.sds-site-footer .fr-footer__content {
+    margin: 0;
+    padding: 0;
+    flex: none;
+    width: 100%;
+    max-width: none;
+}
+
+.fr-footer.sds-site-footer .fr-footer__content-desc {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--sds-color-text-muted, #4b5563);
+}
+
+.fr-footer.sds-site-footer .fr-footer__content-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.fr-footer.sds-site-footer .fr-footer__content-item {
+    margin: 0;
+}
+
+.fr-footer.sds-site-footer .fr-footer__content-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--sds-color-text, #1f2a5f);
+    text-decoration: none;
+    background-image: none;
+}
+
+.fr-footer.sds-site-footer .fr-footer__content-link:hover {
+    color: var(--sds-color-primary, #263c9c);
+    text-decoration: underline;
+}
+
+/* ---- Right link columns ------------------------------------------------- */
+
+.fr-footer.sds-site-footer .sds-site-footer__links {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+.fr-footer.sds-site-footer .sds-site-footer__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+.fr-footer.sds-site-footer .sds-site-footer__grid > .sds-site-footer__column {
+    width: auto;
+    max-width: none;
+    flex: none;
+    margin: 0;
+    padding: 0;
+}
+
+.fr-footer.sds-site-footer .sds-site-footer__top-title {
+    margin: 0 0 1rem;
+    padding: 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--sds-color-text-muted, #4b5563);
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.fr-footer.sds-site-footer .sds-site-footer__list {
+    display: grid;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.fr-footer.sds-site-footer .sds-site-footer__list li {
+    margin: 0;
+    padding: 0;
+}
+
+.fr-footer.sds-site-footer .sds-site-footer__top-link {
+    display: inline-block;
+    padding: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--sds-color-text, #1f2a5f);
+    text-decoration: none;
+    background-image: none;
+    box-shadow: none;
+}
+
+.fr-footer.sds-site-footer .sds-site-footer__top-link:hover {
+    color: var(--sds-color-primary, #263c9c);
+    text-decoration: underline;
+}
+
+/* ---- Partners (optional) ------------------------------------------------ */
+
+.fr-footer.sds-site-footer .fr-footer__partners {
+    margin: 0 0 2.5rem;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+}
+
+.fr-footer.sds-site-footer .fr-footer__partners-title {
+    margin: 0 0 1rem;
+    padding: 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--sds-color-text-muted, #4b5563);
+}
+
+/* ---- Bottom bar --------------------------------------------------------- */
+
+.fr-footer.sds-site-footer .sds-site-footer__bottom {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin: 0;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid var(--sds-color-border, #e5e9f0);
+    box-shadow: none;
+}
+
+.fr-footer.sds-site-footer .fr-footer__bottom-copy {
+    margin: 0;
+    padding: 0;
+}
+
+.fr-footer.sds-site-footer .fr-footer__bottom-copy p {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--sds-color-text-muted, #4b5563);
+}
+
+.fr-footer.sds-site-footer .sds-site-footer__bottom-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.fr-footer.sds-site-footer .fr-footer__bottom-item {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.fr-footer.sds-site-footer
+    .fr-footer__bottom-item
+    + .fr-footer__bottom-item::before {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 0.875rem;
+    margin: 0 0.75rem;
+    background-color: var(--sds-color-border, #e5e9f0);
+}
+
+.fr-footer.sds-site-footer .sds-site-footer__bottom-link,
+.fr-footer.sds-site-footer .fr-footer__bottom-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--sds-color-text-muted, #4b5563);
+    text-decoration: none;
+    background-image: none;
+    box-shadow: none;
+}
+
+.fr-footer.sds-site-footer .sds-site-footer__bottom-link:hover,
+.fr-footer.sds-site-footer .fr-footer__bottom-link:hover {
+    color: var(--sds-color-text, #1f2a5f);
+    text-decoration: underline;
+}
+
+@media (max-width: 61.99rem) {
+    .sds-site-footer__main {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding-bottom: 2.5rem;
+    }
+
+    .fr-footer.sds-site-footer .sds-site-footer__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 47.99rem) {
+    .sds-site-footer__container {
+        padding: 2rem 1.25rem 1.25rem;
+    }
+
+    .fr-footer.sds-site-footer .sds-site-footer__grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .fr-footer.sds-site-footer .sds-site-footer__bottom {
+        flex-direction: column;
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .fr-footer.sds-site-footer .sds-site-footer__bottom-list {
+        flex: none;
+        justify-content: flex-start;
+    }
+
+    .fr-footer.sds-site-footer
+        .fr-footer__bottom-item
+        + .fr-footer__bottom-item::before {
+        display: none;
+    }
+
+    .fr-footer.sds-site-footer .fr-footer__bottom-item + .fr-footer__bottom-item {
+        margin-left: 0.75rem;
+    }
+}

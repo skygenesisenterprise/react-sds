@@ -8,27 +8,24 @@ import { StayInTouch } from "./stay-in-touch";
 
 const HOME_PATH = "/";
 
-/** Official portal domains of Sky Genesis Enterprise, shown in the footer. */
-const OFFICIAL_DOMAINS: string[] = ["www.skygenesisenterprise.com", "github.com/skygenesisenterprise", "skygenesisenterprise.com/solutions", "skygenesisenterprise.com/developers"];
-
 /**
- * Sky Genesis Enterprise Footer of Sky Genesis Enterprise portal — secondary navigation zone of the
- * site, distinct from the main header navigation:
- *  - brand block + “managed by” line,
- *  - link columns (Rubriques, Vous êtes, Presse & portail, Autres
- *    ressources) fed by the centralized `site-structure` configuration,
- *  - official portal domains,
- *  - bottom bar: Contact, Plan du portail, Documents opposables and the
- *    legal links.
+ * Sky Genesis Enterprise Footer of the public portal.
  *
- * SDS provides the markup (columns, accessibility line, bottom bar) and the
- * responsive behaviour. This component only decides *what* is shown — from
- * the centralized `site-structure` configuration and the message catalogs.
+ * Layout aligned on the public website footer:
+ *  - left rail: the institutional wordmark;
+ *  - right: the seven navigation groups in a four-column grid that wraps onto
+ *    a second row;
+ *  - bottom bar: copyright on the left, legal links on the right.
+ *
+ * SDS provides the markup, accessibility line and responsive behaviour. This
+ * component only decides what is shown, from the centralized `site-structure`
+ * configuration and the message catalogs.
  */
 export function SiteFooter() {
   const t = useTranslations();
   const tNavPanel = useTranslations("nav.panel");
   const tBrand = useTranslations("brand");
+  const year = new Date().getFullYear();
 
   const linkList = footerNavigation.map((column) => ({
     categoryName: t(`footer.columns.${column.columnKey}.title`),
@@ -60,8 +57,13 @@ export function SiteFooter() {
           href: HOME_PATH,
           title: t("header.homeTitle"),
         }}
-        contentDescription={t("footer.contentDescription")}
-        domains={OFFICIAL_DOMAINS}
+        contentDescription={t.rich("footer.license", {
+          link: (chunks) => (
+            <a href="https://github.com/skygenesisenterprise/" target="_blank" rel="noopener noreferrer">
+              {chunks}
+            </a>
+          ),
+        })}
         accessibilityLinkProps={{ href: legalPaths.accessibility }}
         termsLinkProps={{ href: legalPaths.terms }}
         bottomItems={[
@@ -90,13 +92,7 @@ export function SiteFooter() {
             linkProps: { href: "/publications-officielles" },
           },
         ]}
-        license={t.rich("footer.license", {
-          link: (chunks) => (
-            <a href="https://github.com/skygenesisenterprise/" target="_blank" rel="noopener noreferrer">
-              {chunks}
-            </a>
-          ),
-        })}
+        license={t("footer.copyright", { year })}
         linkList={linkList}
       />
     </>

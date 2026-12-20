@@ -12,6 +12,7 @@ import type { FrIconClassName, RiIconClassName } from "./fr/generatedFromCss/cla
 import { getIdentityAndHomeLinkProps } from "./zz_internal/identityAndHomeLinkProps";
 import type { HeaderProps } from "./Header";
 import "./assets/sds-identity.css";
+import "./styles/components/sds-footer.css";
 import { typeGuard } from "tsafe/typeGuard";
 import { id } from "tsafe/id";
 
@@ -218,66 +219,21 @@ export const Footer = memo(
         return (
             <footer
                 id={rootId}
-                className={cx(fr.cx("fr-footer"), classes.root, className)}
+                className={cx(fr.cx("fr-footer"), "sds-site-footer", classes.root, className)}
                 role="contentinfo"
                 ref={ref}
                 style={style}
                 {...rest}
             >
-                {linkList !== undefined && (
-                    <div className={fr.cx("fr-footer__top")}>
-                        <div className={fr.cx("fr-container")}>
-                            {linkListTitle}
-                            <div
-                                className={fr.cx(
-                                    "fr-grid-row",
-                                    // "fr-grid-row--start", // why is this class used in sds doc?
-                                    "fr-grid-row--gutters"
-                                )}
-                            >
-                                {linkList.map(
-                                    (column, columnIndex) =>
-                                        column !== undefined && (
-                                            <div
-                                                key={`fr-footer__top-cat-${columnIndex}`}
-                                                className={fr.cx(
-                                                    "fr-col-12",
-                                                    "fr-col-sm-3",
-                                                    "fr-col-md-2"
-                                                )}
-                                            >
-                                                {column?.categoryName && (
-                                                    <h3 className={fr.cx("fr-footer__top-cat")}>
-                                                        {column?.categoryName}
-                                                    </h3>
-                                                )}
-                                                <ul className={fr.cx("fr-footer__top-list")}>
-                                                    {column?.links.map(
-                                                        (linkItem, linkItemIndex) => (
-                                                            <li
-                                                                key={`fr-footer__top-link-${linkItemIndex}`}
-                                                            >
-                                                                <Link
-                                                                    {...(linkItem?.linkProps as any)}
-                                                                    className={fr.cx(
-                                                                        "fr-footer__top-link"
-                                                                    )}
-                                                                >
-                                                                    {linkItem?.text}
-                                                                </Link>
-                                                            </li>
-                                                        )
-                                                    )}
-                                                </ul>
-                                            </div>
-                                        )
-                                )}
-                            </div>
-                        </div>
-                    </div>
-                )}
-                <div className={fr.cx("fr-container")}>
-                    <div className={cx(fr.cx("fr-footer__body"), classes.body)}>
+                <div className={cx(fr.cx("fr-container"), "sds-site-footer__container")}>
+                    <div className="sds-site-footer__main">
+                        <div
+                            className={cx(
+                                fr.cx("fr-footer__body"),
+                                "sds-site-footer__brand-column",
+                                classes.body
+                            )}
+                        >
                         <div
                             className={cx(
                                 fr.cx("fr-footer__brand", "fr-enlarge-link"),
@@ -389,6 +345,77 @@ export const Footer = memo(
                                 ))}
                             </ul>
                         </div>
+                    </div>
+                    {linkList !== undefined && (
+                        <div
+                            className={cx(
+                                fr.cx("fr-footer__top"),
+                                "sds-site-footer__links"
+                            )}
+                        >
+                            {linkListTitle}
+                            <div
+                                className={cx(
+                                    fr.cx("fr-grid-row", "fr-grid-row--gutters"),
+                                    "sds-site-footer__grid"
+                                )}
+                            >
+                                {linkList.map(
+                                    (column, columnIndex) =>
+                                        column !== undefined && (
+                                            <div
+                                                key={`fr-footer__top-cat-${columnIndex}`}
+                                                className={cx(
+                                                    fr.cx(
+                                                        "fr-col-12",
+                                                        "fr-col-sm-3",
+                                                        "fr-col-md-2"
+                                                    ),
+                                                    "sds-site-footer__column"
+                                                )}
+                                            >
+                                                {column?.categoryName && (
+                                                    <h3
+                                                        className={cx(
+                                                            fr.cx("fr-footer__top-cat"),
+                                                            "sds-site-footer__top-title"
+                                                        )}
+                                                    >
+                                                        {column?.categoryName}
+                                                    </h3>
+                                                )}
+                                                <ul
+                                                    className={cx(
+                                                        fr.cx("fr-footer__top-list"),
+                                                        "sds-site-footer__list"
+                                                    )}
+                                                >
+                                                    {column?.links.map(
+                                                        (linkItem, linkItemIndex) => (
+                                                            <li
+                                                                key={`fr-footer__top-link-${linkItemIndex}`}
+                                                            >
+                                                                <Link
+                                                                    {...(linkItem?.linkProps as any)}
+                                                                    className={cx(
+                                                                        fr.cx(
+                                                                            "fr-footer__top-link"
+                                                                        ),
+                                                                        "sds-site-footer__top-link"
+                                                                    )}
+                                                                >
+                                                                    {linkItem?.text}
+                                                                </Link>
+                                                            </li>
+                                                        )
+                                                    )}
+                                                </ul>
+                                            </div>
+                                        )
+                                )}
+                            </div>
+                        </div>
+                    )}
                     </div>
                     {partnersLogos !== undefined && (
                         <div className={cx(fr.cx("fr-footer__partners"), classes.partners)}>
@@ -509,8 +536,31 @@ export const Footer = memo(
                             </div>
                         </div>
                     )}
-                    <div className={cx(fr.cx("fr-footer__bottom"), classes.bottom)}>
-                        <ul className={cx(fr.cx("fr-footer__bottom-list"), classes.bottomList)}>
+                    <div
+                        className={cx(
+                            fr.cx("fr-footer__bottom"),
+                            "sds-site-footer__bottom",
+                            classes.bottom
+                        )}
+                    >
+                                                {license !== undefined && (
+                            <div
+                                className={cx(
+                                    fr.cx("fr-footer__bottom-copy"),
+                                    "sds-site-footer__copy",
+                                    classes.bottomCopy
+                                )}
+                            >
+                                <p>{license}</p>
+                            </div>
+                        )}
+<ul
+                            className={cx(
+                                fr.cx("fr-footer__bottom-list"),
+                                "sds-site-footer__bottom-list",
+                                classes.bottomList
+                            )}
+                        >
                             {[
                                 ...(websiteMapLinkProps === undefined
                                     ? []
@@ -558,13 +608,6 @@ export const Footer = memo(
                                 </li>
                             ))}
                         </ul>
-                        {license !== undefined && (
-                            <div
-                                className={cx(fr.cx("fr-footer__bottom-copy"), classes.bottomCopy)}
-                            >
-                                <p>{license}</p>
-                            </div>
-                        )}
                     </div>
                 </div>
             </footer>
@@ -636,6 +679,7 @@ export function FooterBottomItem(props: FooterBottomItemProps): JSX.Element {
                 ? ([bottomItem.iconId, "fr-link--icon-left"] as const)
                 : [])
         ),
+        "sds-site-footer__bottom-link",
         classes.bottomLink,
         classes.root,
         className_props

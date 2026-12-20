@@ -4,7 +4,7 @@ import { create } from "@storybook/theming";
 // Storybook chrome below uses neutral placeholders so the branding can be centralized
 // later without touching components. See the "Design tokens" section of the README.
 const brandImage = "logo.png";
-const brandTitle = "SGE Design System — React";
+const brandTitle = "Sky Design System — React";
 const brandUrl = "https://github.com/skygenesisenterprise/react-sds";
 const fontBase = '"Segoe UI", arial, sans-serif';
 const fontCode = "monospace";

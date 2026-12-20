@@ -1,11 +1,11 @@
 /**
- * ADS Native `Avatar`.
+ * SDS Native `Avatar`.
  */
 
 import * as React from "react";
 import { View, Image, Text } from "react-native";
 import type { StyleProp, ViewStyle, ImageSourcePropType, ImageStyle } from "react-native";
-import { useADSTheme } from "../theme";
+import { useSDSTheme } from "../theme";
 
 export type AvatarSize = "sm" | "md" | "lg" | "xl";
 
@@ -30,17 +30,9 @@ const SIZE: Record<AvatarSize, number> = {
 };
 
 export function Avatar(props: AvatarProps) {
-    const {
-        source,
-        name,
-        size = "md",
-        accessibilityLabel,
-        style,
-        imageStyle,
-        testID
-    } = props;
+    const { source, name, size = "md", accessibilityLabel, style, imageStyle, testID } = props;
 
-    const { colors, tokens } = useADSTheme();
+    const { colors, tokens } = useSDSTheme();
 
     const px = SIZE[size];
 
@@ -70,7 +62,10 @@ export function Avatar(props: AvatarProps) {
             {source !== undefined ? (
                 <Image
                     source={source}
-                    style={[{ width: px, height: px, borderRadius: tokens.radius.full }, imageStyle]}
+                    style={[
+                        { width: px, height: px, borderRadius: tokens.radius.full },
+                        imageStyle
+                    ]}
                 />
             ) : (
                 <Text

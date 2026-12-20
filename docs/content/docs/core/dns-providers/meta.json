@@ -1,4 +1,4 @@
 {
-	"title": "DNS Providers",
-	"pages": ["index", "console", "route53"]
+    "title": "DNS Providers",
+    "pages": ["index", "console", "route53"]
 }

@@ -1,11 +1,11 @@
 /**
- * ADS Native `ServiceCard` — a generic government service entry.
+ * SDS Native `ServiceCard` — a generic government service entry.
  */
 
 import * as React from "react";
 import { View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import { useADSTheme } from "../theme";
+import { useSDSTheme } from "../theme";
 import { Text, Icon } from "../primitives";
 import { Card } from "./Card";
 import { StatusBadge, type StatusKey } from "./StatusBadge";
@@ -37,7 +37,7 @@ export function ServiceCard(props: ServiceCardProps) {
         testID
     } = props;
 
-    const { colors, tokens } = useADSTheme();
+    const { colors, tokens } = useSDSTheme();
 
     return (
         <Card
@@ -49,7 +49,13 @@ export function ServiceCard(props: ServiceCardProps) {
             style={style}
         >
             <View style={{ gap: tokens.spacing.sm }}>
-                <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" }}>
+                <View
+                    style={{
+                        flexDirection: "row",
+                        justifyContent: "space-between",
+                        alignItems: "flex-start"
+                    }}
+                >
                     <View
                         style={{
                             width: tokens.dimensions.controlMd,
@@ -66,13 +72,14 @@ export function ServiceCard(props: ServiceCardProps) {
                 </View>
                 <View style={{ gap: tokens.spacing.xs }}>
                     <Text
-                        style={{ fontWeight: tokens.typography["fontWeight-semibold"], color: colors.text }}
+                        style={{
+                            fontWeight: tokens.typography["fontWeight-semibold"],
+                            color: colors.text
+                        }}
                     >
                         {title}
                     </Text>
-                    {description !== undefined && (
-                        <Text variant="bodySmall">{description}</Text>
-                    )}
+                    {description !== undefined && <Text variant="bodySmall">{description}</Text>}
                 </View>
             </View>
         </Card>

@@ -1,4 +1,4 @@
 {
-	"title": "Develop & integrate",
-	"pages": [ "sdk", "mcp", "vscode", "integrations", "contributing"]
+    "title": "Develop & integrate",
+    "pages": ["sdk", "mcp", "vscode", "integrations", "contributing"]
 }

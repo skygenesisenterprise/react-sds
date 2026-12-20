@@ -1,4 +1,12 @@
 {
-	"title": "SSO",
-	"pages": ["index", "auth0", "azure", "keycloak", "okta", "zitadel", "application-authentication"]
+    "title": "SSO",
+    "pages": [
+        "index",
+        "auth0",
+        "azure",
+        "keycloak",
+        "okta",
+        "zitadel",
+        "application-authentication"
+    ]
 }

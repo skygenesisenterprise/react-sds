@@ -58,7 +58,7 @@ export namespace AlertProps {
     export type Severity = ExtractSeverity<FrClassName>;
 }
 
-/** @see <https://codegouvaor.github.io/react-ads/?path=/docs/components-alert> */
+/** @see <https://github.com/skygenesisenterprise/react-sds/?path=/docs/components-alert> */
 export const Alert = memo(
     forwardRef<HTMLDivElement, AlertProps>((props, ref) => {
         const {
@@ -84,8 +84,8 @@ export const Alert = memo(
             "role" in props
                 ? roleFromProps
                 : severity === "success" || severity === "info"
-                ? ("status" as const)
-                : ("alert" as const);
+                  ? ("status" as const)
+                  : ("alert" as const);
 
         assert<Equals<keyof typeof rest, never>>();
 

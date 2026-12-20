@@ -1,4 +1,4 @@
 {
-	"title": "Git Sources",
-	"pages": ["github", "gitlab", "bitbucket", "gitea", "docker"]
+    "title": "Git Sources",
+    "pages": ["github", "gitlab", "bitbucket", "gitea", "docker"]
 }

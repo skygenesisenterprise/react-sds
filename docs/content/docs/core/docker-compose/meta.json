@@ -1,4 +1,4 @@
 {
-	"title": "Docker Compose",
-	"pages": ["index", "domains", "utilities", "example"]
+    "title": "Docker Compose",
+    "pages": ["index", "domains", "utilities", "example"]
 }

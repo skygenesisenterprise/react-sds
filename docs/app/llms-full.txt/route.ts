@@ -5,22 +5,20 @@ import { getLLMText, source } from "@/lib/source";
 // no-op change for the standalone server.
 export const dynamic = "force-static";
 
-const baseUrl = "https://docs.console.com";
+const baseUrl = "https://github.com/skygenesisenterprise/react-sds";
 
 export async function GET() {
-	const pages = source
-		.getPages()
-		.filter((page) => !page.url.startsWith("/docs/api/"));
+    const pages = source.getPages().filter(page => !page.url.startsWith("/docs/api/"));
 
-	const scan = pages.map(getLLMText);
-	const scanned = await Promise.all(scan);
+    const scan = pages.map(getLLMText);
+    const scanned = await Promise.all(scan);
 
-	const content = [
-		...scanned,
-		"# API Reference",
-		"",
-		`For the complete API reference, see the OpenAPI specification: ${baseUrl}/openapi.json`,
-	];
+    const content = [
+        ...scanned,
+        "# API Reference",
+        "",
+        `For the complete API reference, see the OpenAPI specification: ${baseUrl}/openapi.json`
+    ];
 
-	return new Response(content.join("\n\n"));
+    return new Response(content.join("\n\n"));
 }

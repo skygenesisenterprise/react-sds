@@ -25,8 +25,7 @@ export type BrightnessIndex = {
 };
 
 export type ParsedColorOptionName =
-    | ParsedColorOptionName.Invariant
-    | ParsedColorOptionName.Variadic;
+    ParsedColorOptionName.Invariant | ParsedColorOptionName.Variadic;
 
 export declare namespace ParsedColorOptionName {
     type Common = {
@@ -399,9 +398,8 @@ export function generateGetColorOptionsHexTsCode(rawCssCode: string) {
                 .update(colorOption.themePath.join(""))
                 .digest("hex");
 
-            keyValues[
-                `"${hash}"`
-            ] = `isDark ? "${colorOption.color.dark}" : "${colorOption.color.light}"`;
+            keyValues[`"${hash}"`] =
+                `isDark ? "${colorOption.color.dark}" : "${colorOption.color.light}"`;
 
             return hash;
         })();

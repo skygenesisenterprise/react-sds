@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 80" width="260" height="80"
+     role="img" aria-labelledby="sds-placeholder-title sds-placeholder-desc"
+     data-asset-kind="placeholder">
+  <title id="sds-placeholder-title">Sky Design System — placeholder brand mark</title>
+  <desc id="sds-placeholder-desc">Neutral geometric mark beside the text “Sky Design System”. Placeholder asset, not an official Sky Genesis Enterprise logo.</desc>
+
+  <!-- PLACEHOLDER ASSET: neutral stand-in until an official Sky Genesis Enterprise identity asset is provided. No official mark is implied. -->
+  <g fill="none" stroke="#4a6076" stroke-width="4">
+    <rect x="10" y="14" width="52" height="52" rx="12"/>
+  </g>
+  <g fill="#4a6076">
+    <rect x="20" y="25" width="32" height="6" rx="3"/>
+    <rect x="20" y="38" width="24" height="6" rx="3"/>
+    <rect x="20" y="51" width="16" height="6" rx="3"/>
+  </g>
+
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" fill="#1f2a37">
+    <text x="76" y="40" font-size="19" font-weight="600">Sky Design System</text>
+    <text x="76" y="58" font-size="10" font-weight="500" letter-spacing="1.2" fill="#5b6b7c">PLACEHOLDER</text>
+  </g>
+</svg>

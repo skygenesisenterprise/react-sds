@@ -1,13 +1,31 @@
 # Changelog
 
-All notable changes to `@codegouvaor/react-ads` are documented in this file.
+All notable changes to `@skygenesisenterprise/react-sds` are documented in this file.
+
+## [Unreleased] / 1.2.0
+
+### Changed
+
+- **Rebrand:** Project identity is now **Sky Design System (SDS)** by **Sky Genesis Enterprise**.
+- **Breaking namespace migration:** Package and imports moved from legacy `@codegouvaor/react-ads` to
+  `@skygenesisenterprise/react-sds`; repository moved to
+  [skygenesisenterprise/react-sds](https://github.com/skygenesisenterprise/react-sds).
+- CLI renamed to `react-sds` (`bin: react-sds`).
+- Active documentation/configuration metadata migrated to SDS/Sky Genesis Enterprise.
+- Historical upstream attribution and DSFR technical compatibility (including `fr-*` classes and DSFR dependencies) are preserved.
+
+### Migration
+
+- Replace imports of `@codegouvaor/react-ads` with `@skygenesisenterprise/react-sds`.
+- Replace old repository/documentation links with the GitHub repository above.
+- Replace `react-ads` CLI invocations with `react-sds`.
+
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this
 project adheres to [Semantic Versioning](https://semver.org).
 
 > Note: the Git history before this release line belongs to the upstream
-> `codegouvfr/react-dsfr` project (see [PROVENANCE.md](PROVENANCE.md)). From `0.1.0`
-> onwards this changelog tracks the independent Astoria Design System release line.
+> `codegouvfr/react-dsfr` project (see [PROVENANCE.md](PROVENANCE.md)). Historical entries may retain previous names where needed for release/migration context.
 
 ## [1.0.10] - 2026-09-15
 

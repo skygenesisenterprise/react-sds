@@ -2,12 +2,12 @@
 
 # Governance Model
 
-**Sky Genesis Enterprise - Aether Mail Project**
+**Sky Genesis Enterprise - Sky Design System (SDS) React Project**
 
 _Building the future of email through transparent, collaborative governance_
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Contributors](https://img.shields.io/github/contributors/skygenesisenterprise/aether-mail.svg)](https://github.com/skygenesisenterprise/aether-mail/graphs/contributors)
+[![Contributors](https://img.shields.io/github/contributors/skygenesisenterprise/aether-mail.svg)](https://github.com/skygenesisenterprise/react-sds/graphs/contributors)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 </div>
@@ -35,13 +35,13 @@ _Building the future of email through transparent, collaborative governance_
 
 ### Vision
 
-To create the world's most innovative, secure, and user-centric email client that empowers individuals and organizations to communicate effectively in the digital age.
+To provide a reliable, accessible, and maintainable React/React Native design-system toolkit for Sky Genesis Enterprise products and the broader SDS ecosystem.
 
 ### Mission
 
-- **Innovation**: Continuously push the boundaries of email technology
-- **Security**: Prioritize user privacy and data protection above all
-- **Accessibility**: Make email management intuitive for everyone
+- **Consistency**: Deliver coherent SDS components, tokens, and patterns
+- **Security**: Prioritize safe defaults and responsible vulnerability handling
+- **Accessibility**: Build inclusive interfaces that meet WCAG 2.2 AA expectations
 - **Open Source**: Foster collaboration through transparent development
 - **Excellence**: Deliver enterprise-grade quality in every release
 
@@ -96,10 +96,10 @@ To create the world's most innovative, secure, and user-centric email client tha
 - **Composition**: 5-7 members representing different expertise areas
 - **Term**: 12 months with staggered elections
 - **Responsibilities**:
-  - Technical direction and architecture decisions
-  - Release planning and milestone approval
-  - Security incident response coordination
-  - Community health monitoring
+    - Technical direction and architecture decisions
+    - Release planning and milestone approval
+    - Security incident response coordination
+    - Community health monitoring
 
 #### **Advisory Board**
 
@@ -125,50 +125,50 @@ To create the world's most innovative, secure, and user-centric email client tha
 ### **Project Maintainer**
 
 - **Requirements**:
-  - Minimum 6 months active contribution
-  - 20+ merged pull requests
-  - Demonstrated technical expertise
-  - Alignment with project values
+    - Minimum 6 months active contribution
+    - 20+ merged pull requests
+    - Demonstrated technical expertise
+    - Alignment with project values
 
 - **Responsibilities**:
-  - Code review and quality assurance
-  - Release management and deployment
-  - Issue triage and priority setting
-  - Mentorship of new contributors
-  - Documentation maintenance
+    - Code review and quality assurance
+    - Release management and deployment
+    - Issue triage and priority setting
+    - Mentorship of new contributors
+    - Documentation maintenance
 
 - **Privileges**:
-  - Write access to main repository
-  - Release publishing rights
-  - Issue and PR management
-  - Voting rights in TSC decisions
+    - Write access to main repository
+    - Release publishing rights
+    - Issue and PR management
+    - Voting rights in TSC decisions
 
 ### **Contributor**
 
 - **Types**:
-  - **Code Contributors**: Feature development, bug fixes
-  - **Documentation Contributors**: Guides, API docs, tutorials
-  - **Community Contributors**: Support, moderation, translation
-  - **Design Contributors**: UI/UX, graphics, accessibility
+    - **Code Contributors**: Feature development, bug fixes
+    - **Documentation Contributors**: Guides, API docs, tutorials
+    - **Community Contributors**: Support, moderation, translation
+    - **Design Contributors**: UI/UX, graphics, accessibility
 
 - **Recognition**:
-  - Contributor badges and acknowledgments
-  - Early access to new features
-  - Voting rights in community decisions
-  - Speaking opportunities at events
+    - Contributor badges and acknowledgments
+    - Early access to new features
+    - Voting rights in community decisions
+    - Speaking opportunities at events
 
 ### **User**
 
 - **Rights**:
-  - Submit bug reports and feature requests
-  - Participate in community discussions
-  - Access all documentation and support
-  - Vote on user-facing features
+    - Submit bug reports and feature requests
+    - Participate in community discussions
+    - Access all documentation and support
+    - Vote on user-facing features
 
 - **Responsibilities**:
-  - Constructive feedback and communication
-  - Respect for community guidelines
-  - Proper issue reporting and documentation
+    - Constructive feedback and communication
+    - Respect for community guidelines
+    - Proper issue reporting and documentation
 
 ---
 
@@ -231,7 +231,7 @@ We are committed to providing a welcoming and inclusive environment for everyone
 #### **❌ Don't**
 
 - Use sexualized language or imagery
-- Make personal attacks or political statements
+- Make personal attacks or inflammatory political statements
 - Engage in harassment or bullying
 - Publish private information without consent
 - Create disruptive or off-topic content
@@ -262,13 +262,13 @@ We are committed to providing a welcoming and inclusive environment for everyone
 
 ```bash
 # Clone and setup
-git clone https://github.com/skygenesisenterprise/aether-mail.git
-cd aether-mail
+git clone https://github.com/skygenesisenterprise/react-sds.git
+cd react-sds
 pnpm install
-pnpm env:setup
+pnpm build
 
-# Start development
-pnpm dev
+# Run tests
+pnpm test
 ```
 
 #### **2. Find Your Contribution Area**
@@ -282,17 +282,17 @@ pnpm dev
 #### **Code Contributions**
 
 - **Requirements**:
-  - Follow TypeScript strict mode
-  - Pass all tests and linting
-  - Include comprehensive tests
-  - Update documentation
+    - Follow TypeScript strict mode
+    - Pass all tests and linting
+    - Include comprehensive tests
+    - Update documentation
 
 - **Process**:
-  1. Fork repository
-  2. Create feature branch (`git checkout -b feature/amazing-feature`)
-  3. Implement with tests
-  4. Submit pull request with detailed description
-  5. Address review feedback
+    1. Fork repository
+    2. Create feature branch (`git checkout -b feature/amazing-feature`)
+    3. Implement with tests
+    4. Submit pull request with detailed description
+    5. Address review feedback
 
 #### **Documentation Contributions**
 
@@ -403,16 +403,16 @@ pnpm dev
 
 - **Reporting**: security@skygenesisenterprise.com
 - **Response Time**:
-  - Critical: 24 hours
-  - High: 72 hours
-  - Medium: 7 days
-  - Low: 14 days
+    - Critical: 24 hours
+    - High: 72 hours
+    - Medium: 7 days
+    - Low: 14 days
 
 - **Disclosure Policy**:
-  - Private disclosure to maintainers
-  - 90-day disclosure window
-  - Coordinated public disclosure
-  - Credit for researchers
+    - Private disclosure to maintainers
+    - 90-day disclosure window
+    - Coordinated public disclosure
+    - Credit for researchers
 
 #### **Security Requirements**
 
@@ -477,9 +477,9 @@ pnpm dev
 #### **Guidelines**
 
 - **Response Time**:
-  - Critical issues: 24 hours
-  - General inquiries: 72 hours
-  - Feature requests: 1 week
+    - Critical issues: 24 hours
+    - General inquiries: 72 hours
+    - Feature requests: 1 week
 
 - **Tone**: Professional, helpful, and respectful
 - **Language**: English preferred, multilingual support available
@@ -669,7 +669,7 @@ pnpm dev
 - **License**: Apache License 2.0
 - **Copyright**: Sky Genesis Enterprise
 - **Patent Grant**: Explicit patent rights for contributors
-- **Trademark**: "Aether Mail" and "Sky Genesis Enterprise" trademarks
+- **Trademark**: "Sky Genesis Enterprise" and related product names/trademarks
 
 ### **Contributor License Agreement (CLA)**
 
@@ -699,7 +699,7 @@ This governance model represents our commitment to building a sustainable, inclu
 
 **🚀 Join us in building the future of email!**
 
-[⭐ Star This Project](https://github.com/skygenesisenterprise/aether-mail) •
+[⭐ Star This Project](https://github.com/skygenesisenterprise/react-sds) •
 [🤝 Contribute](./CONTRIBUTING.md) •
 [💬 Join Community](https://intranet.gg/aether-mail) •
 [📧 Contact Us](mailto:governance@skygenesisenterprise.com)

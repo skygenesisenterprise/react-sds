@@ -1,4 +1,4 @@
 {
-	"title": "Connection",
-	"pages": ["index", "mariadb", "mysql", "redis", "mongo-atlas", "pg-admin"]
+    "title": "Connection",
+    "pages": ["index", "mariadb", "mysql", "redis", "mongo-atlas", "pg-admin"]
 }

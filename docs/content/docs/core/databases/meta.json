@@ -1,4 +1,4 @@
 {
-	"title": "Databases",
-	"pages": ["index", "backups", "restore", "connection"]
+    "title": "Databases",
+    "pages": ["index", "backups", "restore", "connection"]
 }

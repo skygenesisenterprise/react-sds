@@ -1,11 +1,11 @@
 /**
- * ADS Native `Section` (page section with title and content).
+ * SDS Native `Section` (page section with title and content).
  */
 
 import * as React from "react";
 import { View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import { useADSTheme } from "../theme";
+import { useSDSTheme } from "../theme";
 import { Heading } from "../primitives";
 
 export type SectionProps = {
@@ -20,24 +20,14 @@ export type SectionProps = {
 };
 
 export function Section(props: SectionProps) {
-    const {
-        children,
-        title,
-        headingLevel = 2,
-        spacing = "md",
-        style,
-        testID
-    } = props;
+    const { children, title, headingLevel = 2, spacing = "md", style, testID } = props;
 
-    const { tokens } = useADSTheme();
+    const { tokens } = useSDSTheme();
 
     return (
         <View
             testID={testID}
-            style={[
-                { width: "100%", marginVertical: tokens.spacing[spacing] },
-                style
-            ]}
+            style={[{ width: "100%", marginVertical: tokens.spacing[spacing] }, style]}
         >
             {title !== undefined && (
                 <Heading level={headingLevel} style={{ marginBottom: tokens.spacing.sm }}>

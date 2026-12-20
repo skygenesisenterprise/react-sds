@@ -1,5 +1,5 @@
 /**
- * ADS Native `Radio` (single option).
+ * SDS Native `Radio` (single option).
  *
  * Prefer `<RadioGroup>` for managing a set of options; `Radio` is the building
  * block and can be used standalone with `selected`/`onSelect`.
@@ -8,7 +8,7 @@
 import * as React from "react";
 import { Pressable, View, Text } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import { useADSTheme } from "../theme";
+import { useSDSTheme } from "../theme";
 
 export type RadioProps = {
     selected: boolean;
@@ -33,13 +33,13 @@ export function Radio(props: RadioProps) {
         testID
     } = props;
 
-    const { colors, tokens } = useADSTheme();
+    const { colors, tokens } = useSDSTheme();
 
     const isDisabled = disabled === true;
 
     const size = tokens.dimensions.controlSm;
 
-    const textLabel: string = typeof label === "string" ? label : accessibilityLabel ?? "";
+    const textLabel: string = typeof label === "string" ? label : (accessibilityLabel ?? "");
 
     return (
         <Pressable
@@ -67,7 +67,11 @@ export function Radio(props: RadioProps) {
                     height: size,
                     borderRadius: tokens.radius.full,
                     borderWidth: 2,
-                    borderColor: selected ? colors.primary : isDisabled ? colors.disabled : colors.input,
+                    borderColor: selected
+                        ? colors.primary
+                        : isDisabled
+                          ? colors.disabled
+                          : colors.input,
                     alignItems: "center",
                     justifyContent: "center"
                 }}

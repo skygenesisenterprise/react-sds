@@ -1,11 +1,11 @@
 /**
- * ADS Native `ListItem` (a row within a `List`).
+ * SDS Native `ListItem` (a row within a `List`).
  */
 
 import * as React from "react";
 import { View, Pressable } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import { useADSTheme } from "../theme";
+import { useSDSTheme } from "../theme";
 import { Text } from "../primitives";
 import { Icon } from "../primitives";
 
@@ -44,13 +44,11 @@ export function ListItem(props: ListItemProps) {
         testID
     } = props;
 
-    const { colors, tokens } = useADSTheme();
+    const { colors, tokens } = useSDSTheme();
 
     const isDisabled = disabled === true;
 
-    const label =
-        accessibilityLabel ??
-        (typeof title === "string" ? title : undefined);
+    const label = accessibilityLabel ?? (typeof title === "string" ? title : undefined);
 
     const content = (
         <>
@@ -84,7 +82,11 @@ export function ListItem(props: ListItemProps) {
             )}
             {trailing === undefined && showChevron && (
                 <View style={{ marginLeft: tokens.spacing.md, justifyContent: "center" }}>
-                    <Icon name="chevron-right" size={tokens.dimensions.iconSm} color={colors.muted} />
+                    <Icon
+                        name="chevron-right"
+                        size={tokens.dimensions.iconSm}
+                        color={colors.muted}
+                    />
                 </View>
             )}
         </>

@@ -1,4 +1,4 @@
 {
-	"title": "Secrets Providers",
-	"pages": ["index", "hashicorp", "infisical", "aws", "doppler", "azure", "scaleway"]
+    "title": "Secrets Providers",
+    "pages": ["index", "hashicorp", "infisical", "aws", "doppler", "azure", "scaleway"]
 }

@@ -5,6 +5,7 @@ module.exports = {
         "../stories/blocks/*.stories.@(ts|tsx)",
         "../stories/charts/*.stories.@(ts|tsx)",
         "../stories/picto/*.stories.@(ts|tsx)",
+        "../stories/sds/*.stories.@(ts|tsx)",
     ],
     "addons": [
         "@storybook/addon-links",

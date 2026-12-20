@@ -25,10 +25,7 @@ export type TagProps = TagProps.Common &
     (TagProps.AsAnchor | TagProps.AsButton | TagProps.AsParagraph | TagProps.AsSpan);
 export namespace TagProps {
     export type HTMLElement =
-        | HTMLButtonElement
-        | HTMLAnchorElement
-        | HTMLParagraphElement
-        | HTMLSpanElement;
+        HTMLButtonElement | HTMLAnchorElement | HTMLParagraphElement | HTMLSpanElement;
 
     export type Common = {
         id?: string;
@@ -96,7 +93,7 @@ export namespace TagProps {
     };
 }
 
-/** @see <https://codegouvaor.github.io/react-ads/?path=/docs/components-tag> */
+/** @see <https://github.com/skygenesisenterprise/react-sds/?path=/docs/components-tag> */
 export const Tag = memo(
     forwardRef<TagProps.HTMLElement, TagProps>(
         // -- (lint hack) to keep same indent as before

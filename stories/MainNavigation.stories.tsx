@@ -3,11 +3,11 @@ import { Header } from "../dist/Header";
 import { sectionName } from "./sectionName";
 import { getStoryFactory } from "./getStory";
 import "./utils.css";
-import astoriaGouvImgUrl from "../src/assets/astoria-gouv.png";
+import sdsGouvImgUrl from "../src/assets/sds-brand-placeholder.svg";
 
 const identity = {
-    imgUrl: astoriaGouvImgUrl,
-    alt: "République d'Astoria",
+    imgUrl: sdsGouvImgUrl,
+    alt: "Sky Genesis Enterprise",
     institution: "Gouvernement"
 };
 
@@ -15,9 +15,9 @@ const { meta, getStory } = getStoryFactory({
     sectionName,
     "wrappedComponent": { "MainNavigation": Header },
     "description": `
-- [See source code](https://github.com/codegouvaor/react-ads/tree/main/src/MainNavigation)
+- [See source code](https://github.com/skygenesisenterprise/react-sds/tree/main/src/MainNavigation)
 
-This component isn't meant to be used directly but via the [\\<Header \\/\\>](https://codegouvaor.github.io/react-ads/?path=/docs/components-header)`,
+This component isn't meant to be used directly but via the [\\<Header \\/\\>](https://github.com/skygenesisenterprise/react-sds/?path=/docs/components-header)`,
     "argTypes": {
         "identity": {
             "control": { "type": null }

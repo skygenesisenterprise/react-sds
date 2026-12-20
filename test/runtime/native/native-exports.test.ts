@@ -8,8 +8,8 @@ import * as native from "../../../src/native";
 
 const projectRootDirPath = process.cwd();
 
-describe("ADS Native public API (exports)", () => {
-    it("provides the @codegouvaor/react-ads/native entry source", () => {
+describe("SDS Native public API (exports)", () => {
+    it("provides the @skygenesisenterprise/react-sds/native entry source", () => {
         // The subpath entry compiles to dist/native (published at the package
         // root as native/index.js); its source lives in src/native/index.ts.
         const indexPath = pathJoin(projectRootDirPath, "src", "native", "index.ts");
@@ -19,10 +19,10 @@ describe("ADS Native public API (exports)", () => {
         const indexSource = fs.readFileSync(indexPath).toString("utf8");
 
         // The entry is a thin aggregator of the token/theme/primitives/components layers.
-        expect(indexSource).toContain('./tokens');
-        expect(indexSource).toContain('./theme');
-        expect(indexSource).toContain('./primitives');
-        expect(indexSource).toContain('./components');
+        expect(indexSource).toContain("./tokens");
+        expect(indexSource).toContain("./theme");
+        expect(indexSource).toContain("./primitives");
+        expect(indexSource).toContain("./components");
     });
 
     it("exposes foundation primitives", () => {
@@ -38,7 +38,15 @@ describe("ADS Native public API (exports)", () => {
     });
 
     it("exposes form components", () => {
-        for (const name of ["Input", "TextArea", "Checkbox", "Radio", "RadioGroup", "Switch", "Select"]) {
+        for (const name of [
+            "Input",
+            "TextArea",
+            "Checkbox",
+            "Radio",
+            "RadioGroup",
+            "Switch",
+            "Select"
+        ]) {
             expect(native[name], `missing export ${name}`).toBeDefined();
         }
     });
@@ -76,9 +84,9 @@ describe("ADS Native public API (exports)", () => {
     });
 
     it("exposes the theme provider and tokens", () => {
-        expect(native.ADSProvider).toBeDefined();
-        expect(native.useADSTheme).toBeDefined();
-        expect(native.adsTokens).toBeDefined();
-        expect(native.defaultADSTokens).toBeDefined();
+        expect(native.SDSProvider).toBeDefined();
+        expect(native.useSDSTheme).toBeDefined();
+        expect(native.sdsTokens).toBeDefined();
+        expect(native.defaultSDSTokens).toBeDefined();
     });
 });

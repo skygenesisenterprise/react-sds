@@ -1,111 +1,83 @@
-# Contributing to ADS React (`@codegouvaor/react-ads`)
+# Contributing to SDS React (`@skygenesisenterprise/react-sds`)
 
-Hello friends 👋 — thank you for considering contributing to the official React
-implementation of the **Astoria Design System**.
+Thank you for considering contributing to the official React implementation of the **Sky Design System (SDS)** by **Sky Genesis Enterprise**.
 
-Everything here is developed in the open, for the digital services of the Republic of
-Astoria. Before anything else:
+Before opening a pull request:
 
--   Read [AUDIT.md](AUDIT.md) — the state of the codebase and what is still inherited from the
-    upstream French `react-dsfr` project. **Do not reintroduce French-government branding or
-    dependencies** unless it is part of a documented migration step.
--   Read [GOVERNANCE.md](GOVERNANCE.md) and [CODE_OF_CONDUCT-ish expectations](GOVERNANCE.md#code-of-conduct).
--   Check [the open issues](https://github.com/codegouvaor/react-ads/issues) and say what you
-    are working on before opening a PR.
+- Read [MIGRATION.md](./MIGRATION.md) for the current migration/rebrand state.
+- Read [GOVERNANCE.md](./Governance.md) and follow the project's community expectations.
+- Check [open issues](https://github.com/skygenesisenterprise/react-sds/issues) and comment on the one you plan to work on.
 
-## Setting up the development environment
+## Development setup
 
-Requirements: Node ≥ 18, `pnpm` (the repository is managed with pnpm — see
-`pnpm-lock.yaml`).
+Requirements: Node.js 18+ and pnpm (see `packageManager` in `package.json`).
 
 ```bash
-git clone https://github.com/codegouvaor/react-ads.git
-cd react-ads
+git clone https://github.com/skygenesisenterprise/react-sds.git
+cd react-sds
 pnpm install
 ```
 
 Useful commands:
 
-| Command                                 | Purpose                                                     |
-| --------------------------------------- | ----------------------------------------------------------- |
-| `pnpm build`                            | Generates the CSS-derived types/assets and compiles `dist/` |
-| `pnpm storybook`                        | Interactive documentation (dev server, port 6006)           |
-| `pnpm test`                             | Unit tests (vitest, `test/runtime/**`)                      |
-| `pnpm lint:check` / `pnpm format:check` | ESLint / Prettier verification                              |
-| `pnpm format`                           | Auto-format the codebase                                    |
+| Command             | Purpose                                          |
+| ------------------- | ------------------------------------------------ |
+| `pnpm build`        | Build generated assets/types and compile `dist/` |
+| `pnpm storybook`    | Run Storybook locally                            |
+| `pnpm test`         | Run unit/runtime tests (Vitest)                  |
+| `pnpm lint:check`   | Run ESLint checks                                |
+| `pnpm format:check` | Run Prettier checks                              |
+| `pnpm format`       | Format the codebase                              |
 
-> Storybook and the integration demo apps (`test/integration/*`) run against `dist/`, so run
-> `pnpm build` first (or keep `npx tsc -w -p src` running) when you change `src/`.
+> Storybook and integration demo apps consume `dist/`. Run `pnpm build` (or a watch build) when changing `src/`.
 
-## Where things live
+## Project layout
 
-| Path                                            | Content                                                                                                       |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `src/<Component>.tsx`                           | One module per component (subpath import: `@codegouvaor/react-ads/<Component>`)                               |
-| `src/ads/`                                      | ADS foundations: design token contracts (colors, typography, spacing, radius, elevation, motion, breakpoints) |
-| `src/fr/`                                       | Legacy token helpers + CSS-derived types (to be renamed with the ADS CSS layer — see MIGRATION.md)            |
-| `src/next-app-router/`, `src/next-pagesdir.tsx` | Next.js integration helpers                                                                                   |
-| `src/mui/`                                      | Optional MUI adaptation layer                                                                                 |
-| `src/bin/`                                      | CLI tools (`react-ads optimize-css`, `copy-static-assets`, …)                                                 |
-| `stories/<Component>.stories.tsx`               | Component documentation (Storybook)                                                                           |
-| `test/runtime/`                                 | Unit tests (vitest)                                                                                           |
-| `test/integration/`                             | Demo apps: CRA, Vite, Next.js Pages/App Router (dev only)                                                     |
+| Path                                            | Content                                                                                 |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `src/<Component>.tsx`                           | Component modules (subpath imports like `@skygenesisenterprise/react-sds/Button`)       |
+| `src/sds/`                                      | SDS foundations and design token contracts                                              |
+| `src/fr/`                                       | Legacy DSFR token helpers / CSS-derived types (kept for compatibility during migration) |
+| `src/next-app-router/`, `src/next-pagesdir.tsx` | Next.js integration helpers                                                             |
+| `src/native/`                                   | React Native / Expo foundation                                                          |
+| `src/bin/`                                      | CLI tools (`react-sds`, asset helpers)                                                  |
+| `stories/`                                      | Storybook stories                                                                       |
+| `test/runtime/`                                 | Runtime/unit tests                                                                      |
+| `test/integration/`                             | Integration demo apps (CRA, Vite, Next.js)                                              |
 
 ## Contribution guidelines
 
--   📣 **Say what you're doing**: open (or comment on) an issue and reference it from your PR.
--   🧩 **Prefer small PRs.** One logical change per PR is much easier to review and release.
--   🔗 **Use the link abstraction**: components that render links must use the component
-    returned by `getLink()` instead of `<a />`, so the library plays nice with all routing
-    libraries (see `src/Header` for an example).
--   🕹️ **Controlled _and_ uncontrolled**: when relevant, components should support being used
-    either controlled or uncontrolled (see `<Tabs />`).
--   🌎 **No hard-coded text in JSX**: use the i18n mechanism (`src/i18n.ts`) for built-in
-    strings, and register translations for the languages you add.
--   ♿ **Accessibility is first class** (target WCAG 2.2 AA): keyboard navigation, visible
-    focus, ARIA, labels. Document the a11y properties of the component in its story.
--   🎨 **Never hard-code visual values in components**: colors, spacing, radii etc. must come
-    from the token system (CSS custom properties / `src/ads`). If a value is missing, extend
-    the tokens — don't inline a color or a pixel value.
--   🧹 Keep the code consistent with the existing style: 4-space indentation, Prettier
-    (`pnpm format`), ESLint clean.
--   ✅ Add tests when you add behavior (`test/runtime/`), and run `pnpm test` before pushing.
+- **Discuss before large changes.** Open or comment on an issue first.
+- **Keep PRs focused.** One logical change per PR.
+- **Preserve compatibility.** Do not remove DSFR dependencies or rename `fr-*` classes unless a documented migration step requires it.
+- **Use the link abstraction** (`getLink()`) for components that render links.
+- **Support controlled and uncontrolled patterns** where relevant.
+- **No hard-coded user-facing strings** in components; use the i18n mechanism.
+- **Accessibility is required** (keyboard, focus, ARIA, labels; WCAG 2.2 AA target).
+- **Use tokens/foundations** instead of hard-coded visual values when possible.
+- **Add/update tests** for behavior changes (`pnpm test`).
 
 ## Component conventions
 
-Components live one-per-module in `src/`, exporting both a named export and a default
-export of the same name (`export const Alert = …; export default Alert;`). Re-export new
-generic components from `src/index.ts` (the root import) **unless** they require an optional
-dependency (MUI, charts, Next.js…).
+- One component per module in `src/`.
+- Export both named and default exports where the existing pattern does.
+- Re-export generic components from `src/index.ts` unless they require optional peer dependencies.
+- Keep Storybook stories up to date for public component changes.
 
-Storybook: each component has a story file (`stories/<Component>.stories.tsx`) covering
-variants, states and examples — keep the import instructions shown in stories up to date.
-
-## Linking your local copy into your own project
-
-To develop against your own app with a local build of the library:
+## Local linking
 
 ```bash
 pnpm build
-node scripts/link-in-external-project.js YOUR-PROJECT-ABSOLUTE-PATH
-# keep the compiler watching while you edit:
+node scripts/link-in-external-project.js /absolute/path/to/your-project
+# keep compiler watch running while editing:
 npx tsc -w -p src
 ```
 
-(For the integration demo apps under `test/integration/`, use `pnpm start-*` scripts, which
-build, link and launch each app.)
-
-## Working on the legacy stylesheet layer
-
-The CSS layer is still generated from `@gouvfr/dsfr` at build time (`scripts/build/`,
-`src/bin/`, `patches/`). If you need to change it, see [MIGRATION.md](MIGRATION.md) — the
-long-term direction is to replace it with ADS-generated stylesheets, not to patch DSFR
-further.
-
 ## Reporting issues
 
--   Bugs, feature requests, component gaps: [issues](https://github.com/codegouvaor/react-ads/issues)
-    (use the templates).
--   Security vulnerabilities: **do not** open a public issue — see [SECURITY.md](SECURITY.md).
+- Bugs / feature requests: [GitHub issues](https://github.com/skygenesisenterprise/react-sds/issues)
+- Security vulnerabilities: **do not** open a public issue. See [SECURITY.md](./SECURITY.md).
 
-Thank you very much ❤️
+## Upstream attribution
+
+This repository contains SDS rebrand work and also preserves upstream legal/historical attribution (including React DSFR and Etalab/DSFR origins) where applicable. Do not remove attribution notices required by upstream licenses.

@@ -1,14 +1,14 @@
 /**
- * ADS Native `Switch` (toggle).
+ * SDS Native `Switch` (toggle).
  *
- * Wraps the native React Native `Switch` with ADS theming and a guaranteed touch
+ * Wraps the native React Native `Switch` with SDS theming and a guaranteed touch
  * target for accessibility.
  */
 
 import * as React from "react";
 import { Pressable, Switch as RNSwitch, Text } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import { useADSTheme } from "../theme";
+import { useSDSTheme } from "../theme";
 
 export type SwitchProps = {
     value: boolean;
@@ -33,18 +33,21 @@ export function Switch(props: SwitchProps) {
         testID
     } = props;
 
-    const { colors, tokens } = useADSTheme();
+    const { colors, tokens } = useSDSTheme();
 
     const isDisabled = disabled === true;
 
-    const textLabel: string = typeof label === "string" ? label : accessibilityLabel ?? "";
+    const textLabel: string = typeof label === "string" ? label : (accessibilityLabel ?? "");
 
     const control = (
         <RNSwitch
             value={value}
             onValueChange={onValueChange}
             disabled={isDisabled}
-            trackColor={{ true: colors.primary, false: isDisabled ? colors.disabled : colors.input }}
+            trackColor={{
+                true: colors.primary,
+                false: isDisabled ? colors.disabled : colors.input
+            }}
             thumbColor={colors.surface}
             ios_backgroundColor={isDisabled ? colors.disabled : colors.input}
         />
@@ -61,7 +64,10 @@ export function Switch(props: SwitchProps) {
                 accessibilityLabel={accessibilityLabel ?? textLabel}
                 accessibilityHint={accessibilityHint}
                 hitSlop={8}
-                style={[{ minHeight: tokens.dimensions.touchTarget, justifyContent: "center" }, style]}
+                style={[
+                    { minHeight: tokens.dimensions.touchTarget, justifyContent: "center" },
+                    style
+                ]}
             >
                 {control}
             </Pressable>

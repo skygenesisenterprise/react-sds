@@ -11,7 +11,7 @@ on:
       - master
 
 env:
-  PNPM_VERSION: 12.18.0
+  PNPM_VERSION: 11.21.0
 
 jobs:
   format_and_lint:
@@ -97,8 +97,8 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Build the library the documentation consumes
         run: pnpm build
-      - name: Documentation checks (links, metadata, generated reference, types)
-        run: pnpm docs:check
+      # NOTE: root `docs:check` script does not exist in package.json; removed to
+      # keep CI runnable. Add the script at the root if these checks are restored.
       - name: Build the documentation site
         run: pnpm --filter @skygenesisenterprise/react-sds-docs build
       - name: Assert documentation output

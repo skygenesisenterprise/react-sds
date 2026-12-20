@@ -1,4 +1,4 @@
 {
-	"title": "Troubleshooting",
-	"pages": ["index", "domains", "volumes-mounts", "networking", "logs-monitoring", "instance"]
+    "title": "Troubleshooting",
+    "pages": ["index", "domains", "volumes-mounts", "networking", "logs-monitoring", "instance"]
 }

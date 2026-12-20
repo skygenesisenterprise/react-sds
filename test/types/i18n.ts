@@ -2,8 +2,8 @@ import { createComponentI18nApi } from "../../src/lib/i18n";
 import { assert } from "tsafe/assert";
 import type { Equals } from "tsafe";
 
-const { useTranslation, addSomeLegacyComponentTranslations } = createComponentI18nApi({
-    "componentName": "SomeLegacyComponent",
+const { useTranslation, addSomeDsfrComponentTranslations } = createComponentI18nApi({
+    "componentName": "SomeDsfrComponent",
     "frMessages": {
         /* spell-checker: disable */
 
@@ -14,7 +14,7 @@ const { useTranslation, addSomeLegacyComponentTranslations } = createComponentI1
     }
 });
 
-addSomeLegacyComponentTranslations({
+addSomeDsfrComponentTranslations({
     "lang": "en",
     "messages": {
         "do something": ({ what }) => {

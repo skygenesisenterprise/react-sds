@@ -1,6 +1,6 @@
 "use client";
 
 export * from "./mui";
-import { MuiSdsThemeProvider } from "./mui";
+import { MuiDsfrThemeProvider } from "./mui";
 export { useIsGov } from "./useIsGov";
-export default MuiSdsThemeProvider;
+export default MuiDsfrThemeProvider;

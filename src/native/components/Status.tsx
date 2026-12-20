@@ -1,12 +1,12 @@
 /**
- * SDS Native `Status` (dot + label indicator).
+ * ADS Native `Status` (dot + label indicator).
  */
 
 import * as React from "react";
 import { View, Text } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import { useSDSTheme } from "../theme";
-import type { SDSColorToken } from "../tokens";
+import { useADSTheme } from "../theme";
+import type { ADSColorToken } from "../tokens";
 
 export type StatusTone = "neutral" | "info" | "success" | "warning" | "error";
 
@@ -19,7 +19,7 @@ export type StatusProps = {
     testID?: string;
 };
 
-const TONE_COLOR: Record<StatusTone, SDSColorToken> = {
+const TONE_COLOR: Record<StatusTone, ADSColorToken> = {
     neutral: "muted",
     info: "info",
     success: "success",
@@ -28,9 +28,15 @@ const TONE_COLOR: Record<StatusTone, SDSColorToken> = {
 };
 
 export function Status(props: StatusProps) {
-    const { children, tone = "neutral", accessibilityLabel, style, testID } = props;
+    const {
+        children,
+        tone = "neutral",
+        accessibilityLabel,
+        style,
+        testID
+    } = props;
 
-    const { colors, tokens } = useSDSTheme();
+    const { colors, tokens } = useADSTheme();
 
     const dotColor = colors[TONE_COLOR[tone]];
 
@@ -39,9 +45,7 @@ export function Status(props: StatusProps) {
             testID={testID}
             accessible
             accessibilityRole="text"
-            accessibilityLabel={
-                accessibilityLabel ?? (typeof children === "string" ? children : undefined)
-            }
+            accessibilityLabel={accessibilityLabel ?? (typeof children === "string" ? children : undefined)}
             style={[
                 {
                     flexDirection: "row",

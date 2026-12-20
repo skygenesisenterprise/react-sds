@@ -48,7 +48,7 @@ export namespace SideMenuProps {
     }
 }
 
-/** @see <https://skygenesisenterprise.github.io/react-sds/?path=/docs/components-sidemenu> */
+/** @see <https://codegouvaor.github.io/react-ads/?path=/docs/components-sidemenu> */
 export const SideMenu = memo(
     forwardRef<HTMLDivElement, SideMenuProps>((props, ref) => {
         const {
@@ -149,8 +149,7 @@ export const SideMenu = memo(
                                                             // @ts-expect-error
                                                             <ComponentToUse
                                                                 aria-expanded={
-                                                                    (item.expandedByDefault ??
-                                                                    false)
+                                                                    item.expandedByDefault ?? false
                                                                         ? "true"
                                                                         : "false"
                                                                 }

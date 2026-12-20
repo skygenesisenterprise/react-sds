@@ -1,14 +1,14 @@
 /**
- * SDS Native `NavItem` — a navigation item (tab / nav row).
+ * ADS Native `NavItem` — a navigation item (tab / nav row).
  *
  * A graphical primitive only: actual navigation is delegated to the host app via
- * `onPress` (SDS is not a router).
+ * `onPress` (ADS is not a router).
  */
 
 import * as React from "react";
 import { Pressable, Text } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import { useSDSTheme } from "../theme";
+import { useADSTheme } from "../theme";
 import { Icon } from "../primitives";
 
 export type NavItemProps = {
@@ -40,7 +40,7 @@ export function NavItem(props: NavItemProps) {
         testID
     } = props;
 
-    const { colors, tokens } = useSDSTheme();
+    const { colors, tokens } = useADSTheme();
 
     const isActive = active === true;
     const isDisabled = disabled === true;

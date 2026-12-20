@@ -11,7 +11,7 @@ import { createComponentI18nApi } from "./i18n";
 import type { FrIconClassName, RiIconClassName } from "./fr/generatedFromCss/classNames";
 import { getIdentityAndHomeLinkProps } from "./zz_internal/identityAndHomeLinkProps";
 import type { HeaderProps } from "./Header";
-import "./assets/sge-identity.css";
+import "./assets/astoria-identity.css";
 import { typeGuard } from "tsafe/typeGuard";
 import { id } from "tsafe/id";
 
@@ -38,7 +38,7 @@ export type FooterProps = {
     };
     license?: ReactNode;
     /**
-     * The institutional identity of the Sky Genesis Enterprise (same prop as the one of the
+     * The institutional identity of the Republic of Astoria (same prop as the one of the
      * `<Header />`). If not provided, the identity of the `<Header />` will be used.
      * Be aware that if your Header is not used as a server component while the Footer is
      * you need to provide the identity to the Footer.
@@ -158,7 +158,7 @@ export namespace FooterProps {
     }
 }
 
-/** @see <https://skygenesisenterprise.github.io/react-sds/?path=/docs/components-footer> */
+/** @see <https://codegouvaor.github.io/react-ads/?path=/docs/components-footer> */
 export const Footer = memo(
     forwardRef<HTMLDivElement, FooterProps>((props, ref) => {
         const {
@@ -231,7 +231,7 @@ export const Footer = memo(
                             <div
                                 className={fr.cx(
                                     "fr-grid-row",
-                                    // "fr-grid-row--start", // why is this class used in legacy doc?
+                                    // "fr-grid-row--start", // why is this class used in dsfr doc?
                                     "fr-grid-row--gutters"
                                 )}
                             >
@@ -288,11 +288,14 @@ export const Footer = memo(
                                 const children =
                                     identity === undefined ? null : (
                                         <div
-                                            className={cx("sds-identity__footer", classes.identity)}
+                                            className={cx(
+                                                "ads-identity__footer",
+                                                classes.identity
+                                            )}
                                         >
                                             <img
                                                 className={cx(
-                                                    "sds-identity__img",
+                                                    "ads-identity__img",
                                                     classes.identityImg
                                                 )}
                                                 src={identity.imgUrl}
@@ -300,7 +303,7 @@ export const Footer = memo(
                                             />
                                             <span
                                                 className={cx(
-                                                    "sds-identity__institution",
+                                                    "ads-identity__institution",
                                                     classes.institution
                                                 )}
                                             >

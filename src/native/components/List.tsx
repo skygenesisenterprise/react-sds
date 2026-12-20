@@ -1,5 +1,5 @@
 /**
- * SDS Native `List` (vertical list of rows).
+ * ADS Native `List` (vertical list of rows).
  *
  * A thin, theme-aware wrapper over `FlatList` with an optional section header.
  */
@@ -7,10 +7,13 @@
 import * as React from "react";
 import { FlatList, View, Text } from "react-native";
 import type { FlatListProps, ViewStyle } from "react-native";
-import { useSDSTheme } from "../theme";
+import { useADSTheme } from "../theme";
 import { Divider } from "../primitives";
 
-export type ListProps<T> = Omit<FlatListProps<T>, "style" | "ItemSeparatorComponent"> & {
+export type ListProps<T> = Omit<
+    FlatListProps<T>,
+    "style" | "ItemSeparatorComponent"
+> & {
     /** Optional section title rendered above the list. */
     title?: string;
     /** Default true — hairline separators between rows. */
@@ -22,7 +25,7 @@ export type ListProps<T> = Omit<FlatListProps<T>, "style" | "ItemSeparatorCompon
 export function List<T>(props: ListProps<T>) {
     const { title, divided = true, style, contentContainerStyle, ...rest } = props;
 
-    const { colors, tokens } = useSDSTheme();
+    const { colors, tokens } = useADSTheme();
 
     return (
         <View style={[{ width: "100%" }, style]}>
@@ -45,7 +48,9 @@ export function List<T>(props: ListProps<T>) {
                 {...rest}
                 scrollEnabled={false}
                 ItemSeparatorComponent={
-                    divided ? () => <Divider orientation="horizontal" margin="none" /> : undefined
+                    divided
+                        ? () => <Divider orientation="horizontal" margin="none" />
+                        : undefined
                 }
                 contentContainerStyle={contentContainerStyle}
             />

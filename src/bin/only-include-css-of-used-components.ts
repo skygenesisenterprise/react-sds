@@ -1,30 +1,30 @@
 /**
- * This processing stage is run by `npx react-sds optimize-css`, after the icon CSS
+ * This processing stage is run by `npx react-ads optimize-css`, after the icon CSS
  * has been optimized.
- * It scans your codebase to find which react-sds components are used and rebuilds
- * the node_modules/@skygenesisenterprise/react-sds/legacy/legacy.css and legacy.min.css files
+ * It scans your codebase to find which react-ads components are used and rebuilds
+ * the node_modules/@codegouvaor/react-ads/dsfr/dsfr.css and dsfr.min.css files
  * with only the CSS of those components (plus the core, which is always included).
- * The public/legacy/legacy.min.css file is patched as well if applicable (not in Next.js for example).
+ * The public/dsfr/dsfr.min.css file is patched as well if applicable (not in Next.js for example).
  *
- * The trimmed stylesheets are rebuilt from the granular CSS files shipped by the legacy
- * (legacy/core/*, legacy/component/*, legacy/scheme/*) so no CSS rule is ever rewritten,
+ * The trimmed stylesheets are rebuilt from the granular CSS files shipped by the DSFR
+ * (dsfr/core/*, dsfr/component/*, dsfr/scheme/*) so no CSS rule is ever rewritten,
  * only whole components are included or excluded. This makes the output robust to
- * classes and attributes dynamically added by the legacy JavaScript (data-fr-js-*).
+ * classes and attributes dynamically added by the DSFR JavaScript (data-fr-js-*).
  *
  * Usage of a component is detected by:
- * - Imports of `@skygenesisenterprise/react-sds/<Component>` in your sources.
+ * - Imports of `@codegouvaor/react-ads/<Component>` in your sources.
  * - Usage of the component's CSS class names (e.g. "fr-table") in your sources,
- *   for when you use raw legacy classes without the React component.
+ *   for when you use raw DSFR classes without the React component.
  *
  * Stylesheets (.css, .scss...) are not scanned: class name detection is substring based,
  * so a single compiled bundle would mark every component as used.
  *
  * You can force the inclusion of components that the detection would miss by adding
  * to your package.json:
- * "react-sds": {
+ * "react-ads": {
  *     "additionalComponents": ["table", "Range"]
  * }
- * (values are legacy CSS component names or react-sds component names)
+ * (values are DSFR CSS component names or react-ads component names)
  *
  * There are three optional arguments that you can use:
  * - `--projectDir <path>` to specify the project directory. Default to the current working directory.
@@ -51,18 +51,18 @@ import { fnv1aHashToHex } from "./tools/fnv1aHashToHex";
 import { modifyHtmlHrefs } from "./tools/modifyHtmlHrefs";
 
 /**
- * The legacy CSS components (legacy/component/<name> directories), listed in the
- * order in which they are concatenated in the upstream legacy.css bundle.
+ * The DSFR CSS components (dsfr/component/<name> directories), listed in the
+ * order in which they are concatenated in the upstream dsfr.css bundle.
  * Preserving this order preserves the CSS cascade of the original stylesheet.
  *
  * The order is the order of first occurrence of each `component/<name>/main.scss`
  * in the `sources` of `@gouvfr/dsfr/dist/dsfr.main.css.map`. It is asserted against
- * the installed legacy in test/runtime/scripts/onlyIncludeUsedComponents/legacyComponentsCascadeOrder.test.ts
- * so that it can't silently drift on a legacy bump.
+ * the installed DSFR in test/runtime/scripts/onlyIncludeUsedComponents/dsfrComponentsCascadeOrder.test.ts
+ * so that it can't silently drift on a DSFR bump.
  * `radio` is the only component that has no `main.scss` upstream, its position is
  * taken from the first occurrence of any of its stylesheets (between notice and card).
  */
-export const LEGACY_COMPONENTS_CASCADE_ORDER = [
+export const DSFR_COMPONENTS_CASCADE_ORDER = [
     "upload",
     "range",
     "accordion",
@@ -104,25 +104,24 @@ export const LEGACY_COMPONENTS_CASCADE_ORDER = [
     "consent",
     "follow",
     "password",
-    "display",
     "translate",
     "table",
     "transcription",
     "header"
 ] as const;
 
-export type LegacyComponentName = (typeof LEGACY_COMPONENTS_CASCADE_ORDER)[number];
+export type DsfrComponentName = (typeof DSFR_COMPONENTS_CASCADE_ORDER)[number];
 
 /**
- * Map from react-sds module (the `@skygenesisenterprise/react-sds/<moduleId>` import subpath)
- * to the legacy CSS components its markup depends on, transitive dependencies included
+ * Map from react-ads module (the `@codegouvaor/react-ads/<moduleId>` import subpath)
+ * to the DSFR CSS components its markup depends on, transitive dependencies included
  * (e.g. the Header renders a navigation, a search bar and a modal on mobile).
  * When in doubt a dependency is included: too much CSS is only a size cost,
  * not enough CSS is a rendering bug.
  * Modules that do not appear here and are not known non-component modules trigger
  * a fail-safe: every component is included.
  */
-export const REACT_LEGACY_MODULE_TO_LEGACY_COMPONENTS: Record<string, LegacyComponentName[]> = {
+export const REACT_DSFR_MODULE_TO_DSFR_COMPONENTS: Record<string, DsfrComponentName[]> = {
     "Accordion": ["accordion"],
     "Alert": ["alert", "link", "button"],
     "Badge": ["badge"],
@@ -186,11 +185,11 @@ export const REACT_LEGACY_MODULE_TO_LEGACY_COMPONENTS: Record<string, LegacyComp
 };
 
 /**
- * The stylesheet a legacy component ships under `component/<name>/<name>.<ext>`, by order of
+ * The stylesheet a DSFR component ships under `component/<name>/<name>.<ext>`, by order of
  * preference. Not every component has every variant: `download` for instance only ships
  * `download.css` and `download.min.css`, no `.main.` ones.
  */
-export const LEGACY_COMPONENT_CSS_FILE_EXTENSIONS = [
+export const DSFR_COMPONENT_CSS_FILE_EXTENSIONS = [
     "main.min.css",
     "min.css",
     "main.css",
@@ -198,7 +197,7 @@ export const LEGACY_COMPONENT_CSS_FILE_EXTENSIONS = [
 ] as const;
 
 /**
- * CSS class name prefixes that reveal a direct usage of a legacy component in the
+ * CSS class name prefixes that reveal a direct usage of a DSFR component in the
  * sources (when raw fr-* classes are used without importing the React component).
  * Substring matching is intentional and fail-safe: matching too much only means
  * including a component's CSS that may not be needed.
@@ -206,10 +205,10 @@ export const LEGACY_COMPONENT_CSS_FILE_EXTENSIONS = [
  * A prefix only belongs here if it opens a selector in that component's own stylesheet.
  * A class that the component merely *styles as a descendant* is not a usage signal: its
  * base rules live elsewhere (usually in the always included core), so detecting on it
- * pulls the whole component in for nothing. legacyComponentDetectionClassPrefixes.test.ts
+ * pulls the whole component in for nothing. dsfrComponentDetectionClassPrefixes.test.ts
  * re-derives this rule against the installed @gouvfr/dsfr.
  */
-export const LEGACY_COMPONENT_DETECTION_CLASS_PREFIXES: Record<LegacyComponentName, string[]> = {
+export const DSFR_COMPONENT_DETECTION_CLASS_PREFIXES: Record<DsfrComponentName, string[]> = {
     "accordion": ["fr-accordion"],
     "alert": ["fr-alert"],
     "badge": ["fr-badge"],
@@ -224,10 +223,6 @@ export const LEGACY_COMPONENT_DETECTION_CLASS_PREFIXES: Record<LegacyComponentNa
     // live in the always included core, and every rule content.css has for them is
     // scoped under .fr-content-media, which is already the prefix detected here.
     "content": ["fr-content-media"],
-    // `display` styles `.fr-display` only as a descendant of `.fr-fieldset__element`
-    // (a form layout helper), so no class prefix earns a place here: the component
-    // is reached through imports. See legacyComponentDetectionClassPrefixes.test.ts.
-    "display": [],
     "download": ["fr-download"],
     "follow": ["fr-follow"],
     "footer": ["fr-footer"],
@@ -265,18 +260,18 @@ export const LEGACY_COMPONENT_DETECTION_CLASS_PREFIXES: Record<LegacyComponentNa
 };
 
 /**
- * react-sds modules that are known not to render any legacy component markup
+ * react-ads modules that are known not to render any DSFR component markup
  * (hooks, utilities, integration helpers, assets...).
  */
 const NON_COMPONENT_MODULE_IDS = new Set<string>([
-    // SDS foundations (design tokens, BackToTop bubble): no legacy component markup
+    // ADS foundations (design tokens, BackToTop bubble): no DSFR component markup
     // (BackToTop only uses an icon glyph from the always-included icon font).
-    "sds",
+    "ads",
     "BackToTop",
-    // SDS CSS foundation stylesheets (styles/*): the SDS layer replaces legacy,
-    // it never renders legacy component markup.
+    // ADS CSS foundation stylesheets (styles/*): the ADS layer replaces DSFR,
+    // it never renders DSFR component markup.
     "styles",
-    // SDS Native (native/*): React Native implementation — no legacy markup, and
+    // ADS Native (native/*): React Native implementation — no DSFR markup, and
     // must never be pulled into the web CSS optimizer.
     "native",
     "fr",
@@ -290,7 +285,7 @@ const NON_COMPONENT_MODULE_IDS = new Set<string>([
     "assets",
     "favicon",
     "main.css",
-    "legacy.css",
+    "dsfr.css",
     "next-appdir",
     "next-app-router",
     "next-pagesdir",
@@ -300,15 +295,15 @@ const NON_COMPONENT_MODULE_IDS = new Set<string>([
     "useIsDark",
     "getHtmlAttributes",
     "zz_internal",
-    // SDS Discord integration (discord/*): server-only, never rendered as web
+    // ADS Discord integration (discord/*): server-only, never rendered as web
     // markup — must never be pulled into the web CSS optimizer.
     "discord"
 ]);
 
 /**
  * Regexes matching the specifier of an actual import statement.
- * Matching any textual occurrence of "@skygenesisenterprise/react-sds/..." instead would
- * pick up urls and comments (a link to https://www.npmjs.com/package/@skygenesisenterprise/react-sds/v/1.32.5
+ * Matching any textual occurrence of "@codegouvaor/react-ads/..." instead would
+ * pick up urls and comments (a link to https://www.npmjs.com/package/@codegouvaor/react-ads/v/1.32.5
  * would resolve to the unknown module "v" and trigger the include-everything fail-safe).
  */
 const IMPORT_SPECIFIER_REGEXES = [
@@ -322,21 +317,21 @@ const IMPORT_SPECIFIER_REGEXES = [
     /@import\s+(?:url\(\s*)?["'`]([^"'`\n]+)["'`]/g
 ];
 
-const REACT_LEGACY_PACKAGE_NAME = "@skygenesisenterprise/react-sds";
+const REACT_DSFR_PACKAGE_NAME = "@codegouvaor/react-ads";
 
 /**
- * Module id produced when a file imports the package root (`@skygenesisenterprise/react-sds`,
+ * Module id produced when a file imports the package root (`@codegouvaor/react-ads`,
  * no subpath). The root entry re-exports every generic component, so a root import does
  * not tell which components are used: the caller falls back to including every component.
  */
-export const ROOT_IMPORT_MODULE_ID = REACT_LEGACY_PACKAGE_NAME;
+export const ROOT_IMPORT_MODULE_ID = REACT_DSFR_PACKAGE_NAME;
 
-export function getReactLegacyImportedModuleIds(params: { rawFileContent: string }): string[] {
+export function getReactDsfrImportedModuleIds(params: { rawFileContent: string }): string[] {
     const { rawFileContent } = params;
 
     const moduleIds = new Set<string>();
 
-    if (!rawFileContent.includes(REACT_LEGACY_PACKAGE_NAME)) {
+    if (!rawFileContent.includes(REACT_DSFR_PACKAGE_NAME)) {
         return [];
     }
 
@@ -347,7 +342,7 @@ export function getReactLegacyImportedModuleIds(params: { rawFileContent: string
     );
 
     for (const importSpecifier of importSpecifiers) {
-        if (importSpecifier === REACT_LEGACY_PACKAGE_NAME) {
+        if (importSpecifier === REACT_DSFR_PACKAGE_NAME) {
             // Importing the package root can pull any of the components re-exported from
             // src/index.ts: the import itself does not tell which ones are used.
             moduleIds.add(ROOT_IMPORT_MODULE_ID);
@@ -355,11 +350,11 @@ export function getReactLegacyImportedModuleIds(params: { rawFileContent: string
             continue;
         }
 
-        if (!importSpecifier.startsWith(`${REACT_LEGACY_PACKAGE_NAME}/`)) {
+        if (!importSpecifier.startsWith(`${REACT_DSFR_PACKAGE_NAME}/`)) {
             continue;
         }
 
-        const subpath = importSpecifier.slice(`${REACT_LEGACY_PACKAGE_NAME}/`.length);
+        const subpath = importSpecifier.slice(`${REACT_DSFR_PACKAGE_NAME}/`.length);
 
         const segments = subpath
             .replace(/\.(?:js|mjs|cjs|ts|tsx|jsx)$/, "")
@@ -375,7 +370,7 @@ export function getReactLegacyImportedModuleIds(params: { rawFileContent: string
                 switch (segments[0]) {
                     case "blocks":
                         return segments.slice(0, 2).join("/");
-                    case "legacy":
+                    case "dsfr":
                         return segments.slice(0, 3).join("/");
                     default:
                         return segments[0];
@@ -387,42 +382,42 @@ export function getReactLegacyImportedModuleIds(params: { rawFileContent: string
     return Array.from(moduleIds);
 }
 
-export function resolveModuleIdToLegacyComponents(params: {
+export function resolveModuleIdToDsfrComponents(params: {
     moduleId: string;
-}): LegacyComponentName[] | undefined {
+}): DsfrComponentName[] | undefined {
     const { moduleId } = params;
 
-    direct_import_of_a_legacy_component_stylesheet: {
-        const match = moduleId.match(/^legacy\/component\/([^/]+)/);
+    direct_import_of_a_dsfr_component_stylesheet: {
+        const match = moduleId.match(/^dsfr\/component\/([^/]+)/);
 
         if (match === null) {
-            break direct_import_of_a_legacy_component_stylesheet;
+            break direct_import_of_a_dsfr_component_stylesheet;
         }
 
-        const legacyComponent = LEGACY_COMPONENTS_CASCADE_ORDER.find(
+        const dsfrComponent = DSFR_COMPONENTS_CASCADE_ORDER.find(
             componentName => componentName === match[1]
         );
 
-        return legacyComponent === undefined ? undefined : [legacyComponent];
+        return dsfrComponent === undefined ? undefined : [dsfrComponent];
     }
 
-    if (moduleId.startsWith("legacy/")) {
+    if (moduleId.startsWith("dsfr/")) {
         return [];
     }
 
     {
-        const legacyComponents = REACT_LEGACY_MODULE_TO_LEGACY_COMPONENTS[moduleId.split("/")[0]];
+        const dsfrComponents = REACT_DSFR_MODULE_TO_DSFR_COMPONENTS[moduleId.split("/")[0]];
 
-        if (legacyComponents !== undefined) {
-            return legacyComponents;
+        if (dsfrComponents !== undefined) {
+            return dsfrComponents;
         }
     }
 
     {
-        const legacyComponents = REACT_LEGACY_MODULE_TO_LEGACY_COMPONENTS[moduleId];
+        const dsfrComponents = REACT_DSFR_MODULE_TO_DSFR_COMPONENTS[moduleId];
 
-        if (legacyComponents !== undefined) {
-            return legacyComponents;
+        if (dsfrComponents !== undefined) {
+            return dsfrComponents;
         }
     }
 
@@ -432,30 +427,30 @@ export function resolveModuleIdToLegacyComponents(params: {
         return [];
     }
 
-    // A component this script does not know about (newer react-sds version?),
+    // A component this script does not know about (newer react-ads version?),
     // or a new non-component module missing from NON_COMPONENT_MODULE_IDS.
     return undefined;
 }
 
-export function detectLegacyComponentsFromClassNames(params: {
+export function detectDsfrComponentsFromClassNames(params: {
     rawFileContent: string;
-}): LegacyComponentName[] {
+}): DsfrComponentName[] {
     const { rawFileContent } = params;
 
     if (!rawFileContent.includes("fr-")) {
         return [];
     }
 
-    return Object.entries(LEGACY_COMPONENT_DETECTION_CLASS_PREFIXES)
+    return Object.entries(DSFR_COMPONENT_DETECTION_CLASS_PREFIXES)
         .filter(([, classPrefixes]) =>
             classPrefixes.some(classPrefix => rawFileContent.includes(classPrefix))
         )
-        .map(([componentName]) => componentName as LegacyComponentName);
+        .map(([componentName]) => componentName as DsfrComponentName);
 }
 
 export function rewriteCssRelativeUrls(params: {
     rawCssCode: string;
-    /** Posix style, relative to the legacy directory, e.g. "component/header" */
+    /** Posix style, relative to the dsfr directory, e.g. "component/header" */
     cssFileRelativeDirPath: string;
 }): string {
     const { rawCssCode, cssFileRelativeDirPath } = params;
@@ -486,7 +481,7 @@ export function rewriteCssRelativeUrls(params: {
 
 /**
  * The assets (fonts, icons, artwork...) referenced by a stylesheet whose url()
- * have already been rewritten relative to the legacy directory root by
+ * have already been rewritten relative to the dsfr directory root by
  * rewriteCssRelativeUrls(). Absolute and data: urls are skipped.
  */
 export function getReferencedAssetRelativePaths(params: { rawCssCode: string }): string[] {
@@ -530,24 +525,24 @@ export function patchCoreCssCodeForCompatWithMui(params: { rawCssCode: string })
         );
 }
 
-export function generateLegacyCssCode(params: {
-    legacyComponents: string[];
+export function generateDsfrCssCode(params: {
+    dsfrComponents: string[];
     isMinified: boolean;
-    /** Returns the raw code of a file within the legacy directory, undefined if it does not exist */
-    readLegacyFile: (fileRelativePath: string) => string | undefined;
+    /** Returns the raw code of a file within the dsfr directory, undefined if it does not exist */
+    readDsfrFile: (fileRelativePath: string) => string | undefined;
 }): string {
-    const { legacyComponents, isMinified, readLegacyFile } = params;
+    const { dsfrComponents, isMinified, readDsfrFile } = params;
 
-    const sortedLegacyComponents = [
-        ...LEGACY_COMPONENTS_CASCADE_ORDER.filter(componentName =>
-            legacyComponents.includes(componentName)
+    const sortedDsfrComponents = [
+        ...DSFR_COMPONENTS_CASCADE_ORDER.filter(componentName =>
+            dsfrComponents.includes(componentName)
         ),
         // Fail-safe for component directories unknown to this script
-        // (newer legacy version): appended in alphabetical order.
-        ...legacyComponents
+        // (newer DSFR version): appended in alphabetical order.
+        ...dsfrComponents
             .filter(
                 componentName =>
-                    !LEGACY_COMPONENTS_CASCADE_ORDER.includes(componentName as LegacyComponentName)
+                    !DSFR_COMPONENTS_CASCADE_ORDER.includes(componentName as DsfrComponentName)
             )
             .sort()
     ];
@@ -560,7 +555,7 @@ export function generateLegacyCssCode(params: {
         return [
             ["core", "core"],
             ["scheme", "scheme"],
-            ...sortedLegacyComponents.map(componentName => [
+            ...sortedDsfrComponents.map(componentName => [
                 `component/${componentName}`,
                 componentName
             ])
@@ -570,7 +565,7 @@ export function generateLegacyCssCode(params: {
                     dirRelativePath,
                     basename
                 )) {
-                    const rawCssCode = readLegacyFile(fileRelativePath);
+                    const rawCssCode = readDsfrFile(fileRelativePath);
 
                     if (rawCssCode === undefined) {
                         continue;
@@ -605,11 +600,11 @@ export function generateLegacyCssCode(params: {
 
     assert(
         cssChunks.length !== 0,
-        "Can't find the granular legacy stylesheets to rebuild legacy.css from"
+        "Can't find the granular DSFR stylesheets to rebuild dsfr.css from"
     );
 
     return [
-        `/*! legacy stylesheet rebuilt by react-sds optimize-css, components: ${sortedLegacyComponents.join(
+        `/*! DSFR stylesheet rebuilt by react-ads optimize-css, components: ${sortedDsfrComponents.join(
             ", "
         )} */`,
         ...cssChunks.map(({ dirRelativePath, rawCssCode }) => {
@@ -635,14 +630,14 @@ export function generateLegacyCssCode(params: {
 type CommandContext = {
     projectDirPath: string;
     srcFilePaths: string[];
-    legacyDirPath: string;
+    dsfrDirPath: string;
     spaParams:
         | {
-              legacyDirPath_static: string;
-              // Undefined whenever public/legacy exists but no index.html was found to add
+              dsfrDirPath_static: string;
+              // Undefined whenever public/dsfr exists but no index.html was found to add
               // a cache busting query parameter to: a monorepo invoked with --projectDir
               // where the html is not where either branch looks, a project that used to be
-              // a Vite/CRA app and lost its index.html, or a public/legacy that was committed
+              // a Vite/CRA app and lost its index.html, or a public/dsfr that was committed
               // or restored by other means. Not reachable through copy-static-assets: it
               // asserts "Can't locate your index.html file." before creating anything.
               htmlFilePath: string | undefined;
@@ -652,7 +647,7 @@ type CommandContext = {
     isStrict: boolean;
 };
 
-const SGE_PACKAGE_NAME: string = JSON.parse(
+const CODEGOUV_REACT_DSFR: string = JSON.parse(
     fs.readFileSync(pathJoin(getProjectRoot(), "package.json")).toString("utf8")
 )["name"];
 
@@ -682,7 +677,7 @@ async function getCommandContext(args: string[]): Promise<CommandContext | undef
 
         const packageJson = JSON.parse((await readFile(packageJsonFilePath)).toString("utf8"));
 
-        if (packageJson["name"] !== SGE_PACKAGE_NAME) {
+        if (packageJson["name"] !== CODEGOUV_REACT_DSFR) {
             break special_case_for_our_storybook;
         }
 
@@ -700,7 +695,7 @@ async function getCommandContext(args: string[]): Promise<CommandContext | undef
         );
 
         const doesExist = await existsAsync(
-            pathJoin(...[nodeModulesDirPath, ...SGE_PACKAGE_NAME.split("/")])
+            pathJoin(...[nodeModulesDirPath, ...CODEGOUV_REACT_DSFR.split("/")])
         );
 
         if (!doesExist) {
@@ -710,25 +705,22 @@ async function getCommandContext(args: string[]): Promise<CommandContext | undef
         return nodeModulesDirPath;
     })(0);
 
-    const legacyDirPath = pathJoin(
-        ...[nodeModulesDirPath, ...SGE_PACKAGE_NAME.split("/"), "dist", "legacy"]
+    const dsfrDirPath = pathJoin(
+        ...[nodeModulesDirPath, ...CODEGOUV_REACT_DSFR.split("/"), "dsfr"]
     );
 
-    const legacyDirPath_static = await (async () => {
-        const legacyDirPath_static = pathJoin(
-            await readPublicDirPath({ projectDirPath }),
-            "legacy"
-        );
+    const dsfrDirPath_static = await (async () => {
+        const dsfrDirPath_static = pathJoin(await readPublicDirPath({ projectDirPath }), "dsfr");
 
-        if (!(await existsAsync(legacyDirPath_static))) {
+        if (!(await existsAsync(dsfrDirPath_static))) {
             return undefined;
         }
 
-        return legacyDirPath_static;
+        return dsfrDirPath_static;
     })();
 
     const htmlFilePath = await (async () => {
-        if (legacyDirPath_static === undefined) {
+        if (dsfrDirPath_static === undefined) {
             return undefined;
         }
 
@@ -743,7 +735,7 @@ async function getCommandContext(args: string[]): Promise<CommandContext | undef
         }
 
         cra: {
-            const filePath = pathJoin(pathDirname(legacyDirPath_static), "index.html");
+            const filePath = pathJoin(pathDirname(dsfrDirPath_static), "index.html");
 
             if (!fs.existsSync(filePath)) {
                 break cra;
@@ -778,11 +770,9 @@ async function getCommandContext(args: string[]): Promise<CommandContext | undef
                     }
 
                     if (
-                        await existsAsync(
-                            pathJoin(projectDirPath, relativeDirPath, "legacy.min.css")
-                        )
+                        await existsAsync(pathJoin(projectDirPath, relativeDirPath, "dsfr.min.css"))
                     ) {
-                        // We don't want to search in public/legacy
+                        // We don't want to search in public/dsfr
                         return false;
                     }
 
@@ -820,8 +810,8 @@ async function getCommandContext(args: string[]): Promise<CommandContext | undef
                             return false;
                         }
 
-                        if (parsedPackageJson["name"] === SGE_PACKAGE_NAME) {
-                            // Scanning react-sds's own sources would mark every component as used.
+                        if (parsedPackageJson["name"] === CODEGOUV_REACT_DSFR) {
+                            // Scanning react-ads's own sources would mark every component as used.
                             return false;
                         }
 
@@ -837,7 +827,11 @@ async function getCommandContext(args: string[]): Promise<CommandContext | undef
                             return false;
                         }
 
-                        for (const packageName of [SGE_PACKAGE_NAME, "@gouvfr/dsfr"]) {
+                        for (const packageName of [
+                            CODEGOUV_REACT_DSFR,
+                            "@gouvfr/dsfr",
+                            "@dataesr/react-ads"
+                        ]) {
                             if (
                                 Object.keys({
                                     ...parsedPackageJson["dependencies"],
@@ -872,10 +866,10 @@ async function getCommandContext(args: string[]): Promise<CommandContext | undef
         .flat()
         .filter(
             filePath =>
-                // NOTE: Stylesheets are deliberately not scanned: detectLegacyComponentsFromClassNames()
+                // NOTE: Stylesheets are deliberately not scanned: detectDsfrComponentsFromClassNames()
                 // does substring matching, so a single compiled bundle (a leftover out/, a
-                // dependency shipping the legacy) would mark every component as used.
-                // Use "react-sds"."additionalComponents" in your package.json for the
+                // dependency shipping the DSFR) would mark every component as used.
+                // Use "react-ads"."additionalComponents" in your package.json for the
                 // components you only reference from a stylesheet.
                 ["tsx", "jsx", "js", "ts", "mdx", "html", "htm", "svelte", "vue"].find(ext =>
                     filePath.endsWith(`.${ext}`)
@@ -885,14 +879,14 @@ async function getCommandContext(args: string[]): Promise<CommandContext | undef
     return {
         projectDirPath,
         srcFilePaths,
-        legacyDirPath,
+        dsfrDirPath,
         "spaParams": (() => {
-            if (legacyDirPath_static === undefined) {
+            if (dsfrDirPath_static === undefined) {
                 return undefined;
             }
 
             return {
-                legacyDirPath_static,
+                dsfrDirPath_static,
                 htmlFilePath
             };
         })(),
@@ -910,27 +904,27 @@ export async function main(args: string[]) {
 
     const log = commandContext.isSilent ? undefined : console.log;
 
-    const componentsDirPath = pathJoin(commandContext.legacyDirPath, "component");
+    const componentsDirPath = pathJoin(commandContext.dsfrDirPath, "component");
 
     if (!fs.existsSync(componentsDirPath)) {
         assert(
             false,
             [
-                `Can't find the granular legacy stylesheets in ${componentsDirPath},`,
-                `is your installation of ${SGE_PACKAGE_NAME} complete?`
+                `Can't find the granular DSFR stylesheets in ${componentsDirPath},`,
+                `is your installation of ${CODEGOUV_REACT_DSFR} complete?`
             ].join(" ")
         );
     }
 
-    const availableLegacyComponents = fs
+    const availableDsfrComponents = fs
         .readdirSync(componentsDirPath, { "withFileTypes": true })
         .filter(dirent => dirent.isDirectory())
         .map(dirent => dirent.name)
         .filter(componentName =>
-            LEGACY_COMPONENT_CSS_FILE_EXTENSIONS.some(ext =>
+            DSFR_COMPONENT_CSS_FILE_EXTENSIONS.some(ext =>
                 fs.existsSync(
                     pathJoin(
-                        commandContext.legacyDirPath,
+                        commandContext.dsfrDirPath,
                         "component",
                         componentName,
                         `${componentName}.${ext}`
@@ -939,7 +933,7 @@ export async function main(args: string[]) {
             )
         );
 
-    const usedLegacyComponents = new Set<string>();
+    const usedDsfrComponents = new Set<string>();
 
     let doIncludeAllComponents = false;
 
@@ -947,15 +941,15 @@ export async function main(args: string[]) {
         commandContext.srcFilePaths.map(async srcFilePath => {
             const rawFileContent = (await readFile(srcFilePath)).toString("utf8");
 
-            for (const moduleId of getReactLegacyImportedModuleIds({ rawFileContent })) {
+            for (const moduleId of getReactDsfrImportedModuleIds({ rawFileContent })) {
                 if (moduleId === ROOT_IMPORT_MODULE_ID) {
                     console.warn(
                         [
-                            `[react-sds] "${moduleId}" (no subpath) is imported in`,
+                            `[react-ads] "${moduleId}" (no subpath) is imported in`,
                             `${pathRelative(process.cwd(), srcFilePath)}:`,
                             `a root import does not tell which components are used, so no CSS`,
                             `is trimmed at all for this run. Prefer importing components from`,
-                            `their subpath (e.g. "${REACT_LEGACY_PACKAGE_NAME}/Button") to keep`,
+                            `their subpath (e.g. "${REACT_DSFR_PACKAGE_NAME}/Button") to keep`,
                             `the CSS optimization effective.`
                         ].join(" ")
                     );
@@ -965,17 +959,17 @@ export async function main(args: string[]) {
                     continue;
                 }
 
-                const legacyComponents = resolveModuleIdToLegacyComponents({ moduleId });
+                const dsfrComponents = resolveModuleIdToDsfrComponents({ moduleId });
 
-                if (legacyComponents === undefined) {
+                if (dsfrComponents === undefined) {
                     // NOTE: Deliberately not routed through log?.(), --silent must not hide
                     // the fact that the optimization has been disabled for this run.
                     console.warn(
                         [
-                            `[react-sds] Unknown react-sds module "${moduleId}" imported in`,
+                            `[react-ads] Unknown react-ads module "${moduleId}" imported in`,
                             `${pathRelative(process.cwd(), srcFilePath)}:`,
                             `no CSS is trimmed at all for this run, every component is included.`,
-                            `Please report it: https://github.com/skygenesisenterprise/react-sds/issues`
+                            `Please report it: https://github.com/codegouvaor/react-ads/issues`
                         ].join(" ")
                     );
 
@@ -984,17 +978,17 @@ export async function main(args: string[]) {
                     continue;
                 }
 
-                if (legacyComponents.length === 0) {
+                if (dsfrComponents.length === 0) {
                     continue;
                 }
 
                 log?.(`Found import of ${moduleId} in ${pathRelative(process.cwd(), srcFilePath)}`);
 
-                legacyComponents.forEach(componentName => usedLegacyComponents.add(componentName));
+                dsfrComponents.forEach(componentName => usedDsfrComponents.add(componentName));
             }
 
-            for (const componentName of detectLegacyComponentsFromClassNames({ rawFileContent })) {
-                if (usedLegacyComponents.has(componentName)) {
+            for (const componentName of detectDsfrComponentsFromClassNames({ rawFileContent })) {
+                if (usedDsfrComponents.has(componentName)) {
                     continue;
                 }
 
@@ -1005,7 +999,7 @@ export async function main(args: string[]) {
                     )}`
                 );
 
-                usedLegacyComponents.add(componentName);
+                usedDsfrComponents.add(componentName);
             }
         })
     );
@@ -1017,23 +1011,23 @@ export async function main(args: string[]) {
             break additional_components_from_package_json;
         }
 
-        const reactLegacyConfig: unknown = JSON.parse(
+        const reactDsfrConfig: unknown = JSON.parse(
             (await readFile(packageJsonFilePath)).toString("utf8")
-        )["react-sds"];
+        )["react-ads"];
 
         const additionalComponents: unknown =
-            reactLegacyConfig === null || typeof reactLegacyConfig !== "object"
+            reactDsfrConfig === null || typeof reactDsfrConfig !== "object"
                 ? undefined
-                : (reactLegacyConfig as Record<string, unknown>)["additionalComponents"];
+                : (reactDsfrConfig as Record<string, unknown>)["additionalComponents"];
 
         if (additionalComponents === undefined) {
-            if (reactLegacyConfig !== null && typeof reactLegacyConfig === "object") {
+            if (reactDsfrConfig !== null && typeof reactDsfrConfig === "object") {
                 // A typo in the key would otherwise silently disable the escape hatch.
                 console.warn(
                     [
-                        `[react-sds] The "react-sds" entry of your package.json has no`,
+                        `[react-ads] The "react-ads" entry of your package.json has no`,
                         `"additionalComponents" key, is it a typo? Found:`,
-                        `${Object.keys(reactLegacyConfig as Record<string, unknown>).join(", ")}`
+                        `${Object.keys(reactDsfrConfig as Record<string, unknown>).join(", ")}`
                     ].join(" ")
                 );
             }
@@ -1044,21 +1038,21 @@ export async function main(args: string[]) {
         assert(
             Array.isArray(additionalComponents) &&
                 additionalComponents.every((value): value is string => typeof value === "string"),
-            'Malformed "react-sds"."additionalComponents" in package.json, expected an array of strings'
+            'Malformed "react-ads"."additionalComponents" in package.json, expected an array of strings'
         );
 
         for (const additionalComponent of additionalComponents) {
-            const legacyComponents =
-                REACT_LEGACY_MODULE_TO_LEGACY_COMPONENTS[additionalComponent] ??
-                (availableLegacyComponents.includes(additionalComponent)
+            const dsfrComponents =
+                REACT_DSFR_MODULE_TO_DSFR_COMPONENTS[additionalComponent] ??
+                (availableDsfrComponents.includes(additionalComponent)
                     ? [additionalComponent]
                     : undefined);
 
-            if (legacyComponents === undefined) {
+            if (dsfrComponents === undefined) {
                 console.warn(
                     [
-                        `[react-sds] Unknown component "${additionalComponent}" in`,
-                        `"react-sds"."additionalComponents" of your package.json:`,
+                        `[react-ads] Unknown component "${additionalComponent}" in`,
+                        `"react-ads"."additionalComponents" of your package.json:`,
                         `no CSS is trimmed at all for this run, every component is included.`
                     ].join(" ")
                 );
@@ -1068,13 +1062,13 @@ export async function main(args: string[]) {
                 continue;
             }
 
-            if (legacyComponents.length === 0) {
+            if (dsfrComponents.length === 0) {
                 // Reporting "Including <X>" here would be the exact opposite of what happens,
                 // and this escape hatch is precisely what one reaches for when something is unstyled.
                 console.warn(
                     [
-                        `[react-sds] "${additionalComponent}" of`,
-                        `"react-sds"."additionalComponents" maps to no legacy stylesheet,`,
+                        `[react-ads] "${additionalComponent}" of`,
+                        `"react-ads"."additionalComponents" maps to no DSFR stylesheet,`,
                         `nothing was added.`,
                         ...(additionalComponent === "Chart"
                             ? [`The Chart CSS comes from the @gouvfr/dsfr-chart package.`]
@@ -1087,17 +1081,17 @@ export async function main(args: string[]) {
 
             log?.(`Including ${additionalComponent} (from package.json additionalComponents)`);
 
-            legacyComponents.forEach(componentName => usedLegacyComponents.add(componentName));
+            dsfrComponents.forEach(componentName => usedDsfrComponents.add(componentName));
         }
     }
 
     if (doIncludeAllComponents && commandContext.isStrict) {
         console.error(
             [
-                `[react-sds] Aborting because of --strict:`,
+                `[react-ads] Aborting because of --strict:`,
                 `something could not be resolved (see the warning(s) above),`,
-                `so this run would have shipped the untrimmed legacy.min.css.`,
-                `Fix the cause or add the component to "react-sds"."additionalComponents"`,
+                `so this run would have shipped the untrimmed dsfr.min.css.`,
+                `Fix the cause or add the component to "react-ads"."additionalComponents"`,
                 `in your package.json.`
             ].join(" ")
         );
@@ -1105,18 +1099,16 @@ export async function main(args: string[]) {
         process.exit(1);
     }
 
-    const legacyComponents = doIncludeAllComponents
-        ? availableLegacyComponents
-        : availableLegacyComponents.filter(componentName =>
-              usedLegacyComponents.has(componentName)
-          );
+    const dsfrComponents = doIncludeAllComponents
+        ? availableDsfrComponents
+        : availableDsfrComponents.filter(componentName => usedDsfrComponents.has(componentName));
 
     log?.(
-        `Including the CSS of ${legacyComponents.length} legacy components (out of ${availableLegacyComponents.length}).`
+        `Including the CSS of ${dsfrComponents.length} DSFR components (out of ${availableDsfrComponents.length}).`
     );
 
-    const readLegacyFile = (fileRelativePath: string) => {
-        const filePath = pathJoin(commandContext.legacyDirPath, ...fileRelativePath.split("/"));
+    const readDsfrFile = (fileRelativePath: string) => {
+        const filePath = pathJoin(commandContext.dsfrDirPath, ...fileRelativePath.split("/"));
 
         if (!fs.existsSync(filePath)) {
             return undefined;
@@ -1125,20 +1117,20 @@ export async function main(args: string[]) {
         return fs.readFileSync(filePath).toString("utf8");
     };
 
-    const rawLegacyCssCodeBuffer = Buffer.from(
-        generateLegacyCssCode({
-            legacyComponents,
+    const rawDsfrCssCodeBuffer = Buffer.from(
+        generateDsfrCssCode({
+            dsfrComponents,
             "isMinified": false,
-            readLegacyFile
+            readDsfrFile
         }),
         "utf8"
     );
 
-    const rawLegacyMinCssCodeBuffer = Buffer.from(
-        generateLegacyCssCode({
-            legacyComponents,
+    const rawDsfrMinCssCodeBuffer = Buffer.from(
+        generateDsfrCssCode({
+            dsfrComponents,
             "isMinified": true,
-            readLegacyFile
+            readDsfrFile
         }),
         "utf8"
     );
@@ -1148,31 +1140,31 @@ export async function main(args: string[]) {
     await Promise.all(
         [
             {
-                "legacyDirPath": commandContext.legacyDirPath,
-                "cssFileBasenames": ["legacy.css", "legacy.min.css"] as const
+                "dsfrDirPath": commandContext.dsfrDirPath,
+                "cssFileBasenames": ["dsfr.css", "dsfr.min.css"] as const
             },
             ...(commandContext.spaParams === undefined
                 ? []
                 : [
                       {
-                          "legacyDirPath": commandContext.spaParams.legacyDirPath_static,
-                          // copy-legacy-to-public only keeps the minified variant.
-                          "cssFileBasenames": ["legacy.min.css"] as const
+                          "dsfrDirPath": commandContext.spaParams.dsfrDirPath_static,
+                          // copy-dsfr-to-public only keeps the minified variant.
+                          "cssFileBasenames": ["dsfr.min.css"] as const
                       }
                   ])
-        ].map(async ({ legacyDirPath, cssFileBasenames }) =>
+        ].map(async ({ dsfrDirPath, cssFileBasenames }) =>
             Promise.all(
                 cssFileBasenames.map(async cssFileBasename => {
-                    const cssFilePath = pathJoin(legacyDirPath, cssFileBasename);
+                    const cssFilePath = pathJoin(dsfrDirPath, cssFileBasename);
 
                     if (!(await existsAsync(cssFilePath))) {
                         return;
                     }
 
                     const buffer =
-                        cssFileBasename === "legacy.min.css"
-                            ? rawLegacyMinCssCodeBuffer
-                            : rawLegacyCssCodeBuffer;
+                        cssFileBasename === "dsfr.min.css"
+                            ? rawDsfrMinCssCodeBuffer
+                            : rawDsfrCssCodeBuffer;
 
                     if (Buffer.compare(await readFile(cssFilePath), buffer) === 0) {
                         return;
@@ -1187,40 +1179,40 @@ export async function main(args: string[]) {
     );
 
     // NOTE: Deliberately outside of the `hasChanged` guard below.
-    // copy-legacy-to-public builds its keep list from the url() of the legacy.min.css it
+    // copy-dsfr-to-public builds its keep list from the url() of the dsfr.min.css it
     // finds in node_modules, then early returns on every later run as long as
-    // public/legacy/version.txt matches the @gouvfr/dsfr version. So once it has run
-    // against an already trimmed stylesheet, public/legacy is frozen on that asset subset
+    // public/dsfr/version.txt matches the @gouvfr/dsfr version. So once it has run
+    // against an already trimmed stylesheet, public/dsfr is frozen on that asset subset
     // and growing the component set later can never bring the missing files back.
-    // Copying them ourselves also makes a purged public/legacy repairable when the CSS
+    // Copying them ourselves also makes a purged public/dsfr repairable when the CSS
     // itself did not change.
-    await (async function copyUsedLegacyAssetsToStatic() {
+    await (async function copyUsedDsfrAssetsToStatic() {
         if (commandContext.spaParams === undefined) {
             return;
         }
 
-        const { legacyDirPath_static } = commandContext.spaParams;
+        const { dsfrDirPath_static } = commandContext.spaParams;
 
         await Promise.all(
             getReferencedAssetRelativePaths({
-                "rawCssCode": rawLegacyMinCssCodeBuffer.toString("utf8")
+                "rawCssCode": rawDsfrMinCssCodeBuffer.toString("utf8")
             }).map(async assetRelativePath => {
                 const pathSegments = assetRelativePath.split("/");
 
-                const srcFilePath = pathJoin(commandContext.legacyDirPath, ...pathSegments);
+                const srcFilePath = pathJoin(commandContext.dsfrDirPath, ...pathSegments);
 
                 if (!(await existsAsync(srcFilePath))) {
                     return;
                 }
 
-                await cp(srcFilePath, pathJoin(legacyDirPath_static, ...pathSegments));
+                await cp(srcFilePath, pathJoin(dsfrDirPath_static, ...pathSegments));
             })
         );
     })();
 
     // NOTE: Deliberately outside of the `hasChanged` guard below. The rewrite is
     // idempotent, and inside the guard a stale or hand reverted hash could never be
-    // repaired as long as legacy.min.css itself did not change.
+    // repaired as long as dsfr.min.css itself did not change.
     await (async function addHashQueryParameterInIndexHtml() {
         const htmlFilePath = commandContext.spaParams?.htmlFilePath;
 
@@ -1233,14 +1225,14 @@ export async function main(args: string[]) {
         const { modifiedHtml } = modifyHtmlHrefs({
             "html": html,
             "getModifiedHref": href => {
-                if (!href.includes("legacy.min.css")) {
+                if (!href.includes("dsfr.min.css")) {
                     return href;
                 }
 
                 const [urlWithoutQuery] = href.split("?");
 
                 return `${urlWithoutQuery}?hash=${fnv1aHashToHex(
-                    rawLegacyMinCssCodeBuffer.toString("utf8")
+                    rawDsfrMinCssCodeBuffer.toString("utf8")
                 )}`;
             }
         });

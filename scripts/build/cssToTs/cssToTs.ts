@@ -11,11 +11,11 @@ import { join as pathJoin, basename as pathBasename, relative as pathRelative } 
 import type { Icon } from "../../../src/bin/only-include-used-icons";
 
 export function cssToTs(params: {
-    rawLegacyCssCode: string;
+    rawDsfrCssCode: string;
     generatedDirPath: string;
     icons: Icon[];
 }) {
-    const { rawLegacyCssCode, generatedDirPath, icons } = params;
+    const { rawDsfrCssCode, generatedDirPath, icons } = params;
 
     fs.mkdirSync(generatedDirPath, { "recursive": true });
 
@@ -31,7 +31,7 @@ export function cssToTs(params: {
     fs.writeFileSync(
         targetGetColorOptionsHexFilePath,
         Buffer.from(
-            [warningMessage, ``, generateGetColorOptionsHexTsCode(rawLegacyCssCode), ``].join("\n"),
+            [warningMessage, ``, generateGetColorOptionsHexTsCode(rawDsfrCssCode), ``].join("\n"),
             "utf8"
         )
     );
@@ -48,7 +48,7 @@ export function cssToTs(params: {
                     targetGetColorOptionsHexFilePath
                 ).replace(/\.ts$/, "")}";`,
                 ``,
-                generateColorOptionsTsCode(rawLegacyCssCode),
+                generateColorOptionsTsCode(rawDsfrCssCode),
                 ``,
                 `export type ColorOptions<Format extends "css var" | "hex"= "css var"> = `,
                 `  Format extends "css var" ? typeof colorOptions : ReturnType<typeof getColorOptionsHex>;`,
@@ -72,7 +72,7 @@ export function cssToTs(params: {
                     targetColorOptionsFilePath
                 ).replace(/\.ts$/, "")}";`,
                 ``,
-                generateGetColorDecisionsHexTsCode(rawLegacyCssCode),
+                generateGetColorDecisionsHexTsCode(rawDsfrCssCode),
                 ``
             ].join("\n"),
             "utf8"
@@ -91,7 +91,7 @@ export function cssToTs(params: {
                     targetGetColorDecisionsHexFilePath
                 ).replace(/\.ts$/, "")}";`,
                 ``,
-                generateColorDecisionsTsCode(rawLegacyCssCode),
+                generateColorDecisionsTsCode(rawDsfrCssCode),
                 ``,
                 `export type ColorDecisions<Format extends "css var" | "hex"= "css var"> = `,
                 `  Format extends "css var" ? typeof colorDecisions : ReturnType<typeof getColorDecisionsHex>;`,
@@ -104,7 +104,7 @@ export function cssToTs(params: {
     fs.writeFileSync(
         pathJoin(generatedDirPath, "breakpoints.ts"),
         Buffer.from(
-            [warningMessage, ``, generateBreakpointsTsCode(rawLegacyCssCode)].join("\n"),
+            [warningMessage, ``, generateBreakpointsTsCode(rawDsfrCssCode)].join("\n"),
             "utf8"
         )
     );
@@ -116,7 +116,7 @@ export function cssToTs(params: {
                 warningMessage,
                 `import { breakpoints } from "../breakpoints";`,
                 ``,
-                generateTypographyTsCode(rawLegacyCssCode),
+                generateTypographyTsCode(rawDsfrCssCode),
                 ``
             ].join("\n"),
             "utf8"
@@ -126,7 +126,7 @@ export function cssToTs(params: {
     fs.writeFileSync(
         pathJoin(generatedDirPath, "spacing.ts"),
         Buffer.from(
-            [warningMessage, ``, generateSpacingTsCode(rawLegacyCssCode), ``].join("\n"),
+            [warningMessage, ``, generateSpacingTsCode(rawDsfrCssCode), ``].join("\n"),
             "utf8"
         )
     );
@@ -138,8 +138,8 @@ export function cssToTs(params: {
                 warningMessage,
                 ``,
                 generateClassNamesTsCode({
-                    "rawCssCode": rawLegacyCssCode,
-                    "legacyIconClassNames": icons
+                    "rawCssCode": rawDsfrCssCode,
+                    "dsfrIconClassNames": icons
                         .filter(({ prefix }) => prefix === "fr-icon-")
                         .map(({ iconId, prefix }) => `${prefix}${iconId}`),
                     "remixiconClassNames": icons
@@ -158,7 +158,7 @@ export function cssToTs(params: {
             [
                 warningMessage,
                 ``,
-                generateColorDecisionAndCorrespondingOptionsTsCode(rawLegacyCssCode),
+                generateColorDecisionAndCorrespondingOptionsTsCode(rawDsfrCssCode),
                 ``
             ].join("\n"),
             "utf8"

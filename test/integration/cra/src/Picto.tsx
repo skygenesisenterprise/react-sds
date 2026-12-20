@@ -1,6 +1,6 @@
-import { fr } from "@skygenesisenterprise/react-sds";
+import { fr } from "@codegouvaor/react-ads";
 
-import * as Pictogrammes from '@skygenesisenterprise/react-sds/picto';
+import * as Pictogrammes from '@codegouvaor/react-ads/picto';
 
 export function Picto() {
     return (

@@ -1,12 +1,12 @@
 /**
- * SDS Native `NotificationCard` — a generic notification entry.
+ * ADS Native `NotificationCard` — a generic notification entry.
  */
 
 import * as React from "react";
 import { View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import { useSDSTheme } from "../theme";
-import type { SDSColorToken } from "../tokens";
+import { useADSTheme } from "../theme";
+import type { ADSColorToken } from "../tokens";
 import { Text, Icon } from "../primitives";
 import { Card } from "./Card";
 
@@ -29,7 +29,7 @@ export type NotificationCardProps = {
     testID?: string;
 };
 
-const TONE_COLOR: Record<NonNullable<NotificationCardProps["tone"]>, SDSColorToken> = {
+const TONE_COLOR: Record<NonNullable<NotificationCardProps["tone"]>, ADSColorToken> = {
     info: "info",
     success: "success",
     warning: "warning",
@@ -52,7 +52,7 @@ export function NotificationCard(props: NotificationCardProps) {
         testID
     } = props;
 
-    const { colors, tokens } = useSDSTheme();
+    const { colors, tokens } = useADSTheme();
 
     const accent = colors[TONE_COLOR[tone]];
 
@@ -65,9 +65,7 @@ export function NotificationCard(props: NotificationCardProps) {
             accessibilityHint={accessibilityHint}
             style={style}
         >
-            <View
-                style={{ flexDirection: "row", alignItems: "flex-start", gap: tokens.spacing.md }}
-            >
+            <View style={{ flexDirection: "row", alignItems: "flex-start", gap: tokens.spacing.md }}>
                 <View
                     style={{
                         width: tokens.dimensions.controlMd,
@@ -81,13 +79,7 @@ export function NotificationCard(props: NotificationCardProps) {
                     <Icon name={icon} size={tokens.dimensions.iconMd} color={accent} />
                 </View>
                 <View style={{ flex: 1, gap: tokens.spacing.xs }}>
-                    <View
-                        style={{
-                            flexDirection: "row",
-                            alignItems: "center",
-                            gap: tokens.spacing.xs
-                        }}
-                    >
+                    <View style={{ flexDirection: "row", alignItems: "center", gap: tokens.spacing.xs }}>
                         {unread && (
                             <View
                                 style={{
@@ -100,11 +92,7 @@ export function NotificationCard(props: NotificationCardProps) {
                         )}
                         <Text
                             numberOfLines={2}
-                            style={{
-                                flex: 1,
-                                fontWeight: tokens.typography["fontWeight-semibold"],
-                                color: colors.text
-                            }}
+                            style={{ flex: 1, fontWeight: tokens.typography["fontWeight-semibold"], color: colors.text }}
                         >
                             {title}
                         </Text>

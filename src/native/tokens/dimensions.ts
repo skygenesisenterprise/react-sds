@@ -1,5 +1,5 @@
 /**
- * SDS Native dimension tokens.
+ * ADS Native dimension tokens.
  *
  * Mobile-specific measurements adapted for touch — these intentionally differ
  * from the web (larger touch targets, thumb-friendly control heights).
@@ -7,7 +7,7 @@
 
 import { StyleSheet } from "react-native";
 
-export type SDSDimensionTokens = {
+export type ADSDimensionTokens = {
     /** Minimum touch target (Apple HIG / Material guidance). */
     touchTarget: number;
     /** Small control height (icon buttons, compact). */
@@ -36,7 +36,7 @@ export type SDSDimensionTokens = {
     hairline: number;
 };
 
-export const sdsDimensions: SDSDimensionTokens = {
+export const adsDimensions: ADSDimensionTokens = {
     touchTarget: 44,
     controlSm: 36,
     controlMd: 44,

@@ -1,24 +1,24 @@
 import type { AppProps } from "next/app";
 import { useRouter } from "next/router";
-import { createNextSdsIntegrationApi } from "@skygenesisenterprise/react-sds/next-pagesdir";
-import { headerFooterDisplayItem } from "@skygenesisenterprise/react-sds/Display";
-import { Header } from "@skygenesisenterprise/react-sds/Header";
-import { Footer } from "@skygenesisenterprise/react-sds/Footer";
+import { createNextDsfrIntegrationApi } from "@codegouvaor/react-ads/next-pagesdir";
+import { headerFooterDisplayItem } from "@codegouvaor/react-ads/Display";
+import { Header } from "@codegouvaor/react-ads/Header";
+import { Footer } from "@codegouvaor/react-ads/Footer";
 import { createEmotionSsrAdvancedApproach } from "tss-react/next/pagesDir";
-import { useStyles } from "tss-react/legacy";
-import { fr } from "@skygenesisenterprise/react-sds";
+import { useStyles } from "tss-react/dsfr";
+import { fr } from "@codegouvaor/react-ads";
 import Link from "next/link";
 
-declare module "@skygenesisenterprise/react-sds/next-pagesdir" {
+declare module "@codegouvaor/react-ads/next-pagesdir" {
     interface RegisterLink {
         Link: typeof Link;
     }
 }
 
 const {
-    withLegacy,
-    legacyDocumentApi
-} = createNextSdsIntegrationApi({
+    withDsfr,
+    dsfrDocumentApi
+} = createNextDsfrIntegrationApi({
     "defaultColorScheme": "system",
     Link,
     "preloadFonts": [
@@ -39,7 +39,7 @@ const { augmentDocumentWithEmotionCache, withAppEmotionCache } = createEmotionSs
     "key": "css"
 });
 
-export { legacyDocumentApi, augmentDocumentWithEmotionCache };
+export { dsfrDocumentApi, augmentDocumentWithEmotionCache };
 
 function App({ Component, pageProps }: AppProps) {
 
@@ -58,14 +58,14 @@ function App({ Component, pageProps }: AppProps) {
             >
                 <Header
                     identity={{
-                        imgUrl: "/sge-identity.svg",
-                        alt: "Sky Genesis Enterprise",
-                        institution: "Sky Genesis Enterprise"
+                        imgUrl: "/astoria-gouv.png",
+                        alt: "République d'Astoria",
+                        institution: "Gouvernement"
                     }}
                     serviceTitle="Nom du site / service"
                     homeLinkProps={{
                         "href": "/",
-                        "title": "Accueil - Sky Genesis Enterprise"
+                        "title": "Accueil - République d'Astoria"
                     }}
                     navigation={[
                         {
@@ -126,4 +126,4 @@ function App({ Component, pageProps }: AppProps) {
     );
 }
 
-export default withAppEmotionCache(withLegacy(App));
+export default withAppEmotionCache(withDsfr(App));

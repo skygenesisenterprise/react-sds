@@ -1,11 +1,11 @@
 /**
- * SDS Native `RadioGroup`.
+ * ADS Native `RadioGroup`.
  */
 
 import * as React from "react";
 import { View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import { useSDSTheme } from "../theme";
+import { useADSTheme } from "../theme";
 import { Radio } from "./Radio";
 
 export type RadioOption<T extends string = string> = {
@@ -25,9 +25,17 @@ export type RadioGroupProps<T extends string = string> = {
 };
 
 export function RadioGroup<T extends string = string>(props: RadioGroupProps<T>) {
-    const { options, value, onChange, disabled, accessibilityLabel, style, testID } = props;
+    const {
+        options,
+        value,
+        onChange,
+        disabled,
+        accessibilityLabel,
+        style,
+        testID
+    } = props;
 
-    const { tokens } = useSDSTheme();
+    const { tokens } = useADSTheme();
 
     return (
         <View

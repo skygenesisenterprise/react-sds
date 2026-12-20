@@ -1,11 +1,11 @@
 /**
- * SDS Native `Alert` (feedback banner).
+ * ADS Native `Alert` (feedback banner).
  */
 
 import * as React from "react";
 import { View } from "react-native";
 import type { StyleProp, ViewStyle, AccessibilityRole } from "react-native";
-import { useSDSTheme } from "../theme";
+import { useADSTheme } from "../theme";
 import { Text, Icon } from "../primitives";
 
 export type AlertSeverity = "info" | "success" | "warning" | "error";
@@ -29,9 +29,16 @@ const ICON_BY_SEVERITY: Record<AlertSeverity, string> = {
 };
 
 export function Alert(props: AlertProps) {
-    const { severity = "info", title, children, role = "alert", style, testID } = props;
+    const {
+        severity = "info",
+        title,
+        children,
+        role = "alert",
+        style,
+        testID
+    } = props;
 
-    const { colors, tokens } = useSDSTheme();
+    const { colors, tokens } = useADSTheme();
 
     const accent = colors[severity];
     const bg = severity === "error" ? colors.surfaceMuted : colors.surfaceMuted;
@@ -57,11 +64,7 @@ export function Alert(props: AlertProps) {
             ]}
         >
             <View style={{ marginTop: 2 }}>
-                <Icon
-                    name={ICON_BY_SEVERITY[severity]}
-                    size={tokens.dimensions.iconSm}
-                    color={accent}
-                />
+                <Icon name={ICON_BY_SEVERITY[severity]} size={tokens.dimensions.iconSm} color={accent} />
             </View>
             <View style={{ flex: 1, gap: tokens.spacing.xs }}>
                 {title !== undefined && (
@@ -74,7 +77,9 @@ export function Alert(props: AlertProps) {
                         {title}
                     </Text>
                 )}
-                {children !== undefined && <Text variant="bodySmall">{children}</Text>}
+                {children !== undefined && (
+                    <Text variant="bodySmall">{children}</Text>
+                )}
             </View>
         </View>
     );

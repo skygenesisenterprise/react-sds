@@ -16,7 +16,7 @@ import {
 declare global {
     namespace JSX {
         interface IntrinsicElements {
-            // https://github.com/GouvernementFR/legacy-chart/blob/v1.0.0/src/components/BarLineChart.vue#L75
+            // https://github.com/GouvernementFR/dsfr-chart/blob/v1.0.0/src/components/BarLineChart.vue#L75
             "bar-line-chart": {
                 ybar: string;
             } & IntrinsicGraphType &
@@ -36,7 +36,7 @@ export type BarLineChartBaseProps = {
 
 export type BarLineChartProps = BarLineChartBaseProps & BaseChartProps;
 
-/** @see <https://skygenesisenterprise.github.io/react-sds/?path=/docs/charts-barlinechart> */
+/** @see <https://codegouvaor.github.io/react-ads/?path=/docs/charts-barlinechart> */
 export const BarLineChart = chartWrapper((props: BarLineChartBaseProps) => {
     return <bar-line-chart {...stringifyObjectValue(props)} />;
 }, "bar-line-chart");

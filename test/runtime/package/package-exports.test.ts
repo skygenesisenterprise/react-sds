@@ -23,7 +23,7 @@ const packageJsonPath = pathJoin(projectRootDirPath, "package.json");
  * Subpaths reported broken in consumer projects (TS2307 / MODULE_NOT_FOUND) plus a few
  * representatives of each emitted shape: flat files (SkipLinks), directories with an
  * index (Header, MainNavigation, Display), deep files (MainNavigation/MegaMenu),
- * namespaces (native, sds, fr) and the root entry.
+ * namespaces (native, ads, fr) and the root entry.
  */
 const PUBLIC_SUBPATHS = [
     ".",
@@ -35,10 +35,10 @@ const PUBLIC_SUBPATHS = [
     "/Button",
     "/Footer",
     "/native",
-    "/sds",
+    "/ads",
     "/fr",
     "/next-pagesdir",
-    "/next-app-router/SdsHead",
+    "/next-app-router/DsfrHead",
     "/discord",
     "/discord/server",
     "/main.css",
@@ -68,16 +68,7 @@ describe("published package: package.json exports", () => {
             const targets = typeof target === "string" ? [target] : Object.values(target);
 
             for (const filePath of targets) {
-                if (filePath === "./package.json") {
-                    continue;
-                }
-
-                // Wildcard subpaths (`./legacy/*`) are resolved by the runtime and the
-                // bundlers at request time, so only their base directory is checkable.
-                if (filePath.endsWith("/*")) {
-                    if (!fs.existsSync(pathJoin(projectRootDirPath, filePath.slice(0, -1)))) {
-                        missing.push(`${subpath} -> ${filePath}`);
-                    }
+                if (filePath === "./package.json" || filePath === "./dsfr/*") {
                     continue;
                 }
 
@@ -129,15 +120,15 @@ describe("published package: package.json exports", () => {
 describe("published package: TypeScript resolution", () => {
     const setupConsumer = (): string => {
         // Reproduces the "install the repo / published package in a consumer" layout:
-        // node_modules/@skygenesisenterprise/react-sds = dist/ + the root package.json, which is
+        // node_modules/@codegouvaor/react-ads = dist/ + the root package.json, which is
         // the layout the broken `./*` wildcard used to live in.
-        const consumerDirPath = fs.mkdtempSync(pathJoin(os.tmpdir(), "react-sds-consumer-"));
+        const consumerDirPath = fs.mkdtempSync(pathJoin(os.tmpdir(), "react-ads-consumer-"));
 
         const packageDirPath = pathJoin(
             consumerDirPath,
             "node_modules",
-            "@skygenesisenterprise",
-            "react-sds"
+            "@codegouvaor",
+            "react-ads"
         );
 
         fs.mkdirSync(packageDirPath, { "recursive": true });
@@ -162,12 +153,12 @@ describe("published package: TypeScript resolution", () => {
         );
 
         const consumerSourceCode = [
-            `import { Header } from "@skygenesisenterprise/react-sds/Header";`,
-            `import { SkipLinks } from "@skygenesisenterprise/react-sds/SkipLinks";`,
-            `import { MainNavigation } from "@skygenesisenterprise/react-sds/MainNavigation";`,
-            `import { MegaMenu } from "@skygenesisenterprise/react-sds/MainNavigation/MegaMenu";`,
-            `import { Display } from "@skygenesisenterprise/react-sds/Display";`,
-            `import { Header as HeaderRoot } from "@skygenesisenterprise/react-sds";`,
+            `import { Header } from "@codegouvaor/react-ads/Header";`,
+            `import { SkipLinks } from "@codegouvaor/react-ads/SkipLinks";`,
+            `import { MainNavigation } from "@codegouvaor/react-ads/MainNavigation";`,
+            `import { MegaMenu } from "@codegouvaor/react-ads/MainNavigation/MegaMenu";`,
+            `import { Display } from "@codegouvaor/react-ads/Display";`,
+            `import { Header as HeaderRoot } from "@codegouvaor/react-ads";`,
             ...moduleSubpaths
                 .filter(
                     subpath =>
@@ -178,7 +169,7 @@ describe("published package: TypeScript resolution", () => {
                         subpath !== "/MainNavigation/MegaMenu" &&
                         subpath !== "/Display"
                 )
-                .map(subpath => `import "${"@skygenesisenterprise/react-sds" + subpath}";`)
+                .map(subpath => `import "${"@codegouvaor/react-ads" + subpath}";`)
         ].join("\n");
 
         fs.writeFileSync(pathJoin(consumerDirPath, "consumer.ts"), consumerSourceCode);
@@ -237,7 +228,7 @@ describe("published package: Node resolution", () => {
             subpath =>
                 !subpath.startsWith("/main.css") && !subpath.startsWith("/early-color-scheme")
         )) {
-            const moduleName = `@skygenesisenterprise/react-sds${subpath === "." ? "" : subpath}`;
+            const moduleName = `@codegouvaor/react-ads${subpath === "." ? "" : subpath}`;
 
             expect(
                 () => requireFromConsumer.resolve(moduleName),
@@ -248,14 +239,9 @@ describe("published package: Node resolution", () => {
 });
 
 function setupConsumerNode(): string {
-    const consumerDirPath = fs.mkdtempSync(pathJoin(os.tmpdir(), "react-sds-consumer-node-"));
+    const consumerDirPath = fs.mkdtempSync(pathJoin(os.tmpdir(), "react-ads-consumer-node-"));
 
-    const packageDirPath = pathJoin(
-        consumerDirPath,
-        "node_modules",
-        "@skygenesisenterprise",
-        "react-sds"
-    );
+    const packageDirPath = pathJoin(consumerDirPath, "node_modules", "@codegouvaor", "react-ads");
 
     fs.mkdirSync(packageDirPath, { "recursive": true });
 

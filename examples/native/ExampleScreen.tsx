@@ -1,52 +1,55 @@
 /**
- * Example — SDS Native consumption from an Expo application.
+ * Example — ADS Native consumption from an Expo application.
  *
  * This file is a *demonstration of consumption only*. It is not part of the
- * published package and contains no SGE business logic.
+ * published package and contains no MyGouv business logic.
  *
  * ```tsx
  * import {
- *   SDSProvider,
+ *   ADSProvider,
  *   Button,
  *   Card,
  *   Heading,
  *   Text,
  *   Stack,
- * } from "@skygenesisenterprise/react-sds/native";
+ * } from "@codegouvaor/react-ads/native";
  * ```
  *
- * `@skygenesisenterprise/react-sds/native` is the official React Native implementation of
- * the SGE Design System (SDS Native Foundation, v1.0.7). It uses native
- * primitives (`View`, `Text`, `Pressable`, `TextInput`, …) and shares the SDS
+ * `@codegouvaor/react-ads/native` is the official React Native implementation of
+ * the Astoria Design System (ADS Native Foundation, v1.0.7). It uses native
+ * primitives (`View`, `Text`, `Pressable`, `TextInput`, …) and shares the ADS
  * tokens and conventions with the web implementation.
  */
 
 import * as React from "react";
 import { ScrollView } from "react-native";
 import {
-    SDSProvider,
+    ADSProvider,
     Button,
     Card,
     Heading,
     Stack,
     Text,
     ServiceCard
-} from "@skygenesisenterprise/react-sds/native";
+} from "@codegouvaor/react-ads/native";
 
 export function ExampleScreen() {
     return (
-        <SDSProvider colorScheme="system">
+        <ADSProvider colorScheme="system">
             <ScrollView>
                 <Stack spacing="lg" style={{ padding: 16 }}>
-                    <Heading level={1}>Mon espace SGE</Heading>
+                    <Heading level={1}>Mon espace MyGouv</Heading>
 
-                    <Text>Retrouvez vos services et démarches administratives.</Text>
+                    <Text>
+                        Retrouvez vos services et démarches administratives.
+                    </Text>
 
                     <Card elevated>
                         <Stack spacing="md">
                             <Heading level={3}>Déclaration de revenus</Heading>
                             <Text variant="bodySmall">
-                                Effectuez votre déclaration en ligne en quelques minutes.
+                                Effectuez votre déclaration en ligne en quelques
+                                minutes.
                             </Text>
                             <Button onPress={() => undefined} icon="arrowRight">
                                 Continuer
@@ -69,6 +72,6 @@ export function ExampleScreen() {
                     />
                 </Stack>
             </ScrollView>
-        </SDSProvider>
+        </ADSProvider>
     );
 }

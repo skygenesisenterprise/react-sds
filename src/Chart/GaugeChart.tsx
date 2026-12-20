@@ -8,7 +8,7 @@ import { chartWrapper, BaseChartProps, stringifyObjectValue, ChartColor } from "
 declare global {
     namespace JSX {
         interface IntrinsicElements {
-            // https://github.com/GouvernementFR/legacy-chart/blob/v1.0.0/src/components/GaugeChart.vue#L55
+            // https://github.com/GouvernementFR/dsfr-chart/blob/v1.0.0/src/components/GaugeChart.vue#L55
             "gauge-chart": {
                 value: string;
                 init: string;
@@ -28,7 +28,7 @@ export type GaugeChartBaseProps = {
 
 export type GaugeChartProps = GaugeChartBaseProps & BaseChartProps;
 
-/** @see <https://skygenesisenterprise.github.io/react-sds/?path=/docs/charts-gaugechart> */
+/** @see <https://codegouvaor.github.io/react-ads/?path=/docs/charts-gaugechart> */
 export const GaugeChart = chartWrapper(
     (props: GaugeChartBaseProps) => <gauge-chart {...stringifyObjectValue(props)} />,
     "gauge-chart"

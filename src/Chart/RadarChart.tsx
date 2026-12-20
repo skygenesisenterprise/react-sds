@@ -14,7 +14,7 @@ import {
 declare global {
     namespace JSX {
         interface IntrinsicElements {
-            // https://github.com/GouvernementFR/legacy-chart/blob/v1.0.0/src/components/RadarChart.vue#L57
+            // https://github.com/GouvernementFR/dsfr-chart/blob/v1.0.0/src/components/RadarChart.vue#L57
             "radar-chart": IntrinsicGraphType;
         }
     }
@@ -24,7 +24,7 @@ export type RadarChartBaseProps = MultiChartProps;
 
 export type RadarChartProps = RadarChartBaseProps & BaseChartProps;
 
-/** @see <https://skygenesisenterprise.github.io/react-sds/?path=/docs/charts-radarchart> */
+/** @see <https://codegouvaor.github.io/react-ads/?path=/docs/charts-radarchart> */
 export const RadarChart = chartWrapper(
     (props: RadarChartBaseProps) => <radar-chart {...stringifyObjectValue(props)} />,
     "radar-chart"

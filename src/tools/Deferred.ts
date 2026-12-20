@@ -35,5 +35,5 @@ export namespace Deferred {
 }
 
 export class VoidDeferred extends Deferred<undefined> {
-    declare public readonly resolve: () => void;
+    public declare readonly resolve: () => void;
 }

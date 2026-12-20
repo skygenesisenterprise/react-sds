@@ -1,10 +1,10 @@
 /**
- * SDS Native spacing tokens (points).
+ * ADS Native spacing tokens (points).
  *
  * Semantic aliases map to the numeric scale so components stay readable.
  */
 
-export type SDSSpacingTokens = {
+export type ADSSpacingTokens = {
     none: number;
     xs: number;
     sm: number;
@@ -16,7 +16,7 @@ export type SDSSpacingTokens = {
     "4xl": number;
 };
 
-export const sdsSpacing: SDSSpacingTokens = {
+export const adsSpacing: ADSSpacingTokens = {
     none: 0,
     xs: 4,
     sm: 8,

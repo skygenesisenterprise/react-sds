@@ -1,5 +1,5 @@
 "use client";
-import { FooterBottomItem } from "@skygenesisenterprise/react-sds/Footer";
+import { FooterBottomItem } from "@codegouvaor/react-ads/Footer";
 
 export function ClientFooterItem() {
     return (

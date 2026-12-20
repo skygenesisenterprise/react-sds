@@ -56,7 +56,7 @@ export type FrClassName = FrCoreClassName | FrIconClassName | RiIconClassName;
 
     const got = generateClassNamesTsCode({
         "rawCssCode": input,
-        "legacyIconClassNames": ["fr-icon-ancient-gate-fill"],
+        "dsfrIconClassNames": ["fr-icon-ancient-gate-fill"],
         "remixiconClassNames": ["ri-airplay-fill", "ri-airplay-line"]
     });
 

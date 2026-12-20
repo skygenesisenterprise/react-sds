@@ -1,22 +1,26 @@
 /**
- * Embeds SDS — mise en forme des notifications Discord selon l'identité numérique
- * de Sky Genesis Enterprise. Les embeds sont construits comme des objets simples,
+ * Embeds ADS — mise en forme des notifications Discord selon l'identité numérique
+ * de la République d'Astoria. Les embeds sont construits comme des objets simples,
  * sérialisables, transmis à discord.js par le client.
  */
-import { SDSDiscordEmbedColor } from "./types";
-import type { SDSDiscordNotifyParams, SDSDiscordNotificationType, SDSDiscordField } from "./types";
+import { ADSDiscordEmbedColor } from "./types";
+import type {
+    ADSDiscordNotifyParams,
+    ADSDiscordNotificationType,
+    ADSDiscordField
+} from "./types";
 
-export type SDSDiscordEmbed = {
+export type ADSDiscordEmbed = {
     title: string;
     description?: string;
     url?: string;
     color: number;
     author?: { name: string; icon_url?: string };
-    fields?: SDSDiscordField[];
+    fields?: ADSDiscordField[];
     timestamp: string;
 };
 
-const TYPE_EMOJI: Record<SDSDiscordNotificationType, string> = {
+const TYPE_EMOJI: Record<ADSDiscordNotificationType, string> = {
     publication: "📄",
     incident: "🚨",
     maintenance: "🛠️",
@@ -26,7 +30,7 @@ const TYPE_EMOJI: Record<SDSDiscordNotificationType, string> = {
 };
 
 /** Libellé lisible du type de notification. */
-export function sdsDiscordTypeLabel(type: SDSDiscordNotificationType): string {
+export function adsDiscordTypeLabel(type: ADSDiscordNotificationType): string {
     switch (type) {
         case "publication":
             return "Nouvelle publication";
@@ -44,29 +48,26 @@ export function sdsDiscordTypeLabel(type: SDSDiscordNotificationType): string {
 }
 
 /**
- * Construit l'embed d'une notification conforme à l'identité Sky Genesis Enterprise.
+ * Construit l'embed d'une notification conforme à l'identité Astoria.
  */
 export function buildNotificationEmbed(
-    params: SDSDiscordNotifyParams,
-    defaultAuthor = "Sky Genesis Enterprise",
+    params: ADSDiscordNotifyParams,
+    defaultAuthor = "République d'Astoria",
     avatarUrl?: string
-): SDSDiscordEmbed {
+): ADSDiscordEmbed {
     const { type, organization, title, description, url, fields, timestamp } = params;
 
     return {
         title: `${TYPE_EMOJI[type]} ${title}`,
         description,
         url,
-        color: SDSDiscordEmbedColor[type],
+        color: ADSDiscordEmbedColor[type],
         author: {
             name: organization ?? defaultAuthor,
             ...(avatarUrl ? { icon_url: avatarUrl } : {})
         },
         fields,
-        timestamp:
-            timestamp instanceof Date
-                ? timestamp.toISOString()
-                : new Date(timestamp ?? Date.now()).toISOString()
+        timestamp: timestamp instanceof Date ? timestamp.toISOString() : new Date(timestamp ?? Date.now()).toISOString()
     };
 }
 

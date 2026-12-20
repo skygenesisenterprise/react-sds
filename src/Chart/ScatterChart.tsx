@@ -16,7 +16,7 @@ import {
 declare global {
     namespace JSX {
         interface IntrinsicElements {
-            // https://github.com/GouvernementFR/legacy-chart/blob/v1.0.0/src/components/ScatterChart.vue#L75
+            // https://github.com/GouvernementFR/dsfr-chart/blob/v1.0.0/src/components/ScatterChart.vue#L75
             "scatter-chart": {
                 showLine?: string;
             } & IntrinsicGraphType &
@@ -33,7 +33,7 @@ type ScatterChartBaseProps = {
 
 export type ScatterChartProps = ScatterChartBaseProps & BaseChartProps;
 
-/** @see <https://skygenesisenterprise.github.io/react-sds/?path=/docs/charts-radarchart> */
+/** @see <https://codegouvaor.github.io/react-ads/?path=/docs/charts-radarchart> */
 export const ScatterChart = chartWrapper(
     (props: ScatterChartBaseProps) => <scatter-chart {...stringifyObjectValue(props)} />,
     "scatter-chart"

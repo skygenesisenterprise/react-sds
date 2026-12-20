@@ -3,26 +3,26 @@ import ReactDOM from "react-dom/client";
 import { Home } from "./Home";
 import { Mui } from "./Mui";
 import { Picto } from "./Picto";
-import { startReactSds } from "@skygenesisenterprise/react-sds/spa";
-import { Header } from "@skygenesisenterprise/react-sds/Header";
-import { Footer } from "@skygenesisenterprise/react-sds/Footer";
+import { startReactDsfr } from "@codegouvaor/react-ads/spa";
+import { Header } from "@codegouvaor/react-ads/Header";
+import { Footer } from "@codegouvaor/react-ads/Footer";
 import { BrowserRouter } from "react-router-dom";
 import { Routes, Route, Link, useLocation } from "react-router-dom";
-import { headerFooterDisplayItem } from "@skygenesisenterprise/react-sds/Display";
-import { fr } from "@skygenesisenterprise/react-sds";
+import { headerFooterDisplayItem } from "@codegouvaor/react-ads/Display";
+import { fr } from "@codegouvaor/react-ads";
 import { ConsentBannerAndConsentManagement, FooterConsentManagementItem, FooterPersonalDataPolicyItem } from "./consentManagement";
-import { createLegacyCustomBrandingProvider } from "@skygenesisenterprise/react-sds/mui";
+import { createDsfrCustomBrandingProvider } from "@codegouvaor/react-ads/mui";
 import { createTheme } from "@mui/material/styles";
 
-startReactSds({ "defaultColorScheme": "system", Link });
+startReactDsfr({ "defaultColorScheme": "system", Link });
 
-declare module "@skygenesisenterprise/react-sds/spa" {
+declare module "@codegouvaor/react-ads/spa" {
     interface RegisterLink {
         Link: typeof Link;
     }
 }
 
-const { LegacyCustomBrandingProvider } = createLegacyCustomBrandingProvider({
+const { DsfrCustomBrandingProvider } = createDsfrCustomBrandingProvider({
     createMuiTheme: ({ isDark, theme_gov }) => {
         if (import.meta.env.VITE_IS_GOV_INSTANCE === "true") {
             return { theme: theme_gov };
@@ -44,9 +44,9 @@ const { LegacyCustomBrandingProvider } = createLegacyCustomBrandingProvider({
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
     <React.StrictMode>
         <BrowserRouter>
-        <LegacyCustomBrandingProvider>
+        <DsfrCustomBrandingProvider>
             <Root />
-        </LegacyCustomBrandingProvider>
+        </DsfrCustomBrandingProvider>
         </BrowserRouter>
     </React.StrictMode>
 );
@@ -61,14 +61,14 @@ function Root() {
             <div style={{ "minHeight": "100vh", "display": "flex", "flexDirection": "column" }}>
                 <Header
                     identity={{
-                        imgUrl: "/sge-identity.svg",
-                        alt: "Sky Genesis Enterprise",
-                        institution: "Sky Genesis Enterprise"
+                        imgUrl: "/astoria-gouv.png",
+                        alt: "République d'Astoria",
+                        institution: "Gouvernement"
                     }}
                     serviceTitle="Nom du site / service"
                     homeLinkProps={{
                         "to": "/",
-                        "title": "Accueil - Sky Genesis Enterprise"
+                        "title": "Accueil - République d'Astoria"
                     }}
                     quickAccessItems={[
                         headerFooterDisplayItem,

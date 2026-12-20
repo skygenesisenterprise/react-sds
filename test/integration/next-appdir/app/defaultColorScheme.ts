@@ -1,3 +1,3 @@
-import type { DefaultColorScheme } from "@skygenesisenterprise/react-sds/next-appdir";
+import type { DefaultColorScheme } from "@codegouvaor/react-ads/next-appdir";
 
 export const defaultColorScheme: DefaultColorScheme = "system";

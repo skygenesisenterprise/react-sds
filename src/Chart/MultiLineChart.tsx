@@ -16,7 +16,7 @@ import {
 declare global {
     namespace JSX {
         interface IntrinsicElements {
-            // https://github.com/GouvernementFR/legacy-chart/blob/v1.0.0/src/components/MultiLineChart.vue#L74
+            // https://github.com/GouvernementFR/dsfr-chart/blob/v1.0.0/src/components/MultiLineChart.vue#L74
             "multiline-chart": IntrinsicGraphType & IntrinsicGraphLineType;
         }
     }
@@ -26,7 +26,7 @@ export type MultiLineChartBaseProps = MultiChartProps & ChartLineProps;
 
 export type MultiLineChartProps = MultiLineChartBaseProps & BaseChartProps;
 
-/** @see <https://skygenesisenterprise.github.io/react-sds/?path=/docs/charts-multilinechart> */
+/** @see <https://codegouvaor.github.io/react-ads/?path=/docs/charts-multilinechart> */
 export const MultiLineChart = chartWrapper(
     (props: MultiLineChartBaseProps) => <multiline-chart {...stringifyObjectValue(props)} />,
     "multiline-chart"

@@ -1,6 +1,6 @@
 "use client";
 
-import { MainNavigation } from "@skygenesisenterprise/react-sds/MainNavigation";
+import { MainNavigation } from "@codegouvaor/react-ads/MainNavigation";
 import { useSelectedLayoutSegment } from "next/navigation";
 
 export function Navigation() {
@@ -26,9 +26,9 @@ export function Navigation() {
                 {
                     "text": "Charts",
                     "linkProps": {
-                        "href": "/legacy-chart"
+                        "href": "/dsfr-chart"
                     },
-                    "isActive": segment === "legacy-chart"
+                    "isActive": segment === "dsfr-chart"
                 },
                 {
                     "text": "External link",

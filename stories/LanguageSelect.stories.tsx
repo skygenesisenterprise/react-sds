@@ -4,13 +4,13 @@ import { sectionName } from "./sectionName";
 import { getStoryFactory } from "./getStory";
 import { Header } from "../dist/Header";
 import "./utils.css";
-import sgeIdentityImgUrl from "../src/assets/sge-identity.svg";
+import astoriaGouvImgUrl from "../src/assets/astoria-gouv.png";
 
 const { meta, getStory } = getStoryFactory({
     sectionName,
     "wrappedComponent": { "LanguageSelect": Story },
     "description": `
-- [See source code](https://github.com/skygenesisenterprise/react-sds/blob/main/src/Header/LanguageSelect.tsx)  
+- [See source code](https://github.com/codegouvaor/react-ads/blob/main/src/Header/LanguageSelect.tsx)  
   
 
 
@@ -18,12 +18,12 @@ const { meta, getStory } = getStoryFactory({
 
 \`\`\`tsx  
 
-import { Header as SDSHeader } from "@skygenesisenterprise/react-sds/Header";
+import { Header as AdsHeader } from "@codegouvaor/react-ads/Header";
 import { LanguageSelect } from "./LanguageSelect";
 
 export function Header() {
     return (
-        <SDSHeader
+        <AdsHeader
             quickAccessItems={[
                 <LanguageSelect />
             ]}
@@ -40,7 +40,7 @@ export function Header() {
 import { 
     LanguageSelect as LanguageSelect_base, 
     addLanguageSelectTranslations 
-} from "@skygenesisenterprise/react-sds/LanguageSelect";
+} from "@codegouvaor/react-ads/LanguageSelect";
 import { useLang, languages } from "i18n"; // i18nifty
 
 type Props = {
@@ -97,14 +97,14 @@ export default meta;
 export const SimpleHeader = getStory({});
 
 const identity = {
-    imgUrl: sgeIdentityImgUrl,
-    alt: "Sky Genesis Enterprise",
-    institution: "Sky Genesis Enterprise"
+    imgUrl: astoriaGouvImgUrl,
+    alt: "République d'Astoria",
+    institution: "Gouvernement"
 };
 
 const homeLinkProps = {
     "href": "#",
-    "title": "Accueil - Sky Genesis Enterprise"
+    "title": "Accueil - Gouvernement de la République d'Astoria"
 };
 
 type Language = "fr" | "en";

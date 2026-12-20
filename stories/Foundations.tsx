@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 /**
  * Helpers for the "Foundations" Storybook page (stories/foundations.stories.mdx).
- * The galleries read the `--sge-*` custom properties from the live stylesheet
+ * The galleries read the `--ads-*` custom properties from the live stylesheet
  * (`../dist/main.css` is imported by the page), so the shown values always match
  * the tokens actually loaded — light or dark scheme.
  */
@@ -47,12 +47,7 @@ const cssVariableNames: Record<string, string[]> = {
     "breakpoints": ["sm", "md", "lg", "xl"]
 };
 
-const fontFamilyVariableNames = [
-    "font-family-base",
-    "font-family-heading",
-    "font-family-sans",
-    "font-family-mono"
-];
+const fontFamilyVariableNames = ["font-family-base", "font-family-heading", "font-family-sans", "font-family-mono"];
 
 const fontSizeVariableNames = ["xs", "sm", "md", "lg", "xl", "2xl", "3xl"];
 
@@ -65,26 +60,21 @@ function getCssVariable(variable: string): string {
         return "";
     }
 
-    const value = getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
+    const value = getComputedStyle(document.documentElement)
+        .getPropertyValue(variable)
+        .trim();
 
     return value === "" ? `var(${variable})` : value;
 }
 
-export function FoundationsSection(params: {
-    title: string;
-    description?: ReactNode;
-    children: ReactNode;
-}) {
+export function FoundationsSection(params: { title: string; description?: ReactNode; children: ReactNode }) {
     const { title, description, children } = params;
 
     return (
         <section style={{ "marginBlock": "3rem" }}>
             <h2
                 id={title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
-                style={{
-                    "borderBottom": "1px solid var(--sge-color-border)",
-                    "paddingBottom": "0.5rem"
-                }}
+                style={{ "borderBottom": "1px solid var(--ads-color-border)", "paddingBottom": "0.5rem" }}
             >
                 {title}
             </h2>
@@ -108,19 +98,15 @@ export function FoundationsSwatchGrid(params: { children: ReactNode }) {
     );
 }
 
-export function FoundationsSwatch(params: {
-    variable: string;
-    style?: React.CSSProperties;
-    children?: ReactNode;
-}) {
+export function FoundationsSwatch(params: { variable: string; style?: React.CSSProperties; children?: ReactNode }) {
     const { variable, style, children } = params;
     const value = getCssVariable(variable);
 
     return (
         <div
             style={{
-                "border": "1px solid var(--sge-color-border)",
-                "borderRadius": "var(--sge-radius-md)",
+                "border": "1px solid var(--ads-color-border)",
+                "borderRadius": "var(--ads-radius-md)",
                 "overflow": "hidden",
                 ...style
             }}
@@ -133,9 +119,7 @@ export function FoundationsSwatch(params: {
             />
             <div style={{ "padding": "0.75rem", "fontSize": "0.8rem" }}>
                 <div style={{ "fontWeight": 600 }}>{variable}</div>
-                <div style={{ "color": "var(--sge-color-text-muted)", "wordBreak": "break-all" }}>
-                    {value}
-                </div>
+                <div style={{ "color": "var(--ads-color-text-muted)", "wordBreak": "break-all" }}>{value}</div>
                 {children}
             </div>
         </div>
@@ -146,7 +130,7 @@ export function ColorTokens() {
     return (
         <FoundationsSwatchGrid>
             {cssVariableNames.colors.map(variable => (
-                <FoundationsSwatch key={variable} variable={`--sge-color-${variable}`} />
+                <FoundationsSwatch key={variable} variable={`--ads-color-${variable}`} />
             ))}
         </FoundationsSwatchGrid>
     );
@@ -156,17 +140,15 @@ export function TypographyTokens() {
     return (
         <div>
             {fontFamilyVariableNames.map(variable => {
-                const cssVariable = `--sge-${variable}`;
+                const cssVariable = `--ads-${variable}`;
 
                 return (
                     <div key={variable} style={{ "marginBlock": "1rem" }}>
-                        <div
-                            style={{ "fontSize": "0.8rem", "color": "var(--sge-color-text-muted)" }}
-                        >
+                        <div style={{ "fontSize": "0.8rem", "color": "var(--ads-color-text-muted)" }}>
                             {cssVariable} — {getCssVariable(cssVariable)}
                         </div>
                         <div style={{ "fontFamily": `var(${cssVariable})`, "fontSize": "1.25rem" }}>
-                            La Sky Genesis Enterprise — ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+                            La République d'Astoria — ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
                         </div>
                     </div>
                 );
@@ -182,33 +164,29 @@ export function TypographyTokens() {
                 </thead>
                 <tbody>
                     {fontSizeVariableNames.map(variable => {
-                        const cssVariable = `--sge-font-size-${variable}`;
+                        const cssVariable = `--ads-font-size-${variable}`;
 
                         return (
                             <tr key={variable}>
                                 <td style={tdStyle}>{cssVariable}</td>
                                 <td style={tdStyle}>{getCssVariable(cssVariable)}</td>
-                                <td style={{ ...tdStyle, "fontSize": `var(${cssVariable})` }}>
-                                    Aa
-                                </td>
+                                <td style={{ ...tdStyle, "fontSize": `var(${cssVariable})` }}>Aa</td>
                             </tr>
                         );
                     })}
                     {fontWeightVariableNames.map(variable => {
-                        const cssVariable = `--sge-font-weight-${variable}`;
+                        const cssVariable = `--ads-font-weight-${variable}`;
 
                         return (
                             <tr key={variable}>
                                 <td style={tdStyle}>{cssVariable}</td>
                                 <td style={tdStyle}>{getCssVariable(cssVariable)}</td>
-                                <td style={{ ...tdStyle, "fontWeight": `var(${cssVariable})` }}>
-                                    Aa
-                                </td>
+                                <td style={{ ...tdStyle, "fontWeight": `var(${cssVariable})` }}>Aa</td>
                             </tr>
                         );
                     })}
                     {lineHeightVariableNames.map(variable => {
-                        const cssVariable = `--sge-line-height-${variable}`;
+                        const cssVariable = `--ads-line-height-${variable}`;
 
                         return (
                             <tr key={variable}>
@@ -229,12 +207,12 @@ export function TypographyTokens() {
 const thStyle: React.CSSProperties = {
     "textAlign": "left",
     "padding": "0.5rem 1rem 0.5rem 0",
-    "borderBottom": "2px solid var(--sge-color-border)"
+    "borderBottom": "2px solid var(--ads-color-border)"
 };
 
 const tdStyle: React.CSSProperties = {
     "padding": "0.5rem 1rem 0.5rem 0",
-    "borderBottom": "1px solid var(--sge-color-border)",
+    "borderBottom": "1px solid var(--ads-color-border)",
     "fontSize": "0.85rem"
 };
 
@@ -242,45 +220,17 @@ export function SpacingTokens() {
     return (
         <div>
             {cssVariableNames.spacing.map(step => {
-                const cssVariable = `--sge-space-${step}`;
+                const cssVariable = `--ads-space-${step}`;
 
                 return (
-                    <div
-                        key={step}
-                        style={{
-                            "display": "flex",
-                            "alignItems": "center",
-                            "gap": "1rem",
-                            "marginBlock": "0.5rem"
-                        }}
-                    >
-                        <div
-                            style={{
-                                "width": "10rem",
-                                "fontSize": "0.8rem",
-                                "color": "var(--sge-color-text-muted)"
-                            }}
-                        >
+                    <div key={step} style={{ "display": "flex", "alignItems": "center", "gap": "1rem", "marginBlock": "0.5rem" }}>
+                        <div style={{ "width": "10rem", "fontSize": "0.8rem", "color": "var(--ads-color-text-muted)" }}>
                             {cssVariable}
                             <br />
                             {getCssVariable(cssVariable)}
                         </div>
-                        <div
-                            style={{
-                                "flex": 1,
-                                "display": "flex",
-                                "alignItems": "center",
-                                "gap": "0.5rem"
-                            }}
-                        >
-                            <div
-                                style={{
-                                    "width": `var(${cssVariable})`,
-                                    "maxWidth": "100%",
-                                    "height": "1.5rem",
-                                    "background": "var(--sge-color-primary)"
-                                }}
-                            />
+                        <div style={{ "flex": 1, "display": "flex", "alignItems": "center", "gap": "0.5rem" }}>
+                            <div style={{ "width": `var(${cssVariable})`, "maxWidth": "100%", "height": "1.5rem", "background": "var(--ads-color-primary)" }} />
                         </div>
                     </div>
                 );
@@ -299,16 +249,14 @@ export function RadiusTokens() {
                             "width": "6rem",
                             "height": "6rem",
                             "margin": "0 auto 0.5rem",
-                            "border": "1px solid var(--sge-color-border)",
-                            "background": "var(--sge-color-surface-muted)",
-                            "borderRadius": `var(--sge-radius-${variable})`
+                            "border": "1px solid var(--ads-color-border)",
+                            "background": "var(--ads-color-surface-muted)",
+                            "borderRadius": `var(--ads-radius-${variable})`
                         }}
                     />
-                    <div style={{ "fontSize": "0.8rem", "fontWeight": 600 }}>
-                        --sge-radius-{variable}
-                    </div>
-                    <div style={{ "fontSize": "0.8rem", "color": "var(--sge-color-text-muted)" }}>
-                        {getCssVariable(`--sge-radius-${variable}`)}
+                    <div style={{ "fontSize": "0.8rem", "fontWeight": 600 }}>--ads-radius-{variable}</div>
+                    <div style={{ "fontSize": "0.8rem", "color": "var(--ads-color-text-muted)" }}>
+                        {getCssVariable(`--ads-radius-${variable}`)}
                     </div>
                 </div>
             ))}
@@ -324,16 +272,14 @@ export function ElevationTokens() {
                     <div
                         style={{
                             "height": "6rem",
-                            "background": "var(--sge-color-background)",
-                            "border": "1px solid var(--sge-color-border)",
-                            "borderRadius": "var(--sge-radius-md)",
-                            "boxShadow": `var(--sge-elevation-${variable})`
+                            "background": "var(--ads-color-background)",
+                            "border": "1px solid var(--ads-color-border)",
+                            "borderRadius": "var(--ads-radius-md)",
+                            "boxShadow": `var(--ads-elevation-${variable})`
                         }}
                     />
-                    <div
-                        style={{ "padding": "0.75rem 0", "fontSize": "0.8rem", "fontWeight": 600 }}
-                    >
-                        --sge-elevation-{variable}
+                    <div style={{ "padding": "0.75rem 0", "fontSize": "0.8rem", "fontWeight": 600 }}>
+                        --ads-elevation-{variable}
                     </div>
                 </div>
             ))}
@@ -357,8 +303,8 @@ function MotionSample(params: { cssVariable: string }) {
                 style={{
                     "width": "4rem",
                     "height": "0.5rem",
-                    "background": "var(--sge-color-primary)",
-                    "borderRadius": "var(--sge-radius-full)",
+                    "background": "var(--ads-color-primary)",
+                    "borderRadius": "var(--ads-radius-full)",
                     "transform": isMoved ? "translateX(2rem)" : undefined,
                     "transition": `transform var(${cssVariable})`
                 }}
@@ -379,7 +325,7 @@ export function MotionTokens() {
             </thead>
             <tbody>
                 {cssVariableNames.motion.map(variable => {
-                    const cssVariable = `--sge-${variable}`;
+                    const cssVariable = `--ads-${variable}`;
 
                     return (
                         <tr key={variable}>

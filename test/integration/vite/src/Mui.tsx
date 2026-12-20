@@ -1,7 +1,7 @@
 import * as React from "react";
-import { MuiSdsThemeProvider } from "@skygenesisenterprise/react-sds/mui";
+import { MuiDsfrThemeProvider } from "@codegouvaor/react-ads/mui";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
-import { useIsDark } from "@skygenesisenterprise/react-sds/useIsDark";
+import { useIsDark } from "@codegouvaor/react-ads/useIsDark";
 import TextField from '@mui/material/TextField';
 import Autocomplete from '@mui/material/Autocomplete';
 import Stack from '@mui/material/Stack';
@@ -76,9 +76,9 @@ export function Mui() {
 
 	return (
 		isProviderEnabled ? (
-			<MuiSdsThemeProvider>
+			<MuiDsfrThemeProvider>
 				<Children />
-			</MuiSdsThemeProvider>
+			</MuiDsfrThemeProvider>
 		) : (
 			<ThemeProvider theme={isDark ? muiDefaultDarkTheme : muiDefaultLightTheme}>
 				<Children />

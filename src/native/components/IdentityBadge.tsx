@@ -1,14 +1,14 @@
 /**
- * SDS Native `IdentityBadge` — compact identity / trust label.
+ * ADS Native `IdentityBadge` — compact identity / trust label.
  *
- * Generic across applications: renders a short label with an optional leading
- * icon. No product-specific logic.
+ * Generic across government apps: renders a short label with an optional leading
+ * icon. No MyGouv-specific logic.
  */
 
 import * as React from "react";
 import { View, Text } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import { useSDSTheme } from "../theme";
+import { useADSTheme } from "../theme";
 import { Icon } from "../primitives";
 
 export type IdentityBadgeProps = {
@@ -22,16 +22,14 @@ export type IdentityBadgeProps = {
 export function IdentityBadge(props: IdentityBadgeProps) {
     const { children, icon, accessibilityLabel, style, testID } = props;
 
-    const { colors, tokens } = useSDSTheme();
+    const { colors, tokens } = useADSTheme();
 
     return (
         <View
             testID={testID}
             accessible
             accessibilityRole="text"
-            accessibilityLabel={
-                accessibilityLabel ?? (typeof children === "string" ? children : undefined)
-            }
+            accessibilityLabel={accessibilityLabel ?? (typeof children === "string" ? children : undefined)}
             style={[
                 {
                     flexDirection: "row",
@@ -48,9 +46,7 @@ export function IdentityBadge(props: IdentityBadgeProps) {
                 style
             ]}
         >
-            {icon !== undefined && (
-                <Icon name={icon} size={tokens.dimensions.iconSm} color={colors.primary} />
-            )}
+            {icon !== undefined && <Icon name={icon} size={tokens.dimensions.iconSm} color={colors.primary} />}
             <Text
                 style={{
                     color: colors.text,

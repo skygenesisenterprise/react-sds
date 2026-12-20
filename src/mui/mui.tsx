@@ -17,10 +17,10 @@ import { Global, css } from "@emotion/react";
 import { getAssetUrl } from "../tools/getAssetUrl";
 import { IsGovProvider } from "./useIsGov";
 import { DisplayArtworkWhiteLabelProvider } from "../Display/Artwork/ArtworkWhiteLabel/DisplayArtworkWhiteLabelProvider";
-import marianneFaviconSvgUrl from "../legacy/favicon/favicon.svg";
+import marianneFaviconSvgUrl from "../dsfr/favicon/favicon.svg";
 import blankFaviconSvgUrl from "../assets/blank-favicon.svg";
 
-export function getMuiLegacyThemeOptions(params: {
+export function getMuiDsfrThemeOptions(params: {
     isDark: boolean;
     breakpointsValues: BreakpointsValues;
 }): mui.ThemeOptions {
@@ -138,11 +138,11 @@ export function getMuiLegacyThemeOptions(params: {
                 typeof abs === "string"
                     ? abs
                     : abs === 0
-                      ? 0
-                      : (() => {
-                            const value = values[abs - 1];
-                            return value === undefined ? abs : value;
-                        })();
+                    ? 0
+                    : (() => {
+                          const value = values[abs - 1];
+                          return value === undefined ? abs : value;
+                      })();
         })(),
         "shadows": (() => {
             const [, , , , , , , , ...rest] = mui.createTheme().shadows;
@@ -196,7 +196,7 @@ export function getMuiLegacyThemeOptions(params: {
                         "margin": "unset"
                     },
                     "selectLabel": {
-                        //Fixes: https://github.com/skygenesisenterprise/react-sds/assets/6702424/678a7f69-d4e8-4897-85f0-65c605b46900
+                        //Fixes: https://github.com/codegouvaor/react-ads/assets/6702424/678a7f69-d4e8-4897-85f0-65c605b46900
                         "margin": "unset"
                     }
                 }
@@ -339,16 +339,16 @@ export function getMuiLegacyThemeOptions(params: {
  *
  * @returns — A complete, ready-to-use mui theme object.
  */
-export function createMuiLegacyTheme(
+export function createMuiDsfrTheme(
     params: { isDark: boolean; breakpointsValues: BreakpointsValues },
     ...args: object[]
 ): mui.Theme {
-    const muiTheme = mui.createTheme(getMuiLegacyThemeOptions(params), ...args);
+    const muiTheme = mui.createTheme(getMuiDsfrThemeOptions(params), ...args);
 
     return muiTheme;
 }
 
-export function createMuiSdsThemeProvider(params: {
+export function createMuiDsfrThemeProvider(params: {
     useIsDark?: () => { isDark: boolean };
     augmentMuiTheme?: (params: {
         /** WARNING: The types is lying here.
@@ -366,7 +366,7 @@ export function createMuiSdsThemeProvider(params: {
         /** If you have implemented theme augmentation */
     };
 
-    function MuiSdsThemeProvider(props: Props) {
+    function MuiDsfrThemeProvider(props: Props) {
         const { children } = props;
 
         const { isDark } = useIsDark_props();
@@ -374,7 +374,7 @@ export function createMuiSdsThemeProvider(params: {
         const { breakpointsValues } = useBreakpointsValuesPx();
 
         const theme = useMemo(() => {
-            const nonAugmentedMuiTheme = createMuiLegacyTheme({ isDark, breakpointsValues });
+            const nonAugmentedMuiTheme = createMuiDsfrTheme({ isDark, breakpointsValues });
 
             return augmentMuiTheme === undefined
                 ? nonAugmentedMuiTheme
@@ -387,14 +387,14 @@ export function createMuiSdsThemeProvider(params: {
         return <mui.ThemeProvider theme={theme}>{children}</mui.ThemeProvider>;
     }
 
-    return { MuiSdsThemeProvider };
+    return { MuiDsfrThemeProvider };
 }
 
-export const { MuiSdsThemeProvider } = createMuiSdsThemeProvider({});
+export const { MuiDsfrThemeProvider } = createMuiDsfrThemeProvider({});
 
-export default MuiSdsThemeProvider;
+export default MuiDsfrThemeProvider;
 
-export function createLegacyCustomBrandingProvider(params: {
+export function createDsfrCustomBrandingProvider(params: {
     createMuiTheme: (params: {
         isDark: boolean;
         /**
@@ -413,9 +413,9 @@ export function createLegacyCustomBrandingProvider(params: {
         const { breakpointsValues } = useBreakpointsValuesPx();
 
         const { theme, isGov, faviconUrl_userProvided } = useMemo(() => {
-            const theme_gov = createMuiLegacyTheme({ isDark, breakpointsValues });
+            const theme_gov = createMuiDsfrTheme({ isDark, breakpointsValues });
 
-            // @ts-expect-error: Technic to detect if user is using the institutional theme
+            // @ts-expect-error: Technic to detect if user is using the government theme
             theme_gov.palette.isGov = true;
 
             const { theme, faviconUrl: faviconUrl_userProvided } = createMuiTheme({
@@ -496,7 +496,7 @@ export function createLegacyCustomBrandingProvider(params: {
         }, [faviconUrl]);
     }
 
-    function LegacyCustomBrandingProvider(props: { children: ReactNode }) {
+    function DsfrCustomBrandingProvider(props: { children: ReactNode }) {
         const { children } = props;
 
         const { theme, isGov, faviconUrl_userProvided } = useMuiTheme();
@@ -601,5 +601,5 @@ export function createLegacyCustomBrandingProvider(params: {
         );
     }
 
-    return { LegacyCustomBrandingProvider };
+    return { DsfrCustomBrandingProvider };
 }

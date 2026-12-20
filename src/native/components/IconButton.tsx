@@ -1,11 +1,11 @@
 /**
- * SDS Native `IconButton`.
+ * ADS Native `IconButton`.
  */
 
 import * as React from "react";
 import { Pressable } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import { useSDSTheme } from "../theme";
+import { useADSTheme } from "../theme";
 import { Icon } from "../primitives";
 
 export type IconButtonProps = {
@@ -36,7 +36,7 @@ export function IconButton(props: IconButtonProps) {
         testID
     } = props;
 
-    const { colors, tokens } = useSDSTheme();
+    const { colors, tokens } = useADSTheme();
 
     const iconSize = size ?? tokens.dimensions.iconMd;
     const target = tokens.dimensions.touchTarget;

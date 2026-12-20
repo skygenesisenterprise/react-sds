@@ -6,9 +6,9 @@ import { join as pathJoin, relative as pathRelative } from "path";
  * `dist/`, so that every declared target is guaranteed to exist after `pnpm build`.
  *
  * The previous approach relied on a single `"./*"` wildcard mapping to `"./dist/*"`.
- * That never resolves: for a subpath like `@skygenesisenterprise/react-sds/Header` the target
+ * That never resolves: for a subpath like `@codegouvaor/react-ads/Header` the target
  * becomes `./dist/Header`, which is a directory (Node.js does not fall back to
- * `index.js`) and for `@skygenesisenterprise/react-sds/SkipLinks` it becomes the extension-less
+ * `index.js`) and for `@codegouvaor/react-ads/SkipLinks` it becomes the extension-less
  * `./dist/SkipLinks` (Node.js does not append `.js`). This is exactly the `TS2307`
  * / `MODULE_NOT_FOUND` seen in consumer projects.
  *
@@ -27,19 +27,12 @@ export type ExportsTarget =
 
 export type ExportsMap = Record<string, ExportsTarget>;
 
-/**
- * Files shipped verbatim (stylesheets, images, and the script assets consumed as-is such
- * as the Tailwind preset) get an export that keeps their extension, e.g.
- * `./assets/tailwind-preset.cjs` -> `./dist/assets/tailwind-preset.cjs`, with no `types`
- * condition (they ship no declaration). The short `./tailwind-preset` alias is declared in
- * SPECIAL_EXPORTS.
- */
-const EXTENSIONED_ASSET_FILES = [".css", ".svg", ".png", ".scss", ".cjs", ".mjs"] as const;
+const EXTENSIONED_ASSET_FILES = [".css", ".svg", ".png", ".scss"] as const;
 
 /**
  * Entries that are not derivable from the `dist/` file tree alone, or that need to
  * stay exactly as they are (root entry, server-only Discord alias, runtime/CSS
- * artifacts, the vendored legacy CSS tree shipped under `dist/legacy`, package.json).
+ * artifacts, the legacy DSFR CSS tree shipped at the package root, package.json).
  */
 const SPECIAL_EXPORTS: ExportsMap = {
     ".": {
@@ -53,22 +46,15 @@ const SPECIAL_EXPORTS: ExportsMap = {
     "./main.css": "./dist/main.css",
     "./early-color-scheme.js": "./dist/early-color-scheme.js",
     "./package.json": "./package.json",
-    "./legacy/*": "./dist/legacy/*",
-    // The complete institutional CSS foundation, importable as a single subpath.
-    "./styles": "./dist/styles/index.css",
-    // Tokens only: the `--sge-*` custom properties, no reset and no base styles.
-    "./tokens": "./dist/styles/tokens.css",
-    // Tailwind v3 preset (opt-in adapter, shipped in the same package).
-    "./tailwind-preset": "./dist/assets/tailwind-preset.cjs"
+    "./dsfr/*": "./dsfr/*"
 };
 
 /**
  * Directories of `dist/` that are build/local-linking artifacts and must never be
- * declared in `exports` individually (`bin/` is the CLI, `src/` is only copied for local
- * linking, `legacy/` is exposed through the single `./legacy/*` wildcard and `favicon/`
- * is referenced by the legacy stylesheet).
+ * declared in `exports` (`bin/` is the CLI, `src/` is only copied for local linking,
+ * `dsfr/`/`favicon/` are shipped as-is at the package root).
  */
-const EXCLUDED_DIR_NAMES = new Set(["bin", "src", "legacy", "favicon"]);
+const EXCLUDED_DIR_NAMES = new Set(["bin", "src", "dsfr", "favicon"]);
 
 const walk = (dirPath: string): string[] =>
     fs.readdirSync(dirPath, { "withFileTypes": true }).reduce<string[]>((filePaths, dirent) => {

@@ -2,8 +2,8 @@
 Run the App:  
 
 ```bash
-git clone https://github.com/skygenesisenterprise/react-sds
-cd react-sds
+git clone https://github.com/codegouvaor/react-ads
+cd react-ads
 yarn
 yarn start-next-appdir
 ```

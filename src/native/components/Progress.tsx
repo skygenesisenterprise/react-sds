@@ -1,11 +1,11 @@
 /**
- * SDS Native `Progress` (progress bar).
+ * ADS Native `Progress` (progress bar).
  */
 
 import * as React from "react";
 import { View, Text } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import { useSDSTheme } from "../theme";
+import { useADSTheme } from "../theme";
 
 export type ProgressProps = {
     /** Progress 0..100. */
@@ -20,9 +20,16 @@ export type ProgressProps = {
 };
 
 export function Progress(props: ProgressProps) {
-    const { value, showLabel, accessibilityLabel, size = "md", style, testID } = props;
+    const {
+        value,
+        showLabel,
+        accessibilityLabel,
+        size = "md",
+        style,
+        testID
+    } = props;
 
-    const { colors, tokens } = useSDSTheme();
+    const { colors, tokens } = useADSTheme();
 
     const clamped = Math.max(0, Math.min(100, value));
     const height = size === "sm" ? 6 : 10;

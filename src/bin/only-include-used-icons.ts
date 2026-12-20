@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 
 /**
- * This script is ran with `npx react-sds include-used-icons`
+ * This script is ran with `npx react-ads include-used-icons`
  * It scans your codebase to find which icons are used and only include those in the final build.
- * Do do that it patches the node_modules/@skygenesisenterprise/react-sds/dist/utility/icons/icons.css file
- * and the public/legacy/utility/icons/icons.css file (if applicable, not in Next.js for example).
+ * Do do that it patches the node_modules/@codegouvaor/react-ads/dist/utility/icons/icons.css file
+ * and the public/dsfr/utility/icons/icons.css file (if applicable, not in Next.js for example).
  * The script can figure out where your node_modules and public directories are.
  *
  * There are two optional arguments that you can use:
@@ -31,20 +31,20 @@ import { modifyHtmlHrefs } from "./tools/modifyHtmlHrefs";
 
 export const PATH_OF_ICONS_JSON = pathJoin("utility", "icons", "icons.json");
 
-export const PATH_OF_PATCHED_RAW_CSS_CODE_FOR_COMPAT_WITH_REMIXICON_RELATIVE_TO_legacy = pathJoin(
+export const PATH_OF_PATCHED_RAW_CSS_CODE_FOR_COMPAT_WITH_REMIXICON_RELATIVE_TO_DSFR = pathJoin(
     "utility",
     "icons",
-    "legacy_remixicon.css"
+    "dsfr_remixicon.css"
 );
 
-export type Icon = Icon.Legacy | Icon.Remixicon;
+export type Icon = Icon.Dsfr | Icon.Remixicon;
 
 export namespace Icon {
     export type Common = {
         iconId: string;
     };
 
-    export type Legacy = Common & {
+    export type Dsfr = Common & {
         prefix: "fr-icon-";
         svgRelativePath: string;
     };
@@ -55,7 +55,7 @@ export namespace Icon {
     };
 }
 
-type IconLike = Icon.Legacy | Omit<Icon.Remixicon, "rawSvgCode">;
+type IconLike = Icon.Dsfr | Omit<Icon.Remixicon, "rawSvgCode">;
 
 export function generateIconsRawCssCode(params: {
     usedIcons: IconLike[];
@@ -112,13 +112,13 @@ export function generateIconsRawCssCode(params: {
 type CommandContext = {
     projectDirPath: string;
     srcFilePaths: string[];
-    legacyDirPath: string;
+    dsfrDirPath: string;
     spaParams:
         | {
-              legacyDirPath_static: string;
-              // Undefined whenever public/legacy exists but no index.html was found to add
+              dsfrDirPath_static: string;
+              // Undefined whenever public/dsfr exists but no index.html was found to add
               // a cache busting query parameter to: a project that used to be a Vite/CRA
-              // app and lost its index.html, or a public/legacy that was committed or
+              // app and lost its index.html, or a public/dsfr that was committed or
               // restored by other means. Not reachable through copy-static-assets, which
               // resolves index.html through the same two paths as this script and asserts
               // "Can't locate your index.html file." before creating anything.
@@ -128,7 +128,7 @@ type CommandContext = {
     isSilent: boolean;
 };
 
-const SGE_PACKAGE_NAME: string = JSON.parse(
+const CODEGOUV_REACT_DSFR: string = JSON.parse(
     fs.readFileSync(pathJoin(getProjectRoot(), "package.json")).toString("utf8")
 )["name"];
 
@@ -152,7 +152,7 @@ async function getCommandContext(args: string[]): Promise<CommandContext> {
     special_case_for_our_storybook: {
         const projectDirPath = process.cwd();
 
-        const isProjectPathReactLegacy = await (async () => {
+        const isProjectPathReactDsfr = await (async () => {
             const packageJsonFilePath = pathJoin(projectDirPath, "package.json");
 
             if (!(await existsAsync(packageJsonFilePath))) {
@@ -161,10 +161,10 @@ async function getCommandContext(args: string[]): Promise<CommandContext> {
 
             const packageJson = JSON.parse((await readFile(packageJsonFilePath)).toString("utf8"));
 
-            return packageJson["name"] === SGE_PACKAGE_NAME;
+            return packageJson["name"] === CODEGOUV_REACT_DSFR;
         })();
 
-        if (!isProjectPathReactLegacy) {
+        if (!isProjectPathReactDsfr) {
             break special_case_for_our_storybook;
         }
 
@@ -202,7 +202,7 @@ async function getCommandContext(args: string[]): Promise<CommandContext> {
         return {
             projectDirPath,
             srcFilePaths,
-            "legacyDirPath": pathJoin(projectDirPath, "dist", "legacy"),
+            "dsfrDirPath": pathJoin(projectDirPath, "dist", "dsfr"),
             "spaParams": undefined,
             "isSilent": false
         };
@@ -218,7 +218,7 @@ async function getCommandContext(args: string[]): Promise<CommandContext> {
         );
 
         const doesExist = await existsAsync(
-            pathJoin(...[nodeModulesDirPath, ...SGE_PACKAGE_NAME.split("/")])
+            pathJoin(...[nodeModulesDirPath, ...CODEGOUV_REACT_DSFR.split("/")])
         );
 
         if (!doesExist) {
@@ -228,25 +228,22 @@ async function getCommandContext(args: string[]): Promise<CommandContext> {
         return nodeModulesDirPath;
     })(0);
 
-    const legacyDirPath = pathJoin(
-        ...[nodeModulesDirPath, ...SGE_PACKAGE_NAME.split("/"), "dist", "legacy"]
+    const dsfrDirPath = pathJoin(
+        ...[nodeModulesDirPath, ...CODEGOUV_REACT_DSFR.split("/"), "dsfr"]
     );
 
-    const legacyDirPath_static = await (async () => {
-        const legacyDirPath_static = pathJoin(
-            await readPublicDirPath({ projectDirPath }),
-            "legacy"
-        );
+    const dsfrDirPath_static = await (async () => {
+        const dsfrDirPath_static = pathJoin(await readPublicDirPath({ projectDirPath }), "dsfr");
 
-        if (!(await existsAsync(legacyDirPath_static))) {
+        if (!(await existsAsync(dsfrDirPath_static))) {
             return undefined;
         }
 
-        return legacyDirPath_static;
+        return dsfrDirPath_static;
     })();
 
     const htmlFilePath = await (async () => {
-        if (legacyDirPath_static === undefined) {
+        if (dsfrDirPath_static === undefined) {
             return undefined;
         }
 
@@ -261,11 +258,11 @@ async function getCommandContext(args: string[]): Promise<CommandContext> {
         }
 
         cra: {
-            if (legacyDirPath_static === undefined) {
+            if (dsfrDirPath_static === undefined) {
                 break cra;
             }
 
-            const filePath = pathJoin(pathDirname(legacyDirPath_static), "index.html");
+            const filePath = pathJoin(pathDirname(dsfrDirPath_static), "index.html");
 
             if (!fs.existsSync(filePath)) {
                 break cra;
@@ -303,7 +300,7 @@ async function getCommandContext(args: string[]): Promise<CommandContext> {
                             pathJoin(projectDirPath, relativeDirPath, PATH_OF_ICONS_JSON)
                         )
                     ) {
-                        // We don't want to search in public/legacy
+                        // We don't want to search in public/dsfr
                         return false;
                     }
 
@@ -349,7 +346,11 @@ async function getCommandContext(args: string[]): Promise<CommandContext> {
                             return false;
                         }
 
-                        for (const packageName of [SGE_PACKAGE_NAME, "@gouvfr/dsfr"]) {
+                        for (const packageName of [
+                            CODEGOUV_REACT_DSFR,
+                            "@gouvfr/dsfr",
+                            "@dataesr/react-ads"
+                        ]) {
                             if (
                                 Object.keys({
                                     ...parsedPackageJson["dependencies"],
@@ -366,7 +367,7 @@ async function getCommandContext(args: string[]): Promise<CommandContext> {
 
                     if (
                         pathDirname(relativeDirPath).endsWith(
-                            pathJoin(...SGE_PACKAGE_NAME.split("/"))
+                            pathJoin(...CODEGOUV_REACT_DSFR.split("/"))
                         )
                     ) {
                         return pathBasename(relativeDirPath) === "src";
@@ -400,14 +401,14 @@ async function getCommandContext(args: string[]): Promise<CommandContext> {
     return {
         projectDirPath,
         srcFilePaths,
-        legacyDirPath,
+        dsfrDirPath,
         "spaParams": (() => {
-            if (legacyDirPath_static === undefined) {
+            if (dsfrDirPath_static === undefined) {
                 return undefined;
             }
 
             return {
-                legacyDirPath_static,
+                dsfrDirPath_static,
                 htmlFilePath
             };
         })(),
@@ -421,31 +422,29 @@ export async function main(args: string[]) {
     const log = commandContext.isSilent ? undefined : console.log;
 
     const icons: Icon[] = JSON.parse(
-        (await readFile(pathJoin(commandContext.legacyDirPath, PATH_OF_ICONS_JSON))).toString(
-            "utf8"
-        )
+        (await readFile(pathJoin(commandContext.dsfrDirPath, PATH_OF_ICONS_JSON))).toString("utf8")
     );
 
     const { usedIconClassNames } = await (async function getUsedIconClassNames() {
-        const prefixes = { "prefixLegacy": "fr-icon-", "prefixRemixIcon": "ri-" } as const;
+        const prefixes = { "prefixDsfr": "fr-icon-", "prefixRemixIcon": "ri-" } as const;
 
         assert<Equals<(typeof prefixes)[keyof typeof prefixes], Icon["prefix"]>>();
 
-        const { prefixLegacy, prefixRemixIcon, ...rest } = prefixes;
+        const { prefixDsfr, prefixRemixIcon, ...rest } = prefixes;
 
         assert<Equals<keyof typeof rest, never>>();
 
-        const { availableLegacyIconClassNames, availableRemixiconIconClassNames } = (() => {
+        const { availableDsfrIconClassNames, availableRemixiconIconClassNames } = (() => {
             const allAvailableIconClassNames = icons.map(
                 ({ prefix, iconId }) => `${prefix}${iconId}`
             );
 
-            const availableLegacyIconClassNames: string[] = [];
+            const availableDsfrIconClassNames: string[] = [];
             const availableRemixiconIconClassNames: string[] = [];
 
             allAvailableIconClassNames.forEach(className => {
-                if (className.startsWith(prefixLegacy)) {
-                    availableLegacyIconClassNames.push(className);
+                if (className.startsWith(prefixDsfr)) {
+                    availableDsfrIconClassNames.push(className);
                     return;
                 }
                 if (className.startsWith(prefixRemixIcon)) {
@@ -454,7 +453,7 @@ export async function main(args: string[]) {
                 }
             });
 
-            return { availableLegacyIconClassNames, availableRemixiconIconClassNames };
+            return { availableDsfrIconClassNames, availableRemixiconIconClassNames };
         })();
 
         const setUsedIconClassNames = new Set<string>();
@@ -464,9 +463,7 @@ export async function main(args: string[]) {
                 const rawFileContent = (await readFile(srcFilePath)).toString("utf8");
 
                 [
-                    ...(!rawFileContent.includes(prefixLegacy)
-                        ? []
-                        : availableLegacyIconClassNames),
+                    ...(!rawFileContent.includes(prefixDsfr) ? [] : availableDsfrIconClassNames),
                     ...(!rawFileContent.includes(prefixRemixIcon)
                         ? []
                         : availableRemixiconIconClassNames)
@@ -511,8 +508,8 @@ export async function main(args: string[]) {
             "patchedRawCssCodeForCompatWithRemixIcon": fs
                 .readFileSync(
                     pathJoin(
-                        commandContext.legacyDirPath,
-                        PATH_OF_PATCHED_RAW_CSS_CODE_FOR_COMPAT_WITH_REMIXICON_RELATIVE_TO_legacy
+                        commandContext.dsfrDirPath,
+                        PATH_OF_PATCHED_RAW_CSS_CODE_FOR_COMPAT_WITH_REMIXICON_RELATIVE_TO_DSFR
                     )
                 )
                 .toString("utf8"),
@@ -526,10 +523,10 @@ export async function main(args: string[]) {
     const iconsMinCssRelativePath = pathJoin("utility", "icons", "icons.min.css");
 
     await Promise.all(
-        [commandContext.legacyDirPath, commandContext.spaParams?.legacyDirPath_static]
+        [commandContext.dsfrDirPath, commandContext.spaParams?.dsfrDirPath_static]
             .filter(exclude(undefined))
-            .map(async legacyDirPath => {
-                const cssFilePath = pathJoin(legacyDirPath, iconsMinCssRelativePath);
+            .map(async dsfrDirPath => {
+                const cssFilePath = pathJoin(dsfrDirPath, iconsMinCssRelativePath);
 
                 if (Buffer.compare(await readFile(cssFilePath), rawIconCssCodeBuffer) === 0) {
                     return;
@@ -544,7 +541,7 @@ export async function main(args: string[]) {
     // NOTE: Deliberately outside of the `hasChanged` guard below. These three writes are
     // idempotent, and inside the guard a stale or hand reverted output could never be
     // repaired as long as icons.min.css itself did not change. Nothing else writes them:
-    // copy-legacy-to-public builds its keep list from the url() of legacy.min.css, so the
+    // copy-dsfr-to-public builds its keep list from the url() of dsfr.min.css, so the
     // icons and the hash query parameter are this script's responsibility alone.
     await Promise.all([
         (async function addHashQueryParameterInIndexHtml() {
@@ -579,10 +576,10 @@ export async function main(args: string[]) {
         })(),
         (async function generateUsedRemixiconFiles() {
             await Promise.all(
-                [commandContext.legacyDirPath, commandContext.spaParams?.legacyDirPath_static]
+                [commandContext.dsfrDirPath, commandContext.spaParams?.dsfrDirPath_static]
                     .filter(exclude(undefined))
-                    .map(async legacyDistDirPath => {
-                        const remixiconDirPath = pathJoin(legacyDistDirPath, "icons", "remixicon");
+                    .map(async dsfrDistDirPath => {
+                        const remixiconDirPath = pathJoin(dsfrDistDirPath, "icons", "remixicon");
 
                         fs.mkdirSync(remixiconDirPath, { "recursive": true });
 
@@ -600,19 +597,19 @@ export async function main(args: string[]) {
                     })
             );
         })(),
-        (async function copyUsedLegacyIconsToStatic() {
+        (async function copyUsedDsfrIconsToStatic() {
             if (commandContext.spaParams === undefined) {
                 return;
             }
 
-            const { legacyDirPath_static } = commandContext.spaParams;
+            const { dsfrDirPath_static } = commandContext.spaParams;
 
             await Promise.all(
                 usedIcons
                     .map(icon => (icon.prefix !== "fr-icon-" ? undefined : icon))
                     .filter(exclude(undefined))
                     .map(({ svgRelativePath }) =>
-                        ([commandContext.legacyDirPath, legacyDirPath_static] as const).map(
+                        ([commandContext.dsfrDirPath, dsfrDirPath_static] as const).map(
                             baseDirPath =>
                                 pathJoin(
                                     baseDirPath,

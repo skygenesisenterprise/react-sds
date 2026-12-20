@@ -1,2 +1,2 @@
 export { createGetHtmlAttributes } from "./getHtmlAttributes";
-export { SdsHeadBase, type SdsHeadProps } from "./SdsHead";
+export { DsfrHeadBase, type DsfrHeadProps } from "./DsfrHead";

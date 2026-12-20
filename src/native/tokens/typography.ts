@@ -1,14 +1,13 @@
 /**
- * SDS Native typography tokens.
+ * ADS Native typography tokens.
  *
  * Font sizes are given in points (numbers) as expected by React Native styles.
  * Weights use the React Native `FontWeight` string union.
  */
 
-export type SDSFontWeight =
-    "normal" | "bold" | "100" | "200" | "300" | "400" | "500" | "600" | "700" | "800" | "900";
+export type ADSFontWeight = "normal" | "bold" | "100" | "200" | "300" | "400" | "500" | "600" | "700" | "800" | "900";
 
-export type SDSTypographyTokens = {
+export type ADSTypographyTokens = {
     "fontFamily-sans": string;
     "fontFamily-serif": string;
     "fontFamily-mono": string;
@@ -19,10 +18,10 @@ export type SDSTypographyTokens = {
     "fontSize-xl": number;
     "fontSize-2xl": number;
     "fontSize-3xl": number;
-    "fontWeight-regular": SDSFontWeight;
-    "fontWeight-medium": SDSFontWeight;
-    "fontWeight-semibold": SDSFontWeight;
-    "fontWeight-bold": SDSFontWeight;
+    "fontWeight-regular": ADSFontWeight;
+    "fontWeight-medium": ADSFontWeight;
+    "fontWeight-semibold": ADSFontWeight;
+    "fontWeight-bold": ADSFontWeight;
     "lineHeight-body": number;
     "lineHeight-heading": number;
     "lineHeight-tight": number;
@@ -30,7 +29,7 @@ export type SDSTypographyTokens = {
     "lineHeight-relaxed": number;
 };
 
-export const sdsTypography: SDSTypographyTokens = {
+export const adsTypography: ADSTypographyTokens = {
     "fontFamily-sans": "System",
     "fontFamily-serif": "Georgia",
     "fontFamily-mono": "monospace",

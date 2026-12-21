@@ -15,6 +15,19 @@ import { siteAccountConfig } from "@/lib/site-config";
 import { SiteNavigation } from "./site-navigation";
 
 /**
+ * Display settings trigger — icon only, like the search trigger. The label
+ * stays in the DOM for assistive technologies.
+ */
+const displaySettingsItem: HeaderProps.QuickAccessItem = {
+  ...headerFooterDisplayItem,
+  buttonProps: {
+    ...headerFooterDisplayItem.buttonProps,
+    className: "sds-header__display-trigger",
+  },
+  text: <span className="sds-sr-only">{headerFooterDisplayItem.text}</span>,
+};
+
+/**
  * Sky Genesis Enterprise Header of the public portal.
  *
  * The SDS `Header` provides the institutional shell: brand lockup, quick
@@ -53,7 +66,7 @@ export function SiteHeader() {
       });
     }
 
-    items.push(headerFooterDisplayItem);
+    items.push(displaySettingsItem);
     return items;
   }, [isAuthenticated, isAuthLoading, t]);
 

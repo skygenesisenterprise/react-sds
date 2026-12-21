@@ -4,12 +4,13 @@ import * as React from "react";
 import { MegaMenu } from "@skygenesisenterprise/react-sds/MainNavigation/MegaMenu";
 import type { MegaMenuProps } from "@skygenesisenterprise/react-sds/MainNavigation/MegaMenu";
 import { useTranslations } from "next-intl";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import {
-  legalPaths,
-  primaryNavigation,
-  type NavigationSection,
-} from "@/lib/site-structure";
+  mainNav,
+  type NavColumn,
+  type NavGroup,
+  type NavLink,
+} from "../../../../../site";
 
 const DESKTOP_QUERY = "(min-width: 62rem)";
 const CLOSE_DELAY_MS = 300;
@@ -19,37 +20,106 @@ function isDesktopViewport(): boolean {
 }
 
 /** Whether the current pathname corresponds to a navigation href. */
-function isNavItemActive(href: string, pathname: string): boolean {
-  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+function isNavItemActive(href: string | undefined, pathname: string): boolean {
+  if (!href || href.startsWith("http") || href.startsWith("#")) return false;
+  const path = href.split(/[?#]/)[0];
+  return path === "/" ? pathname === "/" : pathname === path || pathname.startsWith(`${path}/`);
 }
 
-/**
- * Collect every href reachable from a section so its tab stays active when the
- * visitor is on a child page, even outside the parent path tree.
- */
-function collectChildHrefs(section: NavigationSection): string[] {
-  const hrefs: string[] = [section.leader.link.href];
-  for (const item of section.primaryItems) {
-    hrefs.push(item.href);
-    for (const link of item.links) hrefs.push(link.href);
+/** Link props shared by every navigation link. External links open a new tab. */
+function toLinkProps(link: NavLink | { href: string }): {
+  href: string;
+  target?: string;
+  rel?: string;
+} {
+  const external = "external" in link && link.external === true;
+  return external
+    ? { href: link.href, target: "_blank", rel: "noopener noreferrer" }
+    : { href: link.href };
+}
+
+/** Every internal href reachable from a group, to compute its active state. */
+function slugify(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function groupKey(group: NavGroup): string {
+  return slugify(group.title);
+}
+
+function columnKey(column: NavColumn, index: number): string {
+  return column.title ? slugify(column.title) : `column-${index + 1}`;
+}
+
+type Translate = (key: string) => string;
+
+function collectGroupHrefs(group: NavGroup): string[] {
+  const hrefs: string[] = [];
+  if (group.href) hrefs.push(group.href);
+  for (const column of group.columns) {
+    if (column.href) hrefs.push(column.href);
+    for (const link of column.links) hrefs.push(link.href);
   }
   return hrefs;
 }
 
+function buildCategories(
+  group: NavGroup,
+  pathname: string,
+  t: Translate
+): MegaMenuProps.Category[] {
+  const gk = groupKey(group);
+  return group.columns
+    .map((column, index) => ({ column, index }))
+    .filter(({ column }) => column.links.length > 0)
+    .map(({ column, index }): MegaMenuProps.Category => {
+      const ck = columnKey(column, index);
+      const base = `${gk}.columns.${ck}`;
+      const links: MegaMenuProps.Link[] = column.links.map((link) => {
+        const lk = slugify(link.label);
+        return {
+          text: t(`${base}.links.${lk}.label`),
+          description: link.description ? t(`${base}.links.${lk}.description`) : undefined,
+          linkProps: toLinkProps(link),
+          isActive: isNavItemActive(link.href, pathname),
+        };
+      });
+
+      if (column.title && column.href) {
+        return {
+          categoryMainLink: {
+            text: t(`${base}.title`),
+            linkProps: toLinkProps({ href: column.href }),
+          },
+          links,
+        };
+      }
+
+      return {
+        categoryMainText: column.title ? t(`${base}.title`) : "\u00A0",
+        links,
+      };
+    });
+}
+
 /**
- * Template header navigation, aligned on the public website pattern:
- *  - desktop: one shared open panel, opening on hover and switching as the
- *    pointer moves from tab to tab; leaving the navigation closes it after a
- *    short delay; a click on a tab goes to its section landing page;
- *  - keyboard: Enter/Space toggles a panel, Escape and outside clicks close it;
- *  - mobile: the same panels behave as in-page accordions inside the SDS
- *    mobile drawer.
+ * Raw header navigation driven only by `mainNav` from `site.ts`.
+ *
+ * Desktop: one shared mega-menu panel, opened on hover and switched as the
+ * pointer moves from tab to tab; leaving the navigation closes it after a
+ * short delay. A group with an href and no columns is a direct link (Pricing).
+ * Keyboard: Enter/Space toggles a panel, Escape and outside clicks close it.
+ * Mobile: the same panels behave as in-page accordions inside the SDS drawer.
  */
 export function SiteNavigation() {
   const t = useTranslations("nav");
-  const tPrimaryNav = useTranslations("nav.primary");
-  const tNavPanel = useTranslations("nav.panel");
-  const tFooterBottom = useTranslations("footer.bottom");
+  const tSite = useTranslations("nav.site");
+  const translate: Translate = React.useCallback((key) => tSite(key as never), [tSite]);
   const pathname = usePathname();
   const router = useRouter();
 
@@ -100,7 +170,6 @@ export function SiteNavigation() {
     return () => cancelClose();
   }, [cancelClose]);
 
-  // Close any open panel after client-side navigation, as the website does.
   React.useEffect(() => {
     const didChange = previousPathname.current !== pathname;
     previousPathname.current = pathname;
@@ -109,7 +178,6 @@ export function SiteNavigation() {
     if (didChange) closeMobileDrawer();
   }, [pathname, cancelClose, closeMobileDrawer]);
 
-  // Close on outside pointer press and on Escape.
   React.useEffect(() => {
     if (openKey === null) return;
     const onPointerDown = (event: PointerEvent) => {
@@ -140,10 +208,10 @@ export function SiteNavigation() {
 
   const handleItemPointerEnter = (
     event: React.PointerEvent<HTMLLIElement>,
-    section: NavigationSection
+    group: NavGroup
   ) => {
     if (event.pointerType === "touch" || !isDesktopViewport()) return;
-    openMenu(section.labelKey);
+    if (group.columns.length > 0) openMenu(group.title);
   };
 
   const handleNavClickCapture = (event: React.MouseEvent<HTMLElement>) => {
@@ -156,19 +224,18 @@ export function SiteNavigation() {
 
   const handleTriggerClick = (
     event: React.MouseEvent<HTMLButtonElement>,
-    section: NavigationSection
+    group: NavGroup
   ) => {
-    // Pointer click on desktop opens the section landing page, like the
-    // website. Keyboard activation (event.detail === 0) toggles the panel so
-    // its links stay reachable without a pointer.
-    if (isDesktopViewport() && event.detail !== 0) {
+    // Keyboard activation (event.detail === 0) toggles the panel. Pointer click
+    // opens the section landing page when the group has one.
+    if (isDesktopViewport() && event.detail !== 0 && group.href) {
       event.preventDefault();
       closeMenu();
-      router.push(section.href);
+      router.push(group.href);
       return;
     }
     cancelClose();
-    setOpenKey((current) => (current === section.labelKey ? null : section.labelKey));
+    setOpenKey((current) => (current === group.title ? null : group.title));
   };
 
   return (
@@ -181,68 +248,49 @@ export function SiteNavigation() {
       onClickCapture={handleNavClickCapture}
     >
       <ul className="fr-nav__list sds-site-nav__list">
-        {primaryNavigation.map((section) => {
-          const childHrefs = collectChildHrefs(section);
-          const isActive =
-            isNavItemActive(section.href, pathname) ||
-            childHrefs.some((href) => isNavItemActive(href, pathname));
-          const isOpen = openKey === section.labelKey;
-          const triggerId = `site-nav-trigger-${section.labelKey}`;
-          const panelId = `site-nav-panel-${section.labelKey}`;
-
-          const sectionTitle = tPrimaryNav(section.labelKey);
-
-          const categories: MegaMenuProps.Category[] = section.primaryItems.map(
-            (item): MegaMenuProps.Category => {
-              const themeTitle = tNavPanel(item.labelKey);
-              return {
-                categoryMainLink: {
-                  text: themeTitle,
-                  linkProps: { href: item.href },
-                },
-                links: item.links.map((link) => ({
-                  text: tNavPanel(link.labelKey),
-                  description: t("linkDescription", {
-                    section: sectionTitle,
-                    theme: themeTitle,
-                  }),
-                  linkProps: { href: link.href },
-                  isActive: isNavItemActive(link.href, pathname),
-                })),
-              };
-            }
+        {mainNav.map((group) => {
+          const hasPanel = group.columns.length > 0;
+          const isActive = collectGroupHrefs(group).some((href) =>
+            isNavItemActive(href, pathname)
           );
+          const isOpen = hasPanel && openKey === group.title;
+          const triggerId = `site-nav-trigger-${group.title.toLowerCase()}`;
+          const panelId = `site-nav-panel-${group.title.toLowerCase()}`;
 
-          const leader: MegaMenuProps.Leader = {
-            title: tNavPanel(section.leader.titleKey),
-            paragraph: tNavPanel(section.leader.paragraphKey),
-            link: {
-              text: tNavPanel(section.leader.link.labelKey),
-              linkProps: { href: section.leader.link.href },
-            },
-          };
+          const title = translate(`${groupKey(group)}.title`);
 
-          const footerLinks: MegaMenuProps.FooterLink[] = [
-            { text: tFooterBottom("contact"), linkProps: { href: "/contact" } },
-            {
-              text: tFooterBottom("planDuPortail"),
-              linkProps: { href: legalPaths.sitemap },
-            },
-            {
-              text: tFooterBottom("documentsOpposables"),
-              linkProps: { href: "/documents-opposables" },
-            },
-            {
-              text: tFooterBottom("privacy"),
-              linkProps: { href: legalPaths.privacy },
-            },
-          ];
+          if (!hasPanel) {
+            if (!group.href) {
+              return (
+                <li key={group.title} className="fr-nav__item sds-site-nav__item">
+                  <span className="sds-site-nav__trigger">{title}</span>
+                </li>
+              );
+            }
+
+            return (
+              <li key={group.title} className="fr-nav__item sds-site-nav__item">
+                <Link
+                  href={group.href}
+                  className={[
+                    "sds-site-nav__trigger",
+                    isActive ? "sds-site-nav__trigger--active" : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
+                  aria-current={isActive ? "page" : undefined}
+                >
+                  <span className="sds-site-nav__label">{title}</span>
+                </Link>
+              </li>
+            );
+          }
 
           return (
             <li
-              key={section.labelKey}
+              key={group.title}
               className="fr-nav__item sds-site-nav__item"
-              onPointerEnter={(event) => handleItemPointerEnter(event, section)}
+              onPointerEnter={(event) => handleItemPointerEnter(event, group)}
             >
               <button
                 type="button"
@@ -257,9 +305,9 @@ export function SiteNavigation() {
                 aria-controls={panelId}
                 aria-haspopup="true"
                 aria-current={isActive ? "page" : undefined}
-                onClick={(event) => handleTriggerClick(event, section)}
+                onClick={(event) => handleTriggerClick(event, group)}
               >
-                <span className="sds-site-nav__label">{tPrimaryNav(section.labelKey)}</span>
+                <span className="sds-site-nav__label">{title}</span>
                 <svg
                   className="sds-site-nav__caret"
                   viewBox="0 0 256 256"
@@ -276,9 +324,7 @@ export function SiteNavigation() {
                 <MegaMenu
                   id={panelId}
                   classes={{ root: "sds-site-nav__panel" }}
-                  leader={leader}
-                  categories={categories}
-                  footerLinks={footerLinks}
+                  categories={buildCategories(group, pathname, translate)}
                 />
               )}
             </li>

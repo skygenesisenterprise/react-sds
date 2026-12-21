@@ -271,7 +271,511 @@
       }
     },
     "mainLabel": "Main navigation",
-    "linkDescription": "{section} · {theme}"
+    "linkDescription": "{section} · {theme}",
+    "site": {
+      "products": {
+        "title": "Products",
+        "columns": {
+          "network-edge": {
+            "title": "Network & Edge",
+            "links": {
+              "dns": {
+                "label": "DNS",
+                "description": "Authoritative zones and records"
+              },
+              "cdn": {
+                "label": "CDN",
+                "description": "Content distribution and caching"
+              },
+              "load-balancing": {
+                "label": "Load Balancing",
+                "description": "Traffic distribution across services"
+              },
+              "ip-networking": {
+                "label": "IP & Networking",
+                "description": "Private networks and connectivity"
+              },
+              "vpn-tunnels": {
+                "label": "VPN & Tunnels",
+                "description": "Site-to-site connectivity"
+              },
+              "edge-services": {
+                "label": "Edge Services",
+                "description": "Edge-distributed processing"
+              }
+            }
+          },
+          "compute-infrastructure": {
+            "title": "Compute & Infrastructure",
+            "links": {
+              "cloud-instances": {
+                "label": "Cloud Instances",
+                "description": "Configurable virtual machines"
+              },
+              "vps": {
+                "label": "VPS",
+                "description": "Fixed-size virtual servers"
+              },
+              "bare-metal": {
+                "label": "Bare Metal",
+                "description": "Dedicated physical servers"
+              },
+              "gpu-computing": {
+                "label": "GPU Computing",
+                "description": "Accelerated compute for AI"
+              },
+              "private-cloud": {
+                "label": "Private Cloud",
+                "description": "Reserved, isolated capacity"
+              },
+              "dedicated-infrastructure": {
+                "label": "Dedicated Infrastructure",
+                "description": "Single-tenant infrastructure"
+              }
+            }
+          },
+          "storage-databases": {
+            "title": "Storage & Databases",
+            "links": {
+              "object-storage": {
+                "label": "Object Storage",
+                "description": "Buckets over an HTTP API"
+              },
+              "block-storage": {
+                "label": "Block Storage",
+                "description": "Attachable volumes for instances"
+              },
+              "file-storage": {
+                "label": "File Storage",
+                "description": "Shared filesystems for workloads"
+              },
+              "managed-databases": {
+                "label": "Managed Databases",
+                "description": "PostgreSQL, MySQL, MariaDB, Redis"
+              },
+              "backup-recovery": {
+                "label": "Backup & Recovery",
+                "description": "Scheduled backups and restore"
+              },
+              "snapshots": {
+                "label": "Snapshots",
+                "description": "Point-in-time volume copies"
+              }
+            }
+          },
+          "developer-platform": {
+            "title": "Developer Platform",
+            "links": {
+              "application-platform": {
+                "label": "Application Platform",
+                "description": "Deploy and operate applications"
+              },
+              "containers": {
+                "label": "Containers",
+                "description": "Container execution environments"
+              },
+              "kubernetes": {
+                "label": "Kubernetes",
+                "description": "Managed control plane"
+              },
+              "ci-cd": {
+                "label": "CI/CD",
+                "description": "Build and release pipelines"
+              },
+              "workflows": {
+                "label": "Workflows",
+                "description": "Multi-step process automation"
+              },
+              "developer-api": {
+                "label": "Developer API",
+                "description": "Programmatic access to resources"
+              }
+            }
+          },
+          "security-identity": {
+            "title": "Security & Identity",
+            "links": {
+              "ddos-protection": {
+                "label": "DDoS Protection",
+                "description": "Mitigation for network attacks"
+              },
+              "web-application-firewall": {
+                "label": "Web Application Firewall",
+                "description": "HTTP(S) request filtering"
+              },
+              "zero-trust": {
+                "label": "Zero Trust",
+                "description": "Policy-based access to resources"
+              },
+              "identity-access": {
+                "label": "Identity & Access",
+                "description": "Users, roles and permissions"
+              },
+              "ssl-tls": {
+                "label": "SSL / TLS",
+                "description": "Certificate lifecycle management"
+              },
+              "secrets-management": {
+                "label": "Secrets Management",
+                "description": "Store and distribute credentials"
+              }
+            }
+          },
+          "cloud-management": {
+            "title": "Cloud Management",
+            "links": {
+              "cloud-console": {
+                "label": "Cloud Console",
+                "description": "Manage resources and projects"
+              },
+              "monitoring": {
+                "label": "Monitoring",
+                "description": "Resource state and alerts"
+              },
+              "observability": {
+                "label": "Observability",
+                "description": "Metrics, logs and traces"
+              },
+              "resource-management": {
+                "label": "Resource Management",
+                "description": "Inventory and lifecycle visibility"
+              },
+              "cost-management": {
+                "label": "Cost Management",
+                "description": "Billing and usage visibility"
+              },
+              "automation": {
+                "label": "Automation",
+                "description": "Provisioning and orchestration"
+              }
+            }
+          },
+          "more": {
+            "title": "More",
+            "links": {
+              "explore-all-products": {
+                "label": "Explore all products",
+                "description": "The complete catalogue, grouped by family"
+              },
+              "view-pricing": {
+                "label": "View pricing",
+                "description": "Billing models and publication state"
+              },
+              "contact-sales": {
+                "label": "Contact sales",
+                "description": "Scoped capacity and commercial terms"
+              }
+            }
+          }
+        }
+      },
+      "solutions": {
+        "title": "Solutions",
+        "columns": {
+          "ai-and-security": {
+            "title": "AI and security",
+            "links": {
+              "ai-and-research": {
+                "label": "AI and research",
+                "description": "Accelerators, storage and repeatable environments"
+              },
+              "security-identity": {
+                "label": "Security & Identity",
+                "description": "Protect applications, identities and access paths"
+              },
+              "network-protection": {
+                "label": "Network protection",
+                "description": "Web application and DDoS protection in the catalogue"
+              }
+            }
+          },
+          "network-and-delivery": {
+            "title": "Network and delivery",
+            "links": {
+              "network-edge": {
+                "label": "Network & Edge",
+                "description": "DNS, private networking and entry-point services"
+              },
+              "web-hosting": {
+                "label": "Web hosting",
+                "description": "Managed runtime for sites and small applications"
+              }
+            }
+          },
+          "platform-and-automation": {
+            "title": "Platform and automation",
+            "links": {
+              "managed-operations": {
+                "label": "Managed operations",
+                "description": "Operations delegated under a written scope"
+              },
+              "kubernetes": {
+                "label": "Kubernetes",
+                "description": "A managed control plane for containers"
+              }
+            }
+          }
+        }
+      },
+      "developers": {
+        "title": "Developers",
+        "columns": {
+          "documentation": {
+            "title": "Documentation",
+            "links": {
+              "getting-started": {
+                "label": "Getting Started",
+                "description": "Begin your journey with ZenthCloud"
+              },
+              "product-guides": {
+                "label": "Product Guides",
+                "description": "Comprehensive product documentation"
+              },
+              "architecture-guides": {
+                "label": "Architecture Guides",
+                "description": "Best practices and patterns"
+              },
+              "tutorials": {
+                "label": "Tutorials",
+                "description": "Step-by-step walkthroughs"
+              }
+            }
+          },
+          "build-with-zenthcloud": {
+            "title": "Build with ZenthCloud",
+            "links": {
+              "api-reference": {
+                "label": "API Reference",
+                "description": "Complete API documentation"
+              },
+              "sdks": {
+                "label": "SDKs",
+                "description": "Language-specific libraries"
+              },
+              "cli": {
+                "label": "CLI",
+                "description": "Command-line interface"
+              },
+              "integrations": {
+                "label": "Integrations",
+                "description": "Third-party service integrations"
+              },
+              "infrastructure-as-code": {
+                "label": "Infrastructure as Code",
+                "description": "Terraform and automation tools"
+              }
+            }
+          },
+          "developer-tools": {
+            "title": "Developer Tools",
+            "links": {
+              "api-explorer": {
+                "label": "API Explorer",
+                "description": "Interactive API testing"
+              },
+              "code-examples": {
+                "label": "Code Examples",
+                "description": "Sample code and repositories"
+              },
+              "webhooks": {
+                "label": "Webhooks",
+                "description": "Event-driven notifications"
+              },
+              "developer-console": {
+                "label": "Developer Console",
+                "description": "Manage your resources"
+              },
+              "local-development": {
+                "label": "Local Development",
+                "description": "Development environment setup"
+              }
+            }
+          },
+          "community": {
+            "title": "Community",
+            "links": {
+              "github": {
+                "label": "GitHub",
+                "description": "Source code and contributions"
+              },
+              "community-discussions": {
+                "label": "Community Discussions",
+                "description": "Ask questions and share knowledge"
+              },
+              "open-source": {
+                "label": "Open Source",
+                "description": "Our open source initiatives"
+              },
+              "changelog": {
+                "label": "Changelog",
+                "description": "Latest updates and releases"
+              },
+              "report-an-issue": {
+                "label": "Report an Issue",
+                "description": "Submit bugs and feature requests"
+              }
+            }
+          }
+        }
+      },
+      "resources": {
+        "title": "Resources",
+        "columns": {
+          "column-1": {
+            "title": "",
+            "links": {
+              "blog": {
+                "label": "Blog",
+                "description": "News, product updates, and announcements"
+              },
+              "community": {
+                "label": "Community",
+                "description": "Connect with other developers and experts"
+              },
+              "zenthcloud-radar": {
+                "label": "zenthcloud Radar",
+                "description": "Internet traffic and security trends"
+              }
+            }
+          },
+          "column-2": {
+            "title": "",
+            "links": {
+              "developer-docs": {
+                "label": "Developer Docs",
+                "description": "Guides, references, and tutorials"
+              },
+              "api-reference": {
+                "label": "API Reference",
+                "description": "zenthcloud API documentation"
+              },
+              "case-studies": {
+                "label": "Case Studies",
+                "description": "Customer success stories and results"
+              }
+            }
+          },
+          "column-3": {
+            "title": "",
+            "links": {
+              "learning-center": {
+                "label": "Learning Center",
+                "description": "Learn about web technology concepts"
+              },
+              "reference-architectures": {
+                "label": "Reference Architectures",
+                "description": "Architecture patterns and best practices"
+              },
+              "press": {
+                "label": "Press",
+                "description": "Latest news, media resources, and coverage"
+              }
+            }
+          }
+        }
+      },
+      "company": {
+        "title": "Company",
+        "columns": {
+          "about-zenthcloud": {
+            "title": "About ZenthCloud",
+            "links": {
+              "about-us": {
+                "label": "About Us",
+                "description": "Who we are and what we do"
+              },
+              "our-mission": {
+                "label": "Our Mission",
+                "description": "Our purpose and values"
+              },
+              "our-vision": {
+                "label": "Our Vision",
+                "description": "Where we are headed"
+              },
+              "sky-genesis-enterprise": {
+                "label": "Sky Genesis Enterprise",
+                "description": "Our parent organization"
+              }
+            }
+          },
+          "infrastructure": {
+            "title": "Infrastructure",
+            "links": {
+              "infrastructure-overview": {
+                "label": "Infrastructure Overview",
+                "description": "Our hybrid infrastructure model"
+              },
+              "architecture": {
+                "label": "Architecture",
+                "description": "Technical building blocks"
+              },
+              "global-network": {
+                "label": "Global Network",
+                "description": "Connectivity model"
+              },
+              "data-centers-regions": {
+                "label": "Data Centers & Regions",
+                "description": "Facility locations"
+              },
+              "infrastructure-partners": {
+                "label": "Infrastructure Partners",
+                "description": "Our capacity providers"
+              }
+            }
+          },
+          "trust-responsibility": {
+            "title": "Trust & Responsibility",
+            "links": {
+              "trust-hub": {
+                "label": "Trust Hub",
+                "description": "Our commitments and principles"
+              },
+              "security": {
+                "label": "Security",
+                "description": "Our security practices"
+              },
+              "privacy": {
+                "label": "Privacy",
+                "description": "Data protection policies"
+              },
+              "compliance": {
+                "label": "Compliance",
+                "description": "Regulatory compliance information"
+              },
+              "sustainability": {
+                "label": "Sustainability",
+                "description": "Environmental initiatives"
+              }
+            }
+          },
+          "work-with-us": {
+            "title": "Work with us",
+            "links": {
+              "partners": {
+                "label": "Partners",
+                "description": "Partner with ZenthCloud"
+              },
+              "careers": {
+                "label": "Careers",
+                "description": "Join our team"
+              },
+              "newsroom": {
+                "label": "Newsroom",
+                "description": "Latest news and announcements"
+              },
+              "contact": {
+                "label": "Contact",
+                "description": "Get in touch"
+              }
+            }
+          }
+        }
+      },
+      "pricing": {
+        "title": "Pricing",
+        "columns": {}
+      }
+    }
   },
   "footer": {
     "contentDescription": "The official website of Sky Genesis Enterprise.",
